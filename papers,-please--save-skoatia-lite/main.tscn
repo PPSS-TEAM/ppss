@@ -1,0 +1,626 @@
+[gd_scene format=3 uid="uid://b6k0l8acs71on"]
+
+[ext_resource type="Texture2D" uid="uid://d18fxyu4s3x4i" path="res://environment/Workspace.png" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bpk17qvh1d8p6" path="res://cutscenes/intro_1/OuterBackground.png" id="1_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://d2rn76arqyo5k" path="res://environment/Desk.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dpx2uofy464ch" path="res://environment/Wall.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bf3gh77b8xy0a" path="res://environment/floor.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://1tcw5eqp1rvt" path="res://environment/Drawer.png" id="4_4c57u"]
+[ext_resource type="Texture2D" uid="uid://bol7mpjmv0nvw" path="res://environment/ShutterSwitchUp.png" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b7bdtove3u33q" path="res://environment/ShutterSwitchDown.png" id="6_272bh"]
+[ext_resource type="Script" uid="uid://wmh6ybjvr61w" path="res://slide_panel.gd" id="6_w48qg"]
+[ext_resource type="Script" uid="uid://d4c4tr347vt4r" path="res://shutter_switch_up.gd" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://c7vhput1rbg6r" path="res://sounds/drawer-open.wav" id="8_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://cnvwkuhuhhxe3" path="res://environment/Shutter.png" id="8_5vw27"]
+[ext_resource type="AudioStream" uid="uid://xvmwdkvsvj0f" path="res://sounds/drawer-close.wav" id="9_0odxb"]
+[ext_resource type="Texture2D" uid="uid://blggao5dtako6" path="res://environment/Introscope.png" id="9_kek77"]
+[ext_resource type="Script" uid="uid://dncyxw5tu1vsr" path="res://shutter.gd" id="9_vivmo"]
+[ext_resource type="Texture2D" uid="uid://c2v5fgu55enmo" path="res://environment/Scales.png" id="11_efxa6"]
+[ext_resource type="AudioStream" uid="uid://ddtdoo4tlk8qx" path="res://sounds/button-up.wav" id="12_82xsv"]
+[ext_resource type="Texture2D" uid="uid://cpsxtqutw6mfg" path="res://environment/Pc.png" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://b51d3cogiyqui" path="res://sounds/shutter-rise.wav" id="13_getpj"]
+[ext_resource type="AudioStream" uid="uid://bxlnn0j5pak2" path="res://sounds/shutter-drop.wav" id="14_ryguw"]
+[ext_resource type="Texture2D" uid="uid://b3ndogh8y13pm" path="res://environment/OuterBooth.png" id="16_2cqfq"]
+[ext_resource type="AudioStream" uid="uid://bpd6kg86rsa75" path="res://sounds/introscope-open.wav" id="16_ryguw"]
+[ext_resource type="AudioStream" uid="uid://6if0v0ipegsp" path="res://sounds/introscope-close.wav" id="17_d13ii"]
+[ext_resource type="AudioStream" uid="uid://boefaed00om2h" path="res://sounds/airport-ambient.mp3" id="17_yaehf"]
+[ext_resource type="Script" uid="uid://ru50qytdhf7d" path="res://floor_manager.gd" id="24_kq58d"]
+[ext_resource type="Texture2D" uid="uid://d3qmw6ukb1bci" path="res://environment/FloorShadows.png" id="24_lswn8"]
+[ext_resource type="Texture2D" uid="uid://k2c1nf4o8f4e" path="res://environment/FloorBench.png" id="25_a6jrf"]
+[ext_resource type="PackedScene" uid="uid://c503486o00sty" path="res://FloorNPC.tscn" id="25_seu75"]
+[ext_resource type="AudioStream" uid="uid://cr4g4c0op6lt1" path="res://sounds/speech-announce-top.wav" id="26_facbu"]
+[ext_resource type="Script" uid="uid://lmoe6t160r5x" path="res://event_director.gd" id="26_htxhm"]
+[ext_resource type="Texture2D" uid="uid://bahyt8naw1jce" path="res://environment/FloorTensator.png" id="27_a6jrf"]
+[ext_resource type="AudioStream" uid="uid://bdd804fatypvs" path="res://sounds/speech-announce-mid.wav" id="27_b1qrp"]
+[ext_resource type="AudioStream" uid="uid://de2pe0aduaft5" path="res://sounds/speech-announce-bot.wav" id="28_come4"]
+[ext_resource type="Texture2D" uid="uid://crvly0jx0i7bb" path="res://environment/Speech.png" id="28_xuqvo"]
+[ext_resource type="Script" uid="uid://c6u278cssg8nr" path="res://speech.gd" id="29_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://bg46jvef5vjua" path="res://environment/SpeechHover.png" id="32_4k2k6"]
+[ext_resource type="Texture2D" uid="uid://bvtlgya5g7tfn" path="res://environment/SpeechDisabled.png" id="33_0rl1p"]
+
+[node name="Control" type="Control" unique_id=1223766582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AirportAmbient" type="AudioStreamPlayer" parent="." unique_id=1579349412]
+stream = ExtResource("17_yaehf")
+volume_db = -16.0
+autoplay = true
+
+[node name="OuterBackground" type="TextureButton" parent="." unique_id=649973910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_ycdy4")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="GameArea" type="Control" parent="." unique_id=1795421031]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Wall" type="Sprite2D" parent="GameArea" unique_id=624148524]
+position = Vector2(106, 176)
+texture = ExtResource("3_h2yge")
+
+[node name="Shutter" type="Node2D" parent="GameArea" unique_id=1047150503 node_paths=PackedStringArray("slats", "backing")]
+position = Vector2(0, 120)
+script = ExtResource("9_vivmo")
+slats = [NodePath("Slats/Slat1"), NodePath("Slats/Slat2"), NodePath("Slats/Slat3"), NodePath("Slats/Slat4"), NodePath("Slats/Slat5"), NodePath("Slats/Slat6")]
+backing = NodePath("ColorRect")
+open_top_y = -50.0
+
+[node name="ColorRect" type="ColorRect" parent="GameArea/Shutter" unique_id=2078403867]
+show_behind_parent = true
+offset_right = 214.0
+offset_bottom = 115.0
+color = Color(0.32941177, 0.18039216, 0.25490198, 1)
+
+[node name="Slats" type="Node2D" parent="GameArea/Shutter" unique_id=843104433]
+
+[node name="Slat1" type="Sprite2D" parent="GameArea/Shutter/Slats" unique_id=1325024954]
+position = Vector2(106, 13)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 0, 213, 26)
+
+[node name="Slat2" type="Sprite2D" parent="GameArea/Shutter/Slats" unique_id=842604305]
+position = Vector2(106, 36)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 26, 213, 20)
+
+[node name="Slat3" type="Sprite2D" parent="GameArea/Shutter/Slats" unique_id=1753953170]
+position = Vector2(106, 56)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 46, 213, 20)
+
+[node name="Slat4" type="Sprite2D" parent="GameArea/Shutter/Slats" unique_id=2077212985]
+position = Vector2(106, 76)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 66, 213, 20)
+
+[node name="Slat5" type="Sprite2D" parent="GameArea/Shutter/Slats" unique_id=1988630978]
+position = Vector2(106, 96)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 86, 213, 20)
+
+[node name="Slat6" type="Sprite2D" parent="GameArea/Shutter/Slats" unique_id=1050071985]
+position = Vector2(106, 116)
+texture = ExtResource("8_5vw27")
+region_enabled = true
+region_rect = Rect2(0, 106, 213, 20)
+
+[node name="Workspace" type="Sprite2D" parent="GameArea" unique_id=594812742]
+position = Vector2(426, 240)
+texture = ExtResource("1_0xm2m")
+
+[node name="Drawer" type="Sprite2D" parent="GameArea" unique_id=1717038354 node_paths=PackedStringArray("open_sound", "close_sound", "click_sound")]
+position = Vector2(165, 296)
+texture = ExtResource("4_4c57u")
+script = ExtResource("6_w48qg")
+slide_offset = Vector2(67, 0)
+open_sound = NodePath("OpenDrawer")
+close_sound = NodePath("CloseDrawer")
+click_sound = NodePath("../Introscope/Handle/ClickSound")
+
+[node name="Handle" type="Button" parent="GameArea/Drawer" unique_id=1789864040]
+offset_left = 43.0
+offset_top = -63.0
+offset_right = 67.0
+offset_bottom = 64.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="OpenDrawer" type="AudioStreamPlayer" parent="GameArea/Drawer" unique_id=1596660653]
+stream = ExtResource("8_1u8w0")
+
+[node name="CloseDrawer" type="AudioStreamPlayer" parent="GameArea/Drawer" unique_id=1076128971]
+stream = ExtResource("9_0odxb")
+
+[node name="Desk" type="Sprite2D" parent="GameArea" unique_id=1015216618]
+position = Vector2(106, 296)
+texture = ExtResource("2_h2yge")
+
+[node name="ShutterSwitchUp" type="TextureButton" parent="GameArea" unique_id=2047593928 node_paths=PackedStringArray("shutter", "click_sound", "open_sound", "close_sound")]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 129.0
+offset_right = 213.0
+offset_bottom = 155.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("6_272bh")
+texture_pressed = ExtResource("5_7mycd")
+script = ExtResource("7_272bh")
+shutter = NodePath("../Shutter")
+click_sound = NodePath("Lever")
+open_sound = NodePath("OpenShutter")
+close_sound = NodePath("CloseShutter")
+open_duration = 0.75
+close_duration = 0.3
+
+[node name="Lever" type="AudioStreamPlayer" parent="GameArea/ShutterSwitchUp" unique_id=1761877419]
+stream = ExtResource("12_82xsv")
+
+[node name="OpenShutter" type="AudioStreamPlayer" parent="GameArea/ShutterSwitchUp" unique_id=1539786188]
+stream = ExtResource("13_getpj")
+
+[node name="CloseShutter" type="AudioStreamPlayer" parent="GameArea/ShutterSwitchUp" unique_id=1804013205]
+stream = ExtResource("14_ryguw")
+
+[node name="Introscope" type="Sprite2D" parent="GameArea" unique_id=2111563389 node_paths=PackedStringArray("open_sound", "close_sound", "click_sound")]
+position = Vector2(558, 632)
+texture = ExtResource("9_kek77")
+offset = Vector2(0, -140)
+script = ExtResource("6_w48qg")
+slide_offset = Vector2(0, -232)
+open_sound = NodePath("OpenIntroscope")
+close_sound = NodePath("CloseIntroscope")
+click_sound = NodePath("Handle/ClickSound")
+toggle_action = &"toggle_introscope"
+
+[node name="Handle" type="Button" parent="GameArea/Introscope" unique_id=1141526781]
+offset_left = -88.0
+offset_top = -286.0
+offset_right = 86.0
+offset_bottom = -255.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="GameArea/Introscope/Handle" unique_id=339183460]
+stream = ExtResource("12_82xsv")
+
+[node name="OpenIntroscope" type="AudioStreamPlayer" parent="GameArea/Introscope" unique_id=1230243784]
+stream = ExtResource("16_ryguw")
+
+[node name="CloseIntroscope" type="AudioStreamPlayer" parent="GameArea/Introscope" unique_id=1274244586]
+stream = ExtResource("17_d13ii")
+
+[node name="Pc" type="TextureButton" parent="GameArea" unique_id=1673964350]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 222.0
+offset_right = 178.0
+offset_bottom = 361.0
+texture_normal = ExtResource("12_dg77c")
+
+[node name="Booting" type="Button" parent="GameArea/Pc" unique_id=234783064]
+layout_mode = 0
+offset_left = 38.0
+offset_top = -1.0
+offset_right = 116.0
+offset_bottom = 139.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+flat = true
+
+[node name="Scales" type="Sprite2D" parent="GameArea" unique_id=1094714633]
+position = Vector2(185, 220)
+texture = ExtResource("11_efxa6")
+
+[node name="FloorZone" type="Control" parent="GameArea" unique_id=1630325346]
+clip_contents = true
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 120.0
+mouse_filter = 2
+
+[node name="Floor" type="Sprite2D" parent="GameArea/FloorZone" unique_id=1419109318 node_paths=PackedStringArray("speech_button", "characters_container", "top_entry", "top_booth", "top_exit_booth", "top_exit_entry", "mid_entry", "mid_booth", "mid_exit_booth", "mid_exit_entry", "bot_entry", "bot_booth", "bot_exit_booth", "bot_exit_entry", "entrance_point", "detention_point", "aisle_markers", "lounge_points")]
+position = Vector2(320, 60)
+texture = ExtResource("4_1bvp3")
+script = ExtResource("24_kq58d")
+npc_scene = ExtResource("25_seu75")
+speech_button = NodePath("Speech")
+characters_container = NodePath("Characters")
+max_lounge_npcs = 6
+spawn_interval = 10.0
+queue_right_margin = 36.0
+queue_spacing = 8.0
+queue_jitter = Vector2(1.5, 2)
+queue_refill_interval = 7.0
+top_entry = NodePath("Points/Entries/TopEntry")
+top_booth = NodePath("Points/Booths/TopBooth")
+top_exit_booth = NodePath("Points/Booths/TopExitBooth")
+top_exit_entry = NodePath("Points/Entries/TopExitEntry")
+mid_entry = NodePath("Points/Entries/MidEntry")
+mid_booth = NodePath("Points/Booths/MidBooth")
+mid_exit_booth = NodePath("Points/Booths/MidExitBooth")
+mid_exit_entry = NodePath("Points/Entries/MidExitEntry")
+bot_entry = NodePath("Points/Entries/BotEntry")
+bot_booth = NodePath("Points/Booths/BotBooth")
+bot_exit_booth = NodePath("Points/Booths/BotExitBooth")
+bot_exit_entry = NodePath("Points/Entries/BotExitEntry")
+top_voice_stream = ExtResource("26_facbu")
+mid_voice_stream = ExtResource("27_b1qrp")
+bot_voice_stream = ExtResource("28_come4")
+entrance_point = NodePath("Points/EntrancePoint")
+detention_point = NodePath("Points/DetentionPoint")
+aisle_markers = [NodePath("Points/AisleTop"), NodePath("Points/AisleBot")]
+lounge_points = [NodePath("Points/L-points/L0"), NodePath("Points/L-points/L1"), NodePath("Points/L-points/L2"), NodePath("Points/L-points/L3"), NodePath("Points/L-points/L4"), NodePath("Points/L-points/L5"), NodePath("Points/L-points/L6"), NodePath("Points/L-points/L7"), NodePath("Points/L-points/L8"), NodePath("Points/L-points/L9"), NodePath("Points/L-points/L10"), NodePath("Points/L-points/L11"), NodePath("Points/L-points/L12"), NodePath("Points/L-points/L13"), NodePath("Points/L-points/L14"), NodePath("Points/L-points/L15"), NodePath("Points/L-points/L16"), NodePath("Points/L-points/L17"), NodePath("Points/L-points/L18"), NodePath("Points/L-points/L19"), NodePath("Points/L-points/L20"), NodePath("Points/L-points/L21"), NodePath("Points/L-points/L22"), NodePath("Points/L-points/L23"), NodePath("Points/L-points/L24"), NodePath("Points/L-points/L25"), NodePath("Points/L-points/L26"), NodePath("Points/L-points/L27"), NodePath("Points/L-points/L28"), NodePath("Points/L-points/L29")]
+
+[node name="EventDirector" type="Node" parent="GameArea/FloorZone/Floor" unique_id=1132467868 node_paths=PackedStringArray("floor_manager")]
+script = ExtResource("26_htxhm")
+floor_manager = NodePath("..")
+
+[node name="Benches" type="Node2D" parent="GameArea/FloorZone/Floor" unique_id=1294629637]
+
+[node name="FloorBench" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=1078778381]
+z_index = 13
+position = Vector2(-249, -47)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench2" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=847083017]
+z_index = 13
+position = Vector2(-249, -10)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench3" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=484039857]
+z_index = 13
+position = Vector2(-249, 34)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench4" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=2098891913]
+z_index = 13
+position = Vector2(-132, -47)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench5" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=1817796567]
+z_index = 13
+position = Vector2(-132, -10)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench6" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=513114113]
+z_index = 13
+position = Vector2(-132, 34)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench7" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=2030339786]
+z_index = 13
+position = Vector2(-33, -47)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench8" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=1612460840]
+z_index = 13
+position = Vector2(-33, -10)
+texture = ExtResource("25_a6jrf")
+
+[node name="FloorBench9" type="Sprite2D" parent="GameArea/FloorZone/Floor/Benches" unique_id=1055855163]
+z_index = 13
+position = Vector2(-33, 34)
+texture = ExtResource("25_a6jrf")
+
+[node name="Tensators" type="Node2D" parent="GameArea/FloorZone/Floor" unique_id=1958688253]
+
+[node name="FloorTensator" type="Sprite2D" parent="GameArea/FloorZone/Floor/Tensators" unique_id=1925427568]
+z_index = 3
+position = Vector2(139, -52)
+texture = ExtResource("27_a6jrf")
+offset = Vector2(0, 12)
+
+[node name="FloorTensator2" type="Sprite2D" parent="GameArea/FloorZone/Floor/Tensators" unique_id=946857287]
+z_index = 3
+position = Vector2(139, -22)
+texture = ExtResource("27_a6jrf")
+offset = Vector2(0, 12)
+
+[node name="FloorTensator3" type="Sprite2D" parent="GameArea/FloorZone/Floor/Tensators" unique_id=1582984468]
+z_index = 3
+position = Vector2(139, 12)
+texture = ExtResource("27_a6jrf")
+offset = Vector2(0, 12)
+
+[node name="FloorTensator4" type="Sprite2D" parent="GameArea/FloorZone/Floor/Tensators" unique_id=500059605]
+z_index = 3
+position = Vector2(139, 39)
+texture = ExtResource("27_a6jrf")
+offset = Vector2(0, 12)
+
+[node name="FloorShadows" type="Sprite2D" parent="GameArea/FloorZone/Floor" unique_id=2123409285]
+z_index = 2
+position = Vector2(-15, 9)
+texture = ExtResource("24_lswn8")
+
+[node name="OuterBooth" type="Sprite2D" parent="GameArea/FloorZone/Floor" unique_id=344967212]
+z_index = 12
+position = Vector2(299, 6)
+texture = ExtResource("16_2cqfq")
+
+[node name="Speech" type="TextureButton" parent="GameArea/FloorZone/Floor" unique_id=79797244]
+z_index = 14
+offset_left = 289.0
+offset_top = -10.0
+offset_right = 314.0
+offset_bottom = 9.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("28_xuqvo")
+texture_hover = ExtResource("32_4k2k6")
+texture_disabled = ExtResource("33_0rl1p")
+script = ExtResource("29_qsp4k")
+blink_interval = 0.5
+metadata/_edit_use_anchors_ = true
+
+[node name="Points" type="Node2D" parent="GameArea/FloorZone/Floor" unique_id=1383486389]
+
+[node name="EntrancePoint" type="Marker2D" parent="GameArea/FloorZone/Floor/Points" unique_id=823668343]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-179, -46)
+
+[node name="DetentionPoint" type="Marker2D" parent="GameArea/FloorZone/Floor/Points" unique_id=1035248567]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(268, -48)
+
+[node name="AisleTop" type="Marker2D" parent="GameArea/FloorZone/Floor/Points" unique_id=453938846]
+modulate = Color(0.93, 0.837, 0, 1)
+position = Vector2(-179, -11)
+
+[node name="AisleBot" type="Marker2D" parent="GameArea/FloorZone/Floor/Points" unique_id=638803453]
+modulate = Color(0.93, 0.837, 0, 1)
+position = Vector2(-179, 25)
+
+[node name="L-points" type="Node2D" parent="GameArea/FloorZone/Floor/Points" unique_id=58913487]
+
+[node name="L0" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1988212899]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-309, -30)
+
+[node name="L1" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1378271780]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-309, 40)
+
+[node name="L2" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1113913886]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-231, 18)
+
+[node name="L3" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1694559194]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-190, 40)
+
+[node name="L4" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=2116284273]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-159, 21)
+
+[node name="L5" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1218141767]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-78, 1)
+
+[node name="L6" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1506440846]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-83, 49)
+
+[node name="L7" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1194679942]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-91, -16)
+
+[node name="L8" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=412025666]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-52, 21)
+
+[node name="L9" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1379216270]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-20, 21)
+
+[node name="L10" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1459171541]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-302, -18)
+
+[node name="L11" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1994436046]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-304, 28)
+
+[node name="L12" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=2053635359]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-197, 14)
+
+[node name="L13" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=837138521]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-197, 49)
+
+[node name="L14" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=290940074]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-295, 45)
+
+[node name="L15" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1298464681]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-298, 6)
+
+[node name="L16" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1077456034]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-290, 32)
+
+[node name="L17" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1308535789]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-197, -4)
+
+[node name="L18" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1900820772]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-275, 18)
+
+[node name="L19" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1795451773]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-179, 11)
+
+[node name="L20" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=195090691]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-117, 19)
+rotation = -0.000660377
+
+[node name="L21" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1592149029]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-78, -19)
+
+[node name="L22" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=494948671]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-78, 32)
+
+[node name="L23" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1669017919]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-78, 45)
+
+[node name="L24" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=518314459]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-88, -30)
+
+[node name="L25" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=329181545]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-88, 14)
+
+[node name="L26" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=325353885]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-197, -25)
+
+[node name="L27" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1681074068]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-290, -33)
+
+[node name="L28" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=2121535308]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-179, -27)
+
+[node name="L29" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/L-points" unique_id=1182686175]
+modulate = Color(0.43529412, 1, 0, 1)
+position = Vector2(-313, 1)
+
+[node name="Booths" type="Node2D" parent="GameArea/FloorZone/Floor/Points" unique_id=633706506]
+
+[node name="TopBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=289686671]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(260, -13)
+
+[node name="MidBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=1638161894]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(260, 17)
+
+[node name="BotBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=820818808]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(260, 52)
+
+[node name="TopExitBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=343833414]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(280, -5)
+
+[node name="MidExitBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=636751554]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(280, 23)
+
+[node name="BotExitBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=1513649319]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(280, 58)
+
+[node name="Entries" type="Node2D" parent="GameArea/FloorZone/Floor/Points" unique_id=982626282]
+
+[node name="TopEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=262482228]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(16, -13)
+
+[node name="MidEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=1102359735]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(16, 17)
+
+[node name="BotEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=955378413]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(16, 52)
+
+[node name="TopExitEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=1134183671]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(16, -1)
+
+[node name="MidExitEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=657414061]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(16, 27)
+
+[node name="BotExitEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=1944410853]
+modulate = Color(0, 0.93333334, 1, 1)
+position = Vector2(16, 62)
+
+[node name="Characters" type="Node2D" parent="GameArea/FloorZone/Floor" unique_id=1242553424]
+y_sort_enabled = true
+
+[node name="Guard1" parent="GameArea/FloorZone/Floor/Characters" unique_id=1832012192 instance=ExtResource("25_seu75")]
+position = Vector2(33, -16)
+speed = 20.0
+anim_prefix = "Guard0"
+start_flip_h = true
+idle_fps = 1.0
+
+[node name="Guard2" parent="GameArea/FloorZone/Floor/Characters" unique_id=392101467 instance=ExtResource("25_seu75")]
+position = Vector2(33, 14)
+speed = 20.0
+anim_prefix = "Guard0"
+start_flip_h = true
+idle_fps = 1.0
+
+[node name="Guard3" parent="GameArea/FloorZone/Floor/Characters" unique_id=470858775 instance=ExtResource("25_seu75")]
+position = Vector2(33, 50)
+speed = 20.0
+anim_prefix = "Guard0"
+start_flip_h = true
+idle_fps = 1.0
+
+[node name="Guard4" parent="GameArea/FloorZone/Floor/Characters" unique_id=118800798 instance=ExtResource("25_seu75")]
+position = Vector2(242, -16)
+speed = 20.0
+anim_prefix = "Guard0"
+start_flip_h = true
+idle_fps = 1.0
+
+[node name="Guard5" parent="GameArea/FloorZone/Floor/Characters" unique_id=772412992 instance=ExtResource("25_seu75")]
+position = Vector2(242, 14)
+speed = 20.0
+anim_prefix = "Guard0"
+start_flip_h = true
+idle_fps = 1.0
+
+[node name="Guard6" parent="GameArea/FloorZone/Floor/Characters" unique_id=1936669592 instance=ExtResource("25_seu75")]
+position = Vector2(242, 50)
+speed = 20.0
+anim_prefix = "Guard0"
+start_flip_h = true
+idle_fps = 1.0
+
+[connection signal="pressed" from="GameArea/Drawer/Handle" to="GameArea/Drawer" method="toggle"]
+[connection signal="toggled" from="GameArea/ShutterSwitchUp" to="GameArea/ShutterSwitchUp" method="_on_toggled"]
+[connection signal="pressed" from="GameArea/Introscope/Handle" to="GameArea/Introscope" method="toggle"]
