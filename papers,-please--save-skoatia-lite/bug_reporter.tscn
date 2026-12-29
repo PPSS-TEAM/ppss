@@ -1,0 +1,345 @@
+[gd_scene format=3 uid="uid://dpsbws1t3kkgd"]
+
+[ext_resource type="Script" uid="uid://bbwjo2mbufpk0" path="res://bug_reporter.gd" id="1_v0jmi"]
+[ext_resource type="Texture2D" uid="uid://bksang28yxgx0" path="res://main_menu/images/BugReport.png" id="2_u0osp"]
+[ext_resource type="AudioStream" uid="uid://ddtdoo4tlk8qx" path="res://sounds/button-up.wav" id="3_6hidb"]
+[ext_resource type="FontFile" uid="uid://4g37qgd4jrd6" path="res://Fonts/53Veda-U--misaki_gothic.ttf" id="4_o0pca"]
+[ext_resource type="FontFile" uid="uid://dcnpgod3ec44f" path="res://Fonts/Bangalor-U--elisat10.ttf" id="5_xfgct"]
+[ext_resource type="FontFile" uid="uid://cpkg47liwyfxj" path="res://Fonts/MiniKylie-U--misaki_gothic.ttf" id="6_7mv8h"]
+[ext_resource type="FontFile" uid="uid://b4scgoa6tehf1" path="res://Fonts/04B03-U--misaki_gothic.ttf" id="7_jph5b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0jmi"]
+atlas = ExtResource("2_u0osp")
+region = Rect2(0, 0, 21, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0osp"]
+atlas = ExtResource("2_u0osp")
+region = Rect2(0, 21, 21, 21)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_grabber"]
+bg_color = Color(0.65, 0.65, 0.65, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_grabber_hi"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_track"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.12, 0.12, 0.12, 1)
+
+[sub_resource type="Theme" id="Theme_6hidb"]
+default_font = ExtResource("4_o0pca")
+default_font_size = 8
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_scroll_grabber_hi")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_scroll_grabber_hi")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_track")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hidb"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(0.75, 0.75, 0.75, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 7.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(0.05, 0.05, 0.05, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
+color = Color(0.45, 0.45, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.04, 0.04, 0.04, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_focus"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jph5b"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ovli"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.75, 0.75, 0.75, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcx6h"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knrk2"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.05, 0.05, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.35, 0.35, 1)
+
+[node name="BugReporter" type="CanvasLayer" unique_id=1737574687 node_paths=PackedStringArray("toggle_button", "report_popup", "close_button", "comment_input", "tg_input", "send_button", "status_label")]
+process_mode = 3
+layer = 100
+script = ExtResource("1_v0jmi")
+toggle_button = NodePath("ToggleButton")
+report_popup = NodePath("ReportPopup")
+close_button = NodePath("ReportPopup/Panel/Margin/Layout/Header/CloseButton")
+comment_input = NodePath("ReportPopup/Panel/Margin/Layout/CommentInput")
+tg_input = NodePath("ReportPopup/Panel/Margin/Layout/TgInput")
+send_button = NodePath("ReportPopup/Panel/Margin/Layout/Footer/SendButton")
+status_label = NodePath("ReportPopup/Panel/Margin/Layout/Footer/StatusLabel")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1583997936]
+stream = ExtResource("3_6hidb")
+
+[node name="ToggleButton" type="TextureButton" parent="." unique_id=1423380021]
+texture_filter = 1
+offset_left = 8.0
+offset_top = 17.0
+offset_right = 29.0
+offset_bottom = 38.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_v0jmi")
+texture_pressed = SubResource("AtlasTexture_u0osp")
+texture_hover = SubResource("AtlasTexture_u0osp")
+texture_disabled = SubResource("AtlasTexture_u0osp")
+
+[node name="ReportPopup" type="Control" parent="." unique_id=1860544534]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="ReportPopup" unique_id=1111866064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="ReportPopup" unique_id=1697566217]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -135.0
+offset_right = 200.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme = SubResource("Theme_6hidb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_6hidb")
+
+[node name="Margin" type="MarginContainer" parent="ReportPopup/Panel" unique_id=256926502]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Layout" type="VBoxContainer" parent="ReportPopup/Panel/Margin" unique_id=922341248]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="ReportPopup/Panel/Margin/Layout" unique_id=1604901634]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ReportPopup/Panel/Margin/Layout/Header" unique_id=690273227]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_xfgct")
+theme_override_font_sizes/font_size = 16
+text = "СООБЩИТЬ ОБ ОШИБКЕ"
+
+[node name="CloseButton" type="Button" parent="ReportPopup/Panel/Margin/Layout/Header" unique_id=1764066158]
+custom_minimum_size = Vector2(24, 20)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_fonts/font = ExtResource("6_7mv8h")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+action_mode = 0
+text = "X"
+
+[node name="Separator" type="HSeparator" parent="ReportPopup/Panel/Margin/Layout" unique_id=1066859158]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_sep")
+
+[node name="InfoLabel" type="Label" parent="ReportPopup/Panel/Margin/Layout" unique_id=12268764]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_constants/line_spacing = 2
+text = "По вопросам обращайтесь к @bekirou в Telegram - MAX не ждите. Кнопка скрывается на O (Щ)."
+autowrap_mode = 3
+
+[node name="TgInput" type="LineEdit" parent="ReportPopup/Panel/Margin/Layout" unique_id=268019522]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.48, 0.48, 0.48, 1)
+theme_override_colors/caret_color = Color(1, 1, 1, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 0.25)
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Ваш @username в Telegram (необязательно)"
+
+[node name="CommentLabel" type="Label" parent="ReportPopup/Panel/Margin/Layout" unique_id=1376832349]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Что случилось:"
+
+[node name="CommentInput" type="TextEdit" parent="ReportPopup/Panel/Margin/Layout" unique_id=1565163859]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/search_result_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_colors/caret_color = Color(1, 1, 1, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 0.25)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+theme_override_styles/focus = SubResource("StyleBoxFlat_input_focus")
+placeholder_text = "Опишите проблему..."
+wrap_mode = 1
+
+[node name="Footer" type="HBoxContainer" parent="ReportPopup/Panel/Margin/Layout" unique_id=1350283124]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SendButton" type="Button" parent="ReportPopup/Panel/Margin/Layout/Footer" unique_id=1442156303]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 1)
+theme_override_fonts/font = ExtResource("7_jph5b")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_jph5b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2ovli")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xcx6h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_knrk2")
+action_mode = 0
+text = "ОТПРАВИТЬ"
+
+[node name="StatusLabel" type="Label" parent="ReportPopup/Panel/Margin/Layout/Footer" unique_id=1657750048]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_constants/line_spacing = 2
+autowrap_mode = 3

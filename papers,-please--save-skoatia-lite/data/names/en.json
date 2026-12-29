@@ -1,0 +1,13 @@
+{
+	"_note": "One entry per string in quotes. Comma after every item except the last. Gendered surnames: Male/Female. Keep under ~20 chars (passport width is 130 px). Fallback for locales without their own file.",
+"names_m": [
+		"Urban Libera",
+		"Tomas Anders",
+		"Sid Vicious"
+	],
+	"names_f": [],
+	"first_m": [],
+	"first_f": [],
+	"last": [],
+	"easter_eggs": []
+}

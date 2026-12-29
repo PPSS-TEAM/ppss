@@ -2442,7 +2442,6 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 "
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lqdmi"]
-load_path = "res://.godot/imported/Checkbox.png-a5a4dae09300e3507deac03df9be6577.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjrpx"]
 atlas = SubResource("CompressedTexture2D_lqdmi")
@@ -2453,14 +2452,12 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 "
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jllyw"]
-load_path = "res://.godot/imported/Checkbox.png-a5a4dae09300e3507deac03df9be6577.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_djdkr"]
 atlas = SubResource("CompressedTexture2D_jllyw")
 region = Rect2(0, 0, 15, 15)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gg1mt"]
-load_path = "res://.godot/imported/Checkbox.png-a5a4dae09300e3507deac03df9be6577.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ocwh6"]
 atlas = SubResource("CompressedTexture2D_gg1mt")

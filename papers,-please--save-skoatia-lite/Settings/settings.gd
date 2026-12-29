@@ -44,11 +44,13 @@ func _ready() -> void:
 	music_btn_plus.pressed.connect(_on_music_btn_pressed.bind(true))
 	music_btn_minus.pressed.connect(_on_music_btn_pressed.bind(false))
 
+# В _ready(), замени строки настройки чекбокса и resolution_option:
 	var is_fullscreen = DisplayServer.window_get_mode() in fullscreen_mimic_states
 	fullscreen_checkbox.button_pressed = is_fullscreen
 	fullscreen_checkbox.toggled.connect(_on_fullscreen_toggled)
+	get_viewport().size_changed.connect(_sync_fullscreen_ui)
 
-	resolution_option.disabled = is_fullscreen
+	resolution_option.disabled = is_fullscreen or OS.has_feature("web")
 	for resolution in resolutions:
 		resolution_option.add_item(str(resolution.x) + "x" + str(resolution.y))
 
@@ -56,9 +58,13 @@ func _ready() -> void:
 	var current_index = resolutions.find(current_resolution)
 	if current_index != -1:
 		resolution_option.selected = current_index
-	
+
 	resolution_option.item_selected.connect(_on_resolution_selected)
-		
+
+func _sync_fullscreen_ui() -> void:
+	var is_fullscreen = DisplayServer.window_get_mode() in fullscreen_mimic_states
+	fullscreen_checkbox.set_pressed_no_signal(is_fullscreen)
+	resolution_option.disabled = is_fullscreen or OS.has_feature("web")
 
 func _on_fullscreen_toggled(toggled_on: bool) -> void:
 	if toggled_on:
@@ -66,11 +72,14 @@ func _on_fullscreen_toggled(toggled_on: bool) -> void:
 		resolution_option.disabled = true
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		resolution_option.disabled = false
-	WindowGlobal.center_window()
+		resolution_option.disabled = OS.has_feature("web")
+		if not OS.has_feature("web"):
+			WindowGlobal.center_window()
 	_on_settings_changed()
 
 func _on_resolution_selected(index: int) -> void:
+	if OS.has_feature("web"):
+		return
 	var new_size = resolutions[index]
 	DisplayServer.window_set_size(new_size)
 	WindowGlobal.center_window()

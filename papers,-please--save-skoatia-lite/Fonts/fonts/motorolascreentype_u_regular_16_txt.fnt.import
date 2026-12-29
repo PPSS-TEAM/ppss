@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d07i7baj2724h"
+path="res://.godot/imported/motorolascreentype_u_regular_16_txt.fnt-6f2f8e479f55d2a07a7cecca1df201a0.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/motorolascreentype_u_regular_16_txt.fnt"
+dest_files=["res://.godot/imported/motorolascreentype_u_regular_16_txt.fnt-6f2f8e479f55d2a07a7cecca1df201a0.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

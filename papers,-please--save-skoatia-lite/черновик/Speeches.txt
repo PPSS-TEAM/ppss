@@ -1,0 +1,528 @@
+inspector
+	ask-purpose
+		What is the purpose of your trip?
+		What is the purpose?
+		Why you come here?
+		Welcome to Republika Srpska, your purpose, please.
+		Welcome to the RS., your purpose, please.
+		What's the purpose?
+		What's your purpose?
+		Purpose?
+	ask-welcomehome
+		?Traveler/Nationality==Arstotzka 	Welcome back.
+		?Traveler/Nationality==Arstotzka 	Welcome back, citizen.
+		*ask-approved-foreigner
+		*ask-approved
+	ask-duration
+		Duration of stay?
+		How long?
+		And about the duration?
+		How long do you stay?
+		And how long?
+		And the duration?
+		Adn the duration of stay?
+	ask-wrong-duration
+		The length of your stay is different.
+		The length of your stay is wrong.
+		The time is different.
+	ask-forgery-missing
+		This document is missing its seal.
+		There is no seal here.
+		I do not see the required seal here.
+		*ask-forgery-wrong
+	ask-forgery-wrong
+		This document is forged.
+		This is a forgery.
+		The seal is wrong.
+	ask-forgery-entrypermit
+		?EntryPermit/Emblem/MinistryOfAdmission==NONE *ask-forgery-missing
+		?AccessPermit/Emblem/MinistryOfAdmission==NONE *ask-forgery-missing
+		*ask-forgery-wrong		
+	ask-forgery-workpermit
+		WorkPermit/Emblem/MinistryOfLabor==NONE *ask-forgery-missing
+		*ask-forgery-wrong	
+	ask-forgery-diplomaticauth
+		DiplomaticAuth/Emblem/DiplomaticAuthObristan==NONE *ask-forgery-diplomaticauth-missing
+		DiplomaticAuth/Emblem/DiplomaticAuthAntegria==NONE *ask-forgery-diplomaticauth-missing
+		DiplomaticAuth/Emblem/DiplomaticAuthRepublia==NONE *ask-forgery-diplomaticauth-missing
+		DiplomaticAuth/Emblem/DiplomaticAuthPoland==NONE *ask-forgery-diplomaticauth-missing
+		DiplomaticAuth/Emblem/DiplomaticAuthImpor==NONE *ask-forgery-diplomaticauth-missing
+		DiplomaticAuth/Emblem/DiplomaticAuthKolechia==NONE *ask-forgery-diplomaticauth-missing
+		DiplomaticAuth/Emblem/DiplomaticAuthCzechoslovkia==NONE *ask-forgery-diplomaticauth-missing
+		*ask-forgery-wrong
+	ask-forgery-diplomaticauth-missing
+		This authorization is missing its one of the seals.
+		One of the seals is missing.
+	ask-forgery-idcard
+		This I.D. contains false information.
+		This I.D. information is wrong.
+		Something is wrong.
+	ask-wrong-birthdate
+		These dates do not match.
+		Your birth is different.
+		There are different numbers here.
+	ask-expired-paper
+		This document has expired.
+		You cannot enter using an expired document.
+		This paper is no longer can be used.
+	ask-missing-passport
+		Where is the passport?
+		A passport is required.
+		A passport is required to bypass.
+	ask-missing-entrypermit
+		Where is the entry permit?
+		You have no entry permit.
+		The entry permit is missing.
+	ask-missing-accesspermit
+		Where is the access permit?
+		You have no access permit.
+		The access permit is missing.
+	ask-missing-diplomatauth
+		Bosnians diplomats need a diplomatic authorization paper.
+		N.A.T.O. diplomats require an authorization paper.
+		The diplomat authorization paper is missing.
+	ask-missing-transportpermit
+		Where is the transport permit?
+		Transportation purpose require a special permit.
+		The transport permit is missing.
+	ask-missing-workpermit
+		Where is the work pass?
+		You have no work pass.
+		The work pass is missing.
+	ask-missing-idcard
+		Where is your ID card?
+		I need your ID card.
+		ID card is missing.
+	ask-missing-testresult
+		You need a certificate.
+		You need a Polio test.
+	ask-wrong-name
+		These names do not match.
+		Your name is different here.
+		These names are different.
+	ask-fingerprints
+		I'll need to collect your fingerprints.
+		I'm going to verify your identity.
+		Your identity is going to verified.
+	ask-wrong-workend
+		You are not authorized to work this long.
+		This work pass expires before your visit.
+		*ask-expired-paper
+	ask-wrong-idnumber
+		These numbers do not match.
+		There is a discrepancy here.
+		There are two different numbers here.
+	ask-wrong-face
+		This does not look like you.
+		Your picture. It is different.
+		Your appearance has changed.
+	ask-wrong-issuingcity
+		This issuing city is incorrect.
+		Your passport has false information.
+		Issuing city is incorrect.
+	ask-wrong-stay
+		*ask-wrong-purpose
+	ask-wrong-gender
+		?Passport/Gender==M You are a man?
+		?Passport/Gender==M It says here that you are male.
+		?Passport/Gender==F You are a woman?
+		?Passport/Gender==F Your passport says you are female.
+		Are you a woman or a man?
+		You are male or female?
+	ask-wrong-gender-again
+		?Passport/Gender==M You are a man.
+		?Passport/Gender==M The photo feature that you are male.
+		?Passport/Gender==F You are a woman.
+		?Passport/Gender==F The photo feature that you are female.
+		There is a problem with your documentation.
+	ask-wrong-purpose
+		?EntryPermit/Purpose==work 			This entry permit is for work.
+		?EntryPermit/Purpose==transit 		You are authorized for transit only.
+		?EntryPermit/Purpose==transport		You are authorized for transport only.
+		?EntryPermit/Purpose==visit 		You have only a visitors entry permit.
+		?EntryPermit/Purpose==immigrate		This permit is for immigrating.
+		?AccessPermit/Purpose==work 		This access permit is for work.
+		?AccessPermit/Purpose==transit 		You are authorized for transit only.
+		?AccessPermit/Purpose==transport	You are authorized for transport only.
+		?AccessPermit/Purpose==visit	 	You have only a visitors access permit.
+		?AccessPermit/Purpose==immigrate	This permit is for immigrating.
+		Your entry purpose does not match up.
+		This entry permit purpose does not match.
+		Your purpose is different.
+	ask-approved-foreigner Traveler/Purpose
+		=work		Work hard.
+		=work 		Enjoy your work.
+		=transit 	Enjoy your trip.
+		=transit 	Don't cause any trouble.
+		=transport 	Carry on.
+		=transport 	Finish your delivery.
+		=visit 		Enjoy your stay.
+		=visit 		Enjoy your visit.
+		=immigrate	Enjoy your new life.
+		=immigrate	Good luck.
+		=NotBlowUp	...
+		=diplomat	Please go on.
+		=diplomat	Don't cause any serious trouble.
+		Good Luck.
+	ask-approved
+		?Traveler/Nationality==Arstotzka	Welcome back.
+		?Traveler/Nationality==Arstotzka	Welcome back, citizen.
+		?Traveler/Nationality!=Arstotzka	*ask-approved-foreigner
+	ask-nativesonly
+		?Traveler/Nationality==Arstotzka	It contains error.
+		?Traveler/Nationality==Arstotzka	*ask-wrong-information
+		?Traveler/Nationality!=Arstotzka	Bosnian Serbs only.
+		?Traveler/Nationality!=Arstotzka	*ask-wrong-nation
+	ask-wrong-nation Traveler/Nationality
+		=Obristan 	No entry from Croatia.
+		=Obristan 	Croats are not welcome.
+		=Obristan 	No Croatians.
+		=Kolechia 	No entry from Bosnians.
+		=Kolechia 	No Bosnians.
+		=Kolechia 	Bosnians are not welcome.
+		=UnitedFed 	No entry from Slovenia.
+		=UnitedFed 	Slovenes must not allowed.
+		=UnitedFed 	No one from Slovenia is allowed to enter.
+		=Antegria	No entry from Montenegro.
+		=Antegria 	Montenegrins are not welcome.
+		=Antegria 	No Montenegrins.
+		=Republia	No entry from Serbia.
+		=Arstotzka	No entry from Republika Srpska.
+		=Impor		No entry from Macedonia.
+	ask-confiscate-passport
+		Your passport must be confiscated.
+		This passports must be confiscated.
+		You have no right to retain your passport.
+	ask-confiscated-passport
+		Call the number in the Visa Slip.
+		Call the number in the Visa Slip description.
+	ask-search
+		Face the scanner.
+		Turn towards the scanner.
+		Look at the scanner.
+	ask-detain
+		Wait here.
+		You have been detained.
+		Please wait here.
+		*ask-detain-enabled
+	ask-wanted
+		You got some problem, you know that.
+		You have a bad history.
+		You have an interesting face.
+	ask-search-enabled
+		You must be searched.
+		Please stand still.
+		There are some problem.
+	ask-detain-enabled Traveler/Nationality
+		=Kolechia 	There is a policy in place for people from Bosnia.
+		=Kolechia 	People from Bosnia must be detained.
+		=Kolechia 	Terrorists must be detained.
+		=Antergia 	There is a policy in place for people from Montenegro.
+		=Antergia 	People from Montenegro must be detained.
+		=Antergia 	No Montenegrins.
+		=Obristan 	There is a policy in place for people from Croatia.
+		=Obristan 	People from Croatia must be detained.
+		=Obristan 	No Croatians.
+		People like you are not allowed here.
+		Your people are not allowed to access.
+	ask-fingerprint-enabled
+		You have been selected for random fingerprinting.
+		Your fingerprints must be collected.
+		We need your fingerprints.
+		*ask-fingerprints
+	ask-wrong-entryticket-date
+		This ticket is for another day.
+		You cannot enter today.
+		The date on this pass is wrong.
+	ask-wrong-transport-date
+		This delivery is for another day.
+		You cannot delivery today.
+		The date on this permit is wrong.
+	ask-missing-entryticket
+		You cannot enter without a ticket.
+		Foreigners must present an entry ticket.
+		Where is your entry ticket?
+	ask-missing-immipermit
+		You cannot immigrate here without a permit.
+		To immigrate here, you must have a permit.
+		Where is your immigration permit?
+	ask-missing-poliotest
+		You cannot access here without a test certificate.
+		To access here, you must have a test certificate.
+		Where is your test certificate?
+	ask-expired-test
+		The test can last only to two days.
+		The test was expired.
+		Test result can only last to two days maximum.
+	ask-wrong-alias
+		There is no record of this name.
+		I cannot verify your alias.
+		*ask-wrong-identity
+	ask-wrong-fingerprints
+		Your fingerprints do not match our records.
+		I cannot verify your fingerprints.
+		*ask-wrong-identity
+	ask-wrong-identity
+		I cannot verify your identity.		
+		Your identity does not match.
+		Your identity cannot verify.
+	ask-contraband
+		There is zero tolerance for your kind.
+		You have made a mistake coming here.
+		You must be detained.
+	ask-wrong-height
+		Your height is different.
+		Your height is wrong.
+		The height here does not look correct.
+		Your height is incorrect.
+	ask-wrong-weight
+		Your weight is different.
+		Your weight is wrong.
+		The weight here does not look correct.
+		Your weight is incorrect.
+	ask-wrong-information
+		This information does not look correct.
+		This is incorrect.
+		This paper have false information.
+	ask-no-days
+		You cant get in here more than 14 days.
+		14 days only.
+		No more than 14 days.
+	ask-no-immi
+		You cant move to Republika Srpska.
+		You are not allowed to immigrate.
+		You cant live here.
+
+traveler
+	state-purpose	Speech/Purpose
+		=visit		Visiting.
+		=visit		Just visiting.
+		=visit 		I am visiting relatives.
+		=visit 		Visiting friends.
+		=visit 		I come for visit.
+		=transport	Transport.
+		=transport	I come to deliver goods.
+		=transport	I am transporting packages.
+		=transit 	Transit.
+		=transit	I pass through.
+		=transit 	Transit through the country.
+		=work 		Work.
+		=work		I come to work.
+		=work 		I have job here.
+		=work 		I plan to work.
+		=immigrate	Immigrate.
+		=immigrate	I plan to move here.
+		=immigrate 	I am immigrating to Republika Srpska.
+		=immigrate	?Passport/Gender==F I going to live with my husband.
+		=immigrate	?Passport/Gender==M I going to live with my wife.
+		=NotBlowUp	Not going to blow up!
+		=diplomat	I am here for a special meeting.
+		=diplomat	I am here for special reasons.
+		=diplomat	I am a diplomat.
+		=diplomat	I here to work with the Republika Srpska government.
+	mistake-prefix
+		Right.
+		I make mistake.
+		Oh, I forgot.
+		Sorry.
+	wrong-purpose Traveler/Purpose
+		=visit 		*mistake-prefix I am just visiting.
+		=transport 	*mistake-prefix I am transporting goods.
+		=transit 	*mistake-prefix I just pass through.
+		=work 		*mistake-prefix I have come to work.
+		=immigrate 	*mistake-prefix I move here permanently.
+		=diplomat 	*mistake-prefix I am a diplomat.
+	random-stay
+		?Traveler/Purpose==transport It only takes
+		?Traveler/Purpose==transport It takes
+		I stay
+		I remain for
+		It will be
+		Uh...
+		Just
+		For
+	fingerprint
+		Here.
+		Is this ok?
+		Here are my fingerprints.
+		Ok, here.
+	state-duration	Speech/Duration
+		=0		I remain here forever.
+		=0.07	*random-stay 2 days.
+		=0.07	*random-stay maybe couple days.
+		=0.07	*random-stay roughly 2 days
+		=0.07	*random-stay around two days or so.
+		=0.07	*random-stay couple days.
+		=0.25	*random-stay a week.
+		=0.25	*random-stay maybe week or two.
+		=0.25	*random-stay maybe a week.
+		=0.25	*random-stay around a week.
+		=0.25	*random-stay one week.
+		=0.5	*random-stay 14 days.
+		=0.5	*random-stay couple weeks.
+		=0.5	*random-stay only two weeks.
+		=0.5	*random-stay two weeks.
+		=1		*random-stay a month.
+		=1		*random-stay maybe a month or two.
+		=1		*random-stay around a month.
+		=2		*random-stay around two months.
+		=2		*random-stay 8 weeks.
+		=2		*random-stay couple months.
+		=2		*random-stay two months.
+		=3		*random-stay 90 days.
+		=3		*random-stay around three months.
+		=3		*random-stay three months.
+		=3		*random-stay maybe three months.
+		=6		*random-stay six months.
+		=6		*random-stay half a year.
+		=6		*random-stay around six months.
+		=12		*random-stay one year.
+		=12		*random-stay full year.
+		=12		*random-stay a year.
+	wrong-duration	Traveler/Duration
+		*mistake-prefix *state-duration
+	wrong-duration2
+		*default
+	wrong-gender
+		?Passport/Gender==F	Of course I am a woman.
+		?Passport/Gender==F	I am a woman.
+		?Passport/Gender==M	I promise you I am a man.
+		?Passport/Gender==M	I am a man.
+		The passport is correct.
+		Why do you ask?
+		As the document says.
+		What kind of this question?
+	wrong-gender-again	
+		?Passport/Gender==F	I swear I am a woman.
+		?Passport/Gender==F	Seriously? I am a woman.
+		?Passport/Gender==M	I swear I am a man.
+		?Passport/Gender==M	I am a real man.
+		Why do you even ask?
+		As the document says.
+	missing-passport
+		I lost it.
+		Is required?
+		Oh no, I forgot.
+	missing-permit
+		I lost it.
+		Do I need one?
+		Is required?
+		Oh, I forgot about it.
+		I did not know it was required.
+	missing-entrypermit
+		*missing-permit			
+	missing-workpermit
+		*missing-permit
+		I will get one after I enter.
+	missing-accesspermit
+		*missing-permit
+	missing-idcard
+		I forgot.
+		Oh, I forgot about it.
+		I lost it.
+	hidden-paper
+		Here it is.
+		Sorry. I have it here.
+		I have it here.
+		Of course, here.
+		Oh...Here.
+		Wait a minute, here.
+	expired-permit
+		I forgot the time.
+		I was busy.
+		I didnt know that.
+	expired-passport
+		*expired-permit
+		Oh.
+	expired-test
+		I didnt know that.
+		I dont know how this work.
+		I didnt know that the test was expired.
+		I thought it's still usable.
+	wrong-face
+		It is an old picture.
+		I do not know what to say. It is me.
+		What?That is my picture.
+	wrong-name
+		I have two different names.
+		I have multiple names.
+		I have several different names.
+		*wrong-idnumber
+	wrong-idnumber
+		It must be a mistake.
+		I think they typed wrong.
+		I think they printed wrong.
+		*default
+	wrong-workend
+		What? No.
+		I will renew the pass soon.
+		I dont need it anymore.
+		My entry permit is longer than I need.
+		That paper is no longer be used.
+		*expired-permit
+	wrong-entryticket-date
+		Oh, I think I see wrong date.
+		You should check again, maybe.
+		Sorry, I dont see the time.
+		*default
+	wrong-transport-date
+		Oh, I think I see wrong date.
+		I think I delivery the wrong date.
+		You should check again, maybe.
+	missing-entryticket
+		I do not know what that is.
+		Is required?
+		It was lost.		
+	forgery
+		...
+		What?
+		It must be a mistake.
+		It must be a misunderstanding.
+	missing-seal
+		I remember that...
+		*forgery
+	wrong-seal
+		Is what?
+		What?
+		*forgery
+	detain
+		?Traveler/Purpose == diplomat	You cannot detain me.
+		?Traveler/Purpose == diplomat	You have no authority over me!
+		?Traveler/Purpose == diplomat	I'm a diplomat, you cannot detain me.
+		What is going on?
+		What is happening?
+		Wha?
+	detain-enabled
+		?Traveler/Nationality == Kolechia	What kind of that rule?
+		What are you talking about?
+		I know nothing about this.
+		Wah, what?
+		I dont like your words.
+	contraband
+		...
+		What?
+		I know nothing.
+		Is it so obvious?
+		*default
+	wrong-height
+		Perhaps my shoes are different.
+		It is a natural difference.
+		Maybe I changed too much.
+		*default
+	wrong-weight
+		I am wearing different shoes.
+		My weight has changed naturally.
+		It is a natural difference.
+		Maybe I changed too much.
+		*default	
+	default
+		Wha?
+		What?
+		I know nothing about this.
+		Uh...
+		...
+	confiscated-passport
+		Where's my passport?
+		My passport, Please.
+		You are still holding my passport.
+

@@ -6,37 +6,123 @@
 [ext_resource type="Texture2D" uid="uid://dpx2uofy464ch" path="res://environment/Wall.png" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://bf3gh77b8xy0a" path="res://environment/floor.png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://1tcw5eqp1rvt" path="res://environment/Drawer.png" id="4_4c57u"]
+[ext_resource type="Script" uid="uid://5m1aql70ucnq" path="res://environment/booth_person.gd" id="4_4lmeg"]
+[ext_resource type="Script" uid="uid://b8usp6cwka3ua" path="res://faces/palettes/person_palette.gd" id="5_0cp0l"]
 [ext_resource type="Texture2D" uid="uid://bol7mpjmv0nvw" path="res://environment/ShutterSwitchUp.png" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://b7bdtove3u33q" path="res://environment/ShutterSwitchDown.png" id="6_272bh"]
-[ext_resource type="Script" uid="uid://wmh6ybjvr61w" path="res://slide_panel.gd" id="6_w48qg"]
-[ext_resource type="Script" uid="uid://d4c4tr347vt4r" path="res://shutter_switch_up.gd" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://1r1plqnlt81k" path="res://faces/Passenger.tscn" id="6_d2t1y"]
+[ext_resource type="Script" uid="uid://wmh6ybjvr61w" path="res://environment/slide_panel.gd" id="6_w48qg"]
+[ext_resource type="Script" uid="uid://d4c4tr347vt4r" path="res://environment/shutter_switch_up.gd" id="7_272bh"]
+[ext_resource type="Resource" uid="uid://c0aj0lvr5rtbe" path="res://faces/palettes/pal_arstotzka.tres" id="7_gngh3"]
+[ext_resource type="Resource" uid="uid://bdewgkaryoq3u" path="res://faces/palettes/pal_ezic.tres" id="8_0n3wm"]
 [ext_resource type="AudioStream" uid="uid://c7vhput1rbg6r" path="res://sounds/drawer-open.wav" id="8_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://cnvwkuhuhhxe3" path="res://environment/Shutter.png" id="8_5vw27"]
 [ext_resource type="AudioStream" uid="uid://xvmwdkvsvj0f" path="res://sounds/drawer-close.wav" id="9_0odxb"]
 [ext_resource type="Texture2D" uid="uid://blggao5dtako6" path="res://environment/Introscope.png" id="9_kek77"]
-[ext_resource type="Script" uid="uid://dncyxw5tu1vsr" path="res://shutter.gd" id="9_vivmo"]
+[ext_resource type="Script" uid="uid://dncyxw5tu1vsr" path="res://environment/shutter.gd" id="9_vivmo"]
+[ext_resource type="Resource" uid="uid://ci2uk8t0r81d5" path="res://faces/palettes/pal_romantism.tres" id="9_wnkbs"]
+[ext_resource type="Resource" uid="uid://b68pxds4fwn5s" path="res://faces/palettes/pal_kolehia.tres" id="10_f6a44"]
 [ext_resource type="Texture2D" uid="uid://c2v5fgu55enmo" path="res://environment/Scales.png" id="11_efxa6"]
+[ext_resource type="Resource" uid="uid://bm3g00uqab5sf" path="res://faces/palettes/pal_realism.tres" id="11_uypp3"]
 [ext_resource type="AudioStream" uid="uid://ddtdoo4tlk8qx" path="res://sounds/button-up.wav" id="12_82xsv"]
+[ext_resource type="Resource" uid="uid://dsuxpamask4x8" path="res://faces/palettes/res_democrian.tres" id="12_blkrb"]
 [ext_resource type="Texture2D" uid="uid://cpsxtqutw6mfg" path="res://environment/Pc.png" id="12_dg77c"]
+[ext_resource type="Resource" uid="uid://dni4ittke4dtk" path="res://faces/palettes/pal_republian.tres" id="13_abqjc"]
 [ext_resource type="AudioStream" uid="uid://b51d3cogiyqui" path="res://sounds/shutter-rise.wav" id="13_getpj"]
+[ext_resource type="Resource" uid="uid://big8g1t8unsy0" path="res://faces/palettes/pal_tailon.tres" id="14_6iyjs"]
 [ext_resource type="AudioStream" uid="uid://bxlnn0j5pak2" path="res://sounds/shutter-drop.wav" id="14_ryguw"]
+[ext_resource type="Resource" uid="uid://b0kfw8d7gaas" path="res://faces/palettes/pal_glamour.tres" id="15_blkrb"]
 [ext_resource type="Texture2D" uid="uid://b3ndogh8y13pm" path="res://environment/OuterBooth.png" id="16_2cqfq"]
+[ext_resource type="Resource" uid="uid://d25d701o0qdh6" path="res://faces/palettes/pal_sasha.tres" id="16_4w656"]
 [ext_resource type="AudioStream" uid="uid://bpd6kg86rsa75" path="res://sounds/introscope-open.wav" id="16_ryguw"]
 [ext_resource type="AudioStream" uid="uid://6if0v0ipegsp" path="res://sounds/introscope-close.wav" id="17_d13ii"]
+[ext_resource type="Resource" uid="uid://b8og2vlndusr4" path="res://faces/palettes/pal_alena.tres" id="17_e71vb"]
+[ext_resource type="Resource" uid="uid://ducv6i67rycgf" path="res://faces/palettes/pal_krauvec.tres" id="17_rnkwl"]
 [ext_resource type="AudioStream" uid="uid://boefaed00om2h" path="res://sounds/airport-ambient.mp3" id="17_yaehf"]
-[ext_resource type="Script" uid="uid://ru50qytdhf7d" path="res://floor_manager.gd" id="24_kq58d"]
+[ext_resource type="Resource" uid="uid://b8frjcl7ntu35" path="res://faces/palettes/pal_vice.tres" id="18_rnkwl"]
+[ext_resource type="Resource" uid="uid://dlv0a8g0ne11a" path="res://faces/palettes/pal_vonel.tres" id="19_vke2r"]
+[ext_resource type="FontFile" uid="uid://dimgm7q31ifta" path="res://Fonts/pixelplay--shnmk14.ttf" id="23_b1qrp"]
+[ext_resource type="AudioStream" uid="uid://bsegqu5aq1s7f" path="res://sounds/text-reveal1.wav" id="24_come4"]
+[ext_resource type="Script" uid="uid://dmh7vd20holmm" path="res://environment/floor_manager.gd" id="24_kq58d"]
 [ext_resource type="Texture2D" uid="uid://d3qmw6ukb1bci" path="res://environment/FloorShadows.png" id="24_lswn8"]
 [ext_resource type="Texture2D" uid="uid://k2c1nf4o8f4e" path="res://environment/FloorBench.png" id="25_a6jrf"]
-[ext_resource type="PackedScene" uid="uid://c503486o00sty" path="res://FloorNPC.tscn" id="25_seu75"]
+[ext_resource type="PackedScene" uid="uid://c503486o00sty" path="res://environment/FloorNPC.tscn" id="25_seu75"]
 [ext_resource type="AudioStream" uid="uid://cr4g4c0op6lt1" path="res://sounds/speech-announce-top.wav" id="26_facbu"]
 [ext_resource type="Script" uid="uid://lmoe6t160r5x" path="res://event_director.gd" id="26_htxhm"]
 [ext_resource type="Texture2D" uid="uid://bahyt8naw1jce" path="res://environment/FloorTensator.png" id="27_a6jrf"]
 [ext_resource type="AudioStream" uid="uid://bdd804fatypvs" path="res://sounds/speech-announce-mid.wav" id="27_b1qrp"]
 [ext_resource type="AudioStream" uid="uid://de2pe0aduaft5" path="res://sounds/speech-announce-bot.wav" id="28_come4"]
 [ext_resource type="Texture2D" uid="uid://crvly0jx0i7bb" path="res://environment/Speech.png" id="28_xuqvo"]
-[ext_resource type="Script" uid="uid://c6u278cssg8nr" path="res://speech.gd" id="29_qsp4k"]
+[ext_resource type="Script" uid="uid://c6u278cssg8nr" path="res://environment/speech.gd" id="29_qsp4k"]
 [ext_resource type="Texture2D" uid="uid://bg46jvef5vjua" path="res://environment/SpeechHover.png" id="32_4k2k6"]
+[ext_resource type="AudioStream" uid="uid://clpphoxmaa8b8" path="res://sounds/booth-intro.wav" id="32_h8e4i"]
 [ext_resource type="Texture2D" uid="uid://bvtlgya5g7tfn" path="res://environment/SpeechDisabled.png" id="33_0rl1p"]
+[ext_resource type="Script" uid="uid://dhmy46u5jvxuc" path="res://environment/pc_placeholder.gd" id="36_swlj1"]
+[ext_resource type="FontFile" uid="uid://6udlfxrk38xv" path="res://Fonts/fonts/5mikropix_regular_8_txt.fnt" id="37_ntx8l"]
+[ext_resource type="FontFile" uid="uid://4g37qgd4jrd6" path="res://Fonts/53Veda-U--misaki_gothic.ttf" id="37_pjyto"]
+[ext_resource type="Script" uid="uid://58vrc8j1dehy" path="res://environment/scales_display.gd" id="37_rm4vd"]
+[ext_resource type="Script" uid="uid://ve7bntkgi0oh" path="res://papers/passport_desk.gd" id="37_ruth0"]
+[ext_resource type="Script" uid="uid://c5otnrwbn6ltq" path="res://ui/passenger_counter.gd" id="39_uatky"]
+[ext_resource type="Script" uid="uid://ct0vfdn2bbpoh" path="res://environment/day_intro_overlay.gd" id="40_vke2r"]
+[ext_resource type="Script" uid="uid://cfolou4t48g64" path="res://ui/inspect_overlay.gd" id="43_sm6fg"]
+[ext_resource type="Script" uid="uid://bfd5xcoixn2f5" path="res://environment/speech_system.gd" id="44_b17eg"]
+[ext_resource type="FontFile" uid="uid://c3733pw28y6fn" path="res://Fonts/fonts/atarismall_u_regular_8_txt.fnt" id="45_uatky"]
+[ext_resource type="Texture2D" uid="uid://davglf7lwrroi" path="res://ui/InspectButtonOpen.png" id="46_jx0wj"]
+[ext_resource type="Texture2D" uid="uid://b3xy51qjntcwx" path="res://ui/InspectButtonClose.png" id="47_kkkcx"]
+[ext_resource type="Texture2D" uid="uid://bn0qijjwxg1rv" path="res://ui/InspectSelectionOuter.png" id="48_34ol3"]
+[ext_resource type="Texture2D" uid="uid://dsr7q2ajfmyx5" path="res://ui/InspectSelectionInner.png" id="49_c2n8d"]
+[ext_resource type="Texture2D" uid="uid://br8ahs18f8u5" path="res://ui/InspectLine.png" id="50_wy5fy"]
+[ext_resource type="FontFile" uid="uid://br2t4ks7grs0r" path="res://Fonts/NotNokia-U--knj10b.ttf" id="51_kkkcx"]
+[ext_resource type="Script" uid="uid://8kd8kdhbms6y" path="res://shift_clock.gd" id="51_uit24"]
+[ext_resource type="AudioStream" uid="uid://dk6nt2uw1e8pm" path="res://sounds/inspect-open.wav" id="52_23xmf"]
+[ext_resource type="Texture2D" uid="uid://d2y6f0mikf5x3" path="res://environment/SpeechBubble.png" id="53_34ol3"]
+[ext_resource type="Resource" uid="uid://b1umuf7843a3n" path="res://data/dialogue/default_dialogues.tres" id="53_c2n8d"]
+[ext_resource type="AudioStream" uid="uid://oryiumxursxp" path="res://sounds/inspect-close.wav" id="53_swlj1"]
+[ext_resource type="AudioStream" uid="uid://c5cb8x6akkmow" path="res://sounds/inspect-highlight.wav" id="54_yysqy"]
+[ext_resource type="AudioStream" uid="uid://hwgjbd3w2yq8" path="res://sounds/inspect-unhighlight.wav" id="55_n5t1e"]
+[ext_resource type="AudioStream" uid="uid://bi6afio5ww40u" path="res://sounds/speech-entrant.wav" id="56_gx4rg"]
+[ext_resource type="AudioStream" uid="uid://q5didmemt40q" path="res://sounds/inspect-diagramon.wav" id="56_h6isl"]
+[ext_resource type="AudioStream" uid="uid://y1eg7ccxyjqn" path="res://sounds/speech-inspector.wav" id="57_5dllo"]
+[ext_resource type="AudioStream" uid="uid://c821drhr16xa4" path="res://sounds/inspect-diagramon2.wav" id="57_53bls"]
+[ext_resource type="AudioStream" uid="uid://bwjn6i2fvi5fc" path="res://sounds/inspect-interrogateon.wav" id="58_lwnsi"]
+[ext_resource type="AudioStream" uid="uid://bc45ddvj6q5fp" path="res://sounds/inspect-interrogateon2.wav" id="59_41lik"]
+[ext_resource type="Script" uid="uid://4mfolksbi0n7" path="res://data/dialogue/unique_passenger_data.gd" id="67_phcyf"]
+[ext_resource type="Resource" uid="uid://us4b45exkaiu" path="res://data/dialogue/day1_guest.tres" id="68_birbe"]
+[ext_resource type="Resource" uid="uid://gx1hfujgnw26" path="res://data/dialogue/astolfo.tres" id="69_birbe"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_qnost"]
+action = &"drawer"
+
+[sub_resource type="Shortcut" id="Shortcut_gngh3"]
+events = [SubResource("InputEventAction_qnost")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_0cbny"]
+action = &"shutter"
+
+[sub_resource type="Shortcut" id="Shortcut_f6a44"]
+events = [SubResource("InputEventAction_0cbny")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_h8e4i"]
+action = &"pc"
+
+[sub_resource type="Shortcut" id="Shortcut_0cp0l"]
+events = [SubResource("InputEventAction_h8e4i")]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_birbe"]
+streams_count = 2
+stream_0/stream = ExtResource("56_h6isl")
+stream_1/stream = ExtResource("57_53bls")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4obbf"]
+streams_count = 2
+stream_0/stream = ExtResource("58_lwnsi")
+stream_1/stream = ExtResource("59_41lik")
+
+[sub_resource type="InputEventAction" id="InputEventAction_4lmeg"]
+action = &"speech"
+
+[sub_resource type="Shortcut" id="Shortcut_h8e4i"]
+events = [SubResource("InputEventAction_4lmeg")]
 
 [node name="Control" type="Control" unique_id=1223766582]
 layout_mode = 3
@@ -81,18 +167,55 @@ grow_vertical = 2
 position = Vector2(106, 176)
 texture = ExtResource("3_h2yge")
 
-[node name="Shutter" type="Node2D" parent="GameArea" unique_id=1047150503 node_paths=PackedStringArray("slats", "backing")]
+[node name="ShutterBacking" type="Node2D" parent="GameArea" unique_id=355377828]
+position = Vector2(0, 120)
+
+[node name="ColorRect" type="ColorRect" parent="GameArea/ShutterBacking" unique_id=2078403867]
+offset_right = 214.0
+offset_bottom = 115.0
+color = Color(0.33, 0.18150002, 0.25575, 1)
+
+[node name="BoothWindowClip" type="Control" parent="GameArea" unique_id=714152564]
+clip_contents = true
+anchors_preset = 0
+offset_top = 120.0
+offset_right = 214.0
+offset_bottom = 226.0
+
+[node name="BoothPerson" type="Sprite2D" parent="GameArea/BoothWindowClip" unique_id=657512896]
+texture_filter = 1
+position = Vector2(104, 58)
+script = ExtResource("4_4lmeg")
+common_palettes = Array[ExtResource("5_0cp0l")]([ExtResource("7_gngh3"), ExtResource("8_0n3wm"), ExtResource("14_6iyjs"), ExtResource("10_f6a44"), ExtResource("11_uypp3"), ExtResource("9_wnkbs"), ExtResource("12_blkrb"), ExtResource("13_abqjc"), ExtResource("16_4w656")])
+exclusive_palettes = Array[ExtResource("5_0cp0l")]([ExtResource("17_rnkwl"), ExtResource("17_e71vb"), ExtResource("19_vke2r"), ExtResource("18_rnkwl"), ExtResource("15_blkrb")])
+mix_face_and_clothes = false
+debug_force_gender = "m"
+enter_move_duration = 1.6
+enter_light_fade_duration = 0.25
+exit_shadow_fade_duration = 0.25
+exit_pause_after_shadow = 0.3
+exit_move_duration = 2.0
+detained_move_duration = 2.0
+step_fps = 30.0
+start_scale = 0.85
+max_bob_px = 1.1
+neck_tuck_px = 0.0
+anim_extra_line_px = 5
+breath_amplitude_px = 3.0
+breath_cycle_duration = 4.0
+max_height_cm = 189
+debug_log_height = true
+
+[node name="Passenger" parent="GameArea/BoothWindowClip/BoothPerson" unique_id=911518682 instance=ExtResource("6_d2t1y")]
+position = Vector2(-75, -60)
+
+[node name="Shutter" type="Node2D" parent="GameArea" unique_id=1047150503 node_paths=PackedStringArray("slats", "backing", "booth_person")]
 position = Vector2(0, 120)
 script = ExtResource("9_vivmo")
 slats = [NodePath("Slats/Slat1"), NodePath("Slats/Slat2"), NodePath("Slats/Slat3"), NodePath("Slats/Slat4"), NodePath("Slats/Slat5"), NodePath("Slats/Slat6")]
-backing = NodePath("ColorRect")
+backing = NodePath("../ShutterBacking/ColorRect")
+booth_person = NodePath("../BoothWindowClip/BoothPerson")
 open_top_y = -50.0
-
-[node name="ColorRect" type="ColorRect" parent="GameArea/Shutter" unique_id=2078403867]
-show_behind_parent = true
-offset_right = 214.0
-offset_bottom = 115.0
-color = Color(0.32941177, 0.18039216, 0.25490198, 1)
 
 [node name="Slats" type="Node2D" parent="GameArea/Shutter" unique_id=843104433]
 
@@ -137,7 +260,7 @@ position = Vector2(426, 240)
 texture = ExtResource("1_0xm2m")
 
 [node name="Drawer" type="Sprite2D" parent="GameArea" unique_id=1717038354 node_paths=PackedStringArray("open_sound", "close_sound", "click_sound")]
-position = Vector2(165, 296)
+position = Vector2(165, 293)
 texture = ExtResource("4_4c57u")
 script = ExtResource("6_w48qg")
 slide_offset = Vector2(67, 0)
@@ -147,11 +270,13 @@ click_sound = NodePath("../Introscope/Handle/ClickSound")
 
 [node name="Handle" type="Button" parent="GameArea/Drawer" unique_id=1789864040]
 offset_left = 43.0
-offset_top = -63.0
+offset_top = -69.0
 offset_right = 67.0
-offset_bottom = 64.0
+offset_bottom = 67.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
+shortcut = SubResource("Shortcut_gngh3")
+shortcut_in_tooltip = false
 flat = true
 
 [node name="OpenDrawer" type="AudioStreamPlayer" parent="GameArea/Drawer" unique_id=1596660653]
@@ -161,7 +286,7 @@ stream = ExtResource("8_1u8w0")
 stream = ExtResource("9_0odxb")
 
 [node name="Desk" type="Sprite2D" parent="GameArea" unique_id=1015216618]
-position = Vector2(106, 296)
+position = Vector2(106, 293)
 texture = ExtResource("2_h2yge")
 
 [node name="ShutterSwitchUp" type="TextureButton" parent="GameArea" unique_id=2047593928 node_paths=PackedStringArray("shutter", "click_sound", "open_sound", "close_sound")]
@@ -172,6 +297,8 @@ offset_right = 213.0
 offset_bottom = 155.0
 mouse_default_cursor_shape = 2
 toggle_mode = true
+shortcut = SubResource("Shortcut_f6a44")
+shortcut_in_tooltip = false
 texture_normal = ExtResource("6_272bh")
 texture_pressed = ExtResource("5_7mycd")
 script = ExtResource("7_272bh")
@@ -191,6 +318,84 @@ stream = ExtResource("13_getpj")
 [node name="CloseShutter" type="AudioStreamPlayer" parent="GameArea/ShutterSwitchUp" unique_id=1804013205]
 stream = ExtResource("14_ryguw")
 
+[node name="Pc" type="TextureButton" parent="GameArea" unique_id=1673964350 node_paths=PackedStringArray("passport_desk", "inspect_overlay")]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 217.0
+offset_right = 175.0
+offset_bottom = 356.0
+texture_normal = ExtResource("12_dg77c")
+script = ExtResource("36_swlj1")
+passport_desk = NodePath("../DocumentsLayer")
+inspect_overlay = NodePath("../InspectOverlay")
+
+[node name="Booting" type="Button" parent="GameArea/Pc" unique_id=234783064]
+layout_mode = 0
+offset_left = 38.0
+offset_top = -2.0
+offset_right = 116.0
+offset_bottom = 148.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+shortcut = SubResource("Shortcut_0cp0l")
+shortcut_in_tooltip = false
+flat = true
+
+[node name="Scales" type="Sprite2D" parent="GameArea" unique_id=1094714633]
+position = Vector2(185, 214)
+texture = ExtResource("11_efxa6")
+
+[node name="WeightLabel" type="Label" parent="GameArea/Scales" unique_id=43631926 node_paths=PackedStringArray("booth_person")]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.26785713
+anchor_right = 0.26785713
+offset_left = -49.0
+offset_top = -26.0
+offset_right = -9.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(0.22352941, 0.21960784, 0.27450982, 1)
+theme_override_fonts/font = ExtResource("37_ntx8l")
+theme_override_font_sizes/font_size = 16
+script = ExtResource("37_rm4vd")
+booth_person = NodePath("../../BoothWindowClip/BoothPerson")
+empty_text = ""
+metadata/_edit_use_anchors_ = true
+
+[node name="PassengerCounter" type="Label" parent="GameArea/Scales" unique_id=297880917 node_paths=PackedStringArray("event_director", "passport_desk", "booth_person")]
+offset_left = -25.0
+offset_top = 2.0
+offset_right = 15.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.40784314, 0.36078432, 0.49803922, 1)
+theme_override_fonts/font = ExtResource("37_pjyto")
+theme_override_font_sizes/font_size = 8
+script = ExtResource("39_uatky")
+event_director = NodePath("../../FloorZone/Floor")
+passport_desk = NodePath("../../DocumentsLayer")
+booth_person = NodePath("../../BoothWindowClip/BoothPerson")
+flash_detained_color = Color(0.40784314, 0.36078432, 0.49803922, 1)
+
+[node name="DocumentsLayer" type="Control" parent="GameArea" unique_id=737415819 node_paths=PackedStringArray("booth_person", "floor_manager", "spawn_marker", "rest_marker")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("37_ruth0")
+booth_person = NodePath("../BoothWindowClip/BoothPerson")
+floor_manager = NodePath("../FloorZone/Floor")
+spawn_marker = NodePath("Spawn")
+rest_marker = NodePath("Rest")
+
+[node name="Spawn" type="Marker2D" parent="GameArea/DocumentsLayer" unique_id=1882347198]
+position = Vector2(168, 208)
+
+[node name="Rest" type="Marker2D" parent="GameArea/DocumentsLayer" unique_id=1829367955]
+position = Vector2(168, 241)
+
 [node name="Introscope" type="Sprite2D" parent="GameArea" unique_id=2111563389 node_paths=PackedStringArray("open_sound", "close_sound", "click_sound")]
 position = Vector2(558, 632)
 texture = ExtResource("9_kek77")
@@ -209,6 +414,7 @@ offset_right = 86.0
 offset_bottom = -255.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
+shortcut_in_tooltip = false
 flat = true
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="GameArea/Introscope/Handle" unique_id=339183460]
@@ -220,27 +426,64 @@ stream = ExtResource("16_ryguw")
 [node name="CloseIntroscope" type="AudioStreamPlayer" parent="GameArea/Introscope" unique_id=1274244586]
 stream = ExtResource("17_d13ii")
 
-[node name="Pc" type="TextureButton" parent="GameArea" unique_id=1673964350]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 222.0
-offset_right = 178.0
-offset_bottom = 361.0
-texture_normal = ExtResource("12_dg77c")
+[node name="InspectOverlay" type="Control" parent="GameArea" unique_id=799707247 node_paths=PackedStringArray("passport_desk", "booth_person", "booth_window_clip", "scales_control", "clock_control")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("43_sm6fg")
+passport_desk = NodePath("../DocumentsLayer")
+booth_person = NodePath("../BoothWindowClip/BoothPerson")
+booth_window_clip = NodePath("../BoothWindowClip")
+scales_control = NodePath("../Scales/WeightLabel")
+clock_control = NodePath("../DayIntroOverlay")
+tex_button_open = ExtResource("46_jx0wj")
+tex_button_close = ExtResource("47_kkkcx")
+tex_selection_outer = ExtResource("48_34ol3")
+tex_selection_inner = ExtResource("49_c2n8d")
+tex_inspect_line = ExtResource("50_wy5fy")
+strip_white_from_outer = false
+ui_font = ExtResource("51_kkkcx")
+show_corner_button = false
+sfx_open = ExtResource("52_23xmf")
+sfx_close = ExtResource("53_swlj1")
+sfx_select = ExtResource("54_yysqy")
+sfx_deselect = ExtResource("55_n5t1e")
+sfx_scan = SubResource("AudioStreamRandomizer_birbe")
+sfx_mismatch = SubResource("AudioStreamRandomizer_4obbf")
 
-[node name="Booting" type="Button" parent="GameArea/Pc" unique_id=234783064]
-layout_mode = 0
-offset_left = 38.0
-offset_top = -1.0
-offset_right = 116.0
-offset_bottom = 139.0
-mouse_default_cursor_shape = 2
-toggle_mode = true
-flat = true
-
-[node name="Scales" type="Sprite2D" parent="GameArea" unique_id=1094714633]
-position = Vector2(185, 220)
-texture = ExtResource("11_efxa6")
+[node name="SpeechLayer" type="Control" parent="GameArea" unique_id=893697824 node_paths=PackedStringArray("booth_person", "booth_window_clip", "passport_desk", "inspect_overlay", "block_when_visible")]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("44_b17eg")
+booth_person = NodePath("../BoothWindowClip/BoothPerson")
+booth_window_clip = NodePath("../BoothWindowClip")
+passport_desk = NodePath("../DocumentsLayer")
+inspect_overlay = NodePath("../InspectOverlay")
+block_when_visible = NodePath("../DayIntroOverlay")
+dialogue_bank = ExtResource("53_c2n8d")
+bubble_texture = ExtResource("53_34ol3")
+bubble_shadow_color = Color(0.08, 0.06, 0.06, 0)
+color_inspector_bg = Color(0.92941177, 0.8784314, 0.84705883, 1)
+color_inspector_text = Color(0.20392157, 0.20784314, 0.24705882, 1)
+color_passenger_bg = Color(0.84705883, 0.8980392, 0.92941177, 1)
+color_passenger_text = Color(0.24705882, 0.24313726, 0.20392157, 1)
+color_shout_bg = Color(0.92941177, 0.8784314, 0.84705883, 1)
+color_shout_text = Color(0.20392157, 0.20784314, 0.24705882, 1)
+ui_font = ExtResource("45_uatky")
+shout_font = ExtResource("45_uatky")
+booth_stack_direction = "top_down"
+male_voices = Array[AudioStream]([ExtResource("56_gx4rg")])
+inspector_voice = ExtResource("57_5dllo")
+fallback_shout_anchors = Array[Vector2]([Vector2(609, 24), Vector2(609, 56), Vector2(609, 88)])
+shout_bubble_offset = Vector2(0, -6)
 
 [node name="FloorZone" type="Control" parent="GameArea" unique_id=1630325346]
 clip_contents = true
@@ -249,13 +492,18 @@ offset_right = 640.0
 offset_bottom = 120.0
 mouse_filter = 2
 
-[node name="Floor" type="Sprite2D" parent="GameArea/FloorZone" unique_id=1419109318 node_paths=PackedStringArray("speech_button", "characters_container", "top_entry", "top_booth", "top_exit_booth", "top_exit_entry", "mid_entry", "mid_booth", "mid_exit_booth", "mid_exit_entry", "bot_entry", "bot_booth", "bot_exit_booth", "bot_exit_entry", "entrance_point", "detention_point", "aisle_markers", "lounge_points")]
+[node name="Floor" type="Sprite2D" parent="GameArea/FloorZone" unique_id=1419109318 node_paths=PackedStringArray("speech_button", "characters_container", "booth_person", "passport_desk", "speech_system", "shutter_switch", "shift_clock", "top_entry", "top_booth", "top_exit_booth", "top_exit_entry", "mid_entry", "mid_booth", "mid_exit_booth", "mid_exit_entry", "bot_entry", "bot_booth", "bot_exit_booth", "bot_exit_entry", "entrance_point", "detention_point", "aisle_markers", "lounge_points")]
 position = Vector2(320, 60)
 texture = ExtResource("4_1bvp3")
 script = ExtResource("24_kq58d")
 npc_scene = ExtResource("25_seu75")
 speech_button = NodePath("Speech")
 characters_container = NodePath("Characters")
+booth_person = NodePath("../../BoothWindowClip/BoothPerson")
+passport_desk = NodePath("../../DocumentsLayer")
+speech_system = NodePath("../../SpeechLayer")
+shutter_switch = NodePath("../../ShutterSwitchUp")
+shift_clock = NodePath("ShiftClock")
 max_lounge_npcs = 6
 spawn_interval = 10.0
 queue_right_margin = 36.0
@@ -281,10 +529,23 @@ entrance_point = NodePath("Points/EntrancePoint")
 detention_point = NodePath("Points/DetentionPoint")
 aisle_markers = [NodePath("Points/AisleTop"), NodePath("Points/AisleBot")]
 lounge_points = [NodePath("Points/L-points/L0"), NodePath("Points/L-points/L1"), NodePath("Points/L-points/L2"), NodePath("Points/L-points/L3"), NodePath("Points/L-points/L4"), NodePath("Points/L-points/L5"), NodePath("Points/L-points/L6"), NodePath("Points/L-points/L7"), NodePath("Points/L-points/L8"), NodePath("Points/L-points/L9"), NodePath("Points/L-points/L10"), NodePath("Points/L-points/L11"), NodePath("Points/L-points/L12"), NodePath("Points/L-points/L13"), NodePath("Points/L-points/L14"), NodePath("Points/L-points/L15"), NodePath("Points/L-points/L16"), NodePath("Points/L-points/L17"), NodePath("Points/L-points/L18"), NodePath("Points/L-points/L19"), NodePath("Points/L-points/L20"), NodePath("Points/L-points/L21"), NodePath("Points/L-points/L22"), NodePath("Points/L-points/L23"), NodePath("Points/L-points/L24"), NodePath("Points/L-points/L25"), NodePath("Points/L-points/L26"), NodePath("Points/L-points/L27"), NodePath("Points/L-points/L28"), NodePath("Points/L-points/L29")]
+max_passengers_per_shift = 20
 
-[node name="EventDirector" type="Node" parent="GameArea/FloorZone/Floor" unique_id=1132467868 node_paths=PackedStringArray("floor_manager")]
+[node name="EventDirector" type="Node" parent="GameArea/FloorZone/Floor" unique_id=1132467868 node_paths=PackedStringArray("shift_clock", "floor_manager", "speech_button", "day_intro_overlay", "day_title_label")]
 script = ExtResource("26_htxhm")
+shift_clock = NodePath("../ShiftClock")
 floor_manager = NodePath("..")
+speech_button = NodePath("../Speech")
+day_intro_overlay = NodePath("../../../DayIntroOverlay")
+day_title_label = NodePath("../../../DayIntroOverlay/DayTitleLabel")
+type_sound = ExtResource("24_come4")
+first_drop_ratio = 0.5
+first_drop_duration = 0.25
+drop_sound = ExtResource("32_h8e4i")
+unique_passengers = Array[ExtResource("67_phcyf")]([ExtResource("68_birbe"), ExtResource("69_birbe")])
+
+[node name="ShiftClock" type="Node" parent="GameArea/FloorZone/Floor" unique_id=1013349293]
+script = ExtResource("51_uit24")
 
 [node name="Benches" type="Node2D" parent="GameArea/FloorZone/Floor" unique_id=1294629637]
 
@@ -376,6 +637,8 @@ offset_top = -10.0
 offset_right = 314.0
 offset_bottom = 9.0
 mouse_default_cursor_shape = 2
+shortcut = SubResource("Shortcut_h8e4i")
+shortcut_in_tooltip = false
 texture_normal = ExtResource("28_xuqvo")
 texture_hover = ExtResource("32_4k2k6")
 texture_disabled = ExtResource("33_0rl1p")
@@ -536,7 +799,7 @@ position = Vector2(260, 17)
 
 [node name="BotBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=820818808]
 modulate = Color(0, 0.93333334, 1, 1)
-position = Vector2(260, 52)
+position = Vector2(260, 51)
 
 [node name="TopExitBooth" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Booths" unique_id=343833414]
 modulate = Color(0, 0.93333334, 1, 1)
@@ -562,7 +825,7 @@ position = Vector2(16, 17)
 
 [node name="BotEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=955378413]
 modulate = Color(0, 0.93333334, 1, 1)
-position = Vector2(16, 52)
+position = Vector2(16, 51)
 
 [node name="TopExitEntry" type="Marker2D" parent="GameArea/FloorZone/Floor/Points/Entries" unique_id=1134183671]
 modulate = Color(0, 0.93333334, 1, 1)
@@ -620,6 +883,39 @@ speed = 20.0
 anim_prefix = "Guard0"
 start_flip_h = true
 idle_fps = 1.0
+
+[node name="DayIntroOverlay" type="ColorRect" parent="GameArea" unique_id=1213583090]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("40_vke2r")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameArea/DayIntroOverlay" unique_id=1146103138]
+
+[node name="DayTitleLabel" type="Label" parent="GameArea/DayIntroOverlay" unique_id=2117283563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 6
+theme_override_fonts/font = ExtResource("23_b1qrp")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="GameArea/DayIntroOverlay/DayTitleLabel" unique_id=965411124]
+stream = ExtResource("24_come4")
+bus = &"Sounds"
 
 [connection signal="pressed" from="GameArea/Drawer/Handle" to="GameArea/Drawer" method="toggle"]
 [connection signal="toggled" from="GameArea/ShutterSwitchUp" to="GameArea/ShutterSwitchUp" method="_on_toggled"]

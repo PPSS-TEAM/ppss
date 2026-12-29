@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bvlcrtobfo0qq"]
+
+[ext_resource type="Script" uid="uid://c1veijcfq2wqx" path="res://cutscenes/cutscene.gd" id="1_pkfya"]
+[ext_resource type="Texture2D" uid="uid://bpk17qvh1d8p6" path="res://cutscenes/intro_1/OuterBackground.png" id="2_rmnb0"]
+
+[node name="Control" type="Control" unique_id=1792476029]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pkfya")
+
+[node name="OuterBackground" type="TextureButton" parent="." unique_id=971959390]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_rmnb0")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="CutsceneArea" type="Control" parent="." unique_id=270572425]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="Pictures" type="Node2D" parent="CutsceneArea" unique_id=832362894]
+
+[node name="1" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=1139930077]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="2" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=1419252662]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="3" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=799243177]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="4" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=985707713]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="5" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=870857803]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="6" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=730680315]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="7" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=70697361]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="8" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=155144814]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="9" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=612705337]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="10" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=383657057]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="11" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=1851171009]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="12" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=1473923859]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="13" type="TextureRect" parent="CutsceneArea/Pictures" unique_id=1002636693]
+offset_right = 40.0
+offset_bottom = 40.0

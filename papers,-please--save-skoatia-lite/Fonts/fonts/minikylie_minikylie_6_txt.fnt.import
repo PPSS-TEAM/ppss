@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cvs23lj1cs1po"
+path="res://.godot/imported/minikylie_minikylie_6_txt.fnt-47b5e4826313f9677b308eb95cca7654.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/minikylie_minikylie_6_txt.fnt"
+dest_files=["res://.godot/imported/minikylie_minikylie_6_txt.fnt-47b5e4826313f9677b308eb95cca7654.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

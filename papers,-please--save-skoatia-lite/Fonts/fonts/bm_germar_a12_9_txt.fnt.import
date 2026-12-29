@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bbagdnsuvys5c"
+path="res://.godot/imported/bm_germar_a12_9_txt.fnt-e34a8a987b62b975f089ba639e530c80.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/bm_germar_a12_9_txt.fnt"
+dest_files=["res://.godot/imported/bm_germar_a12_9_txt.fnt-e34a8a987b62b975f089ba639e530c80.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

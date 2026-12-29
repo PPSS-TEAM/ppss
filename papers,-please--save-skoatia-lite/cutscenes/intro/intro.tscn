@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dgkiysnmgm2ck"]
 
-[ext_resource type="Script" uid="uid://wrajwgaejcdh" path="res://cutscenes/intro/intro.gd" id="1_4yivr"]
-[ext_resource type="Texture2D" uid="uid://d0lso4nt8jv4s" path="res://cutscenes/intro/intro.png" id="1_gjrx4"]
+[ext_resource type="Script" uid="uid://chkg7l30r7g0i" path="res://cutscenes/intro/intro.gd" id="1_4yivr"]
+[ext_resource type="Texture2D" uid="uid://fhlj7i4ftm2u" path="res://cutscenes/intro/intro.png" id="1_gjrx4"]
 [ext_resource type="FontFile" uid="uid://chq6u1vil27jx" path="res://Fonts/ChixaDemiBold--shnmk12b.ttf" id="2_sb8jg"]
-[ext_resource type="AudioStream" uid="uid://cjmvvgfg2eeyc" path="res://sounds/text-reveal3.wav" id="4_33sem"]
+[ext_resource type="Texture2D" uid="uid://bpk17qvh1d8p6" path="res://cutscenes/intro_1/OuterBackground.png" id="2_y72e6"]
+[ext_resource type="AudioStream" uid="uid://bsegqu5aq1s7f" path="res://sounds/text-reveal1.wav" id="5_y72e6"]
 
 [node name="intro" type="Control" unique_id=279090434]
 layout_mode = 3
@@ -15,6 +16,17 @@ grow_vertical = 2
 mouse_force_pass_scroll_events = false
 script = ExtResource("1_4yivr")
 next_scene = "uid://cxj3xmtr4m6wf"
+
+[node name="OuterBackground" type="TextureButton" parent="." unique_id=1212501709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_y72e6")
+ignore_texture_size = true
+stretch_mode = 6
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1877031393]
 layout_mode = 1
@@ -52,5 +64,5 @@ text = "\"Когда есть государство, нет свободы. К�
 [node name="Timer" type="Timer" parent="." unique_id=1725312382]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1215347060]
-stream = ExtResource("4_33sem")
+stream = ExtResource("5_y72e6")
 bus = &"Sounds"

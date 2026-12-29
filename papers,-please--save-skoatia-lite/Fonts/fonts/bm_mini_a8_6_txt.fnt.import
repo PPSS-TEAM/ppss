@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://j64afp5s67pa"
+path="res://.godot/imported/bm_mini_a8_6_txt.fnt-9632053d93190753322943f76e8fbc2f.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/bm_mini_a8_6_txt.fnt"
+dest_files=["res://.godot/imported/bm_mini_a8_6_txt.fnt-9632053d93190753322943f76e8fbc2f.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

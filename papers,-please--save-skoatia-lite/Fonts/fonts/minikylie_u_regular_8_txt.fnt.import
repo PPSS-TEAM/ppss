@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d1hob072n78kw"
+path="res://.godot/imported/minikylie_u_regular_8_txt.fnt-3e1518781c71009ceb5b38e9293dc47f.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/minikylie_u_regular_8_txt.fnt"
+dest_files=["res://.godot/imported/minikylie_u_regular_8_txt.fnt-3e1518781c71009ceb5b38e9293dc47f.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

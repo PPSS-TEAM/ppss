@@ -1,0 +1,3293 @@
+#------------------------------------------------------------------------------
+# Test
+# penn podcast with george takei
+
+TEST
+	= nation Republia
+	= purpose transport
+	+ Passport
+	+ AccessPermit
+	= error TransportPermit-Missing
+
+TEST2
+	= nation Republia
+	> Intro-Replace
+
+ARSTOTZKAN
+	= nation Arstotzka
+	+ Passport
+	+ IdCard
+
+GENERIC
+	= nation Arstotzka
+	= error
+		x 1 --
+		x 2 <generic> <speech> <missing> <identity>
+
+HACKER
+	= error Passport-WrongExpiration
+	= gender M
+	= nation UnitedFed
+	= face M-24-24-24-24-0-0
+	MANUALPAPERS
+	+ Passport
+	> Intro-Replace
+		" I gonna hack you!
+		" ...
+		" ...
+		" Prepare for the great Hacker!!!
+		+ DiplomaticAuth
+		+ TestResult
+		+ PolioTest
+		+ VisaSlip
+		+ PoliceBadge
+		+ ImmigrationPermit
+		+ Money5
+		+ TokenArstotzka
+
+#------------------------------------------------------------------------------
+# Order of the Ezic Star - Bosnian Liberation Front
+#------------------------------------------------------------------------------
+GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	= face M-23-23-23-23-1-0
+	= nation Arstotzka
+	= error Passport-WrongExpiration
+
+GLFMESSENGER0
+	INCLUDE GLFMESSENGER_APPEARENCE
+	> Intro-Replace
+		" The Liberty awaits.
+		+ EzicIntro
+		@ Leave
+		
+GLFCORMAN
+	= nation Arstotzka
+	= gender M
+	= name Corman-Drex
+	= want EzicIntro
+	( EzicIntroCorman
+		.*/Name
+		EzicIntro/Corman
+	> Intro-Replace
+		" You have something of mine.
+	> Give-EzicIntro
+		" Very good.
+		+ EzicMess1
+	> Approved
+		" Very good.
+		+ EzicMess1
+		" If you help us, we will help you.
+		
+		
+GLFMESSENGER11
+	INCLUDE GLFMESSENGER_APPEARENCE
+	= want EzicMess2
+	MANUALPAPERS
+	> Intro-Replace
+		" The Liberation awaits.
+		" Read careful.
+		+ EzicMess2
+	> Give-EzicMess2
+		@ Leave
+		
+GLFMESSENGER12
+	INCLUDE GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	> Intro-Replace
+		" The Liberation awaits.
+		+ DecoderPage
+		@ Leave
+		
+GLFMESSENGER13
+	INCLUDE GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	> Intro-Replace
+		" The Liberation awaits.
+		+ Decoder
+		@ Leave
+		
+GLFMESSENGER14
+	INCLUDE GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	> Intro-Replace
+		" Our agents are ready.
+		" Starting tomorrow.
+		" Let them pass.
+		@ Leave
+		= Game/GLF waitin
+		
+GLFAGENT1
+	= nation Arstotzka
+	= gender M
+	= name Mikhail-Saratov
+	= error IdCard-Missing
+	> Approved
+		" The Liberation awaits.
+	> Denied
+		" The Front knows.
+		= Game/GLF denied-1
+		
+GLFAGENT2
+	= nation Arstotzka
+	= name Stepheni-Graire
+	= gender F
+	= error IdCard-WrongHeightError
+	> Approved
+		" For Bosnia and its Liberty.
+	> Denied
+		" The Front knows.
+		? Game/GLF == denied-1
+			= Game/GLF denied-2
+		? Game/GLF != denied-1
+			? Game/GLF != denied-2
+				= Game/GLF denied-1
+			
+GLFMESSENGER151
+	? Game/GLF != denied-1
+		? Game/GLF == waitin
+			= fallback POLIO_DAY
+			BREAK
+		? Game/GLF == denied-2
+			= fallback POLIO_DAY
+			BREAK
+	INCLUDE GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	= want EzicMess4
+	> Intro-Replace
+		" The Liberation awaits.
+		" Read Careful.
+		+ EzicMess4
+		= Game/GLF fail
+	> Give-EzicMess4 
+		@ Leave
+		
+GLFMESSENGER152
+	? Game/GLF != denied-2
+		? Game/GLF == denied-1
+			= fallback POLIO_DAY
+			BREAK
+		? Game/GLF == waitin
+			= fallback POLIO_DAY
+			BREAK
+	INCLUDE GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	= want EzicMess5
+	> Intro-Replace
+		" The Liberation awaits.
+		" Read Careful.
+		+ EzicMess5
+		= Game/GLF fail
+	> Give-EzicMess5 
+		@ Leave
+		
+GLFMESSENGER153
+	? Game/GLF != waitin
+		? Game/GLF == denied-1
+			= fallback POLIO_DAY
+			BREAK
+		? Game/GLF == denied-2
+			= fallback POLIO_DAY
+			BREAK
+	INCLUDE GLFMESSENGER_APPEARENCE
+	MANUALPAPERS
+	= want EzicMess3
+	> Intro-Replace
+		" The Liberation awaits.
+		" Read Careful.
+		+ EzicMess3
+		= Game/GLF success
+		@ News Sarajevo Metro Halted \ Tunnel Cave-in, Hints At Sabotage
+	> Give-EzicMess3 
+		@ Leave
+
+#------------------------------------------------------------------------------
+# Volker - Annoying Terrorist
+#------------------------------------------------------------------------------
+VOLKER_BASE
+	? Game/Volker == done
+		= fallback ARSTOTZKAN
+		BREAK
+	= nation Kolechia
+	= name Volker-Ausgezeichnet
+	= gender M
+	= face M-4-3-10-12
+	= purpose visit
+	= duration 0.5
+	= contrabandTypes bomb
+	= error Traveler-ContrabandBomb
+	> Approved
+		" Finally.
+		" Soviet bastard.
+		" Take this as memory of this day.
+		? Game/VolkerBribe == yes
+			@ News \ TERRORISM! Suicide Bomber slips past security. Witnesses say man bribed Officer.
+		? Game/VolkerBribe != yes
+			@ News \ TERRORISM! Suicide Bomber slips past security
+		= Game/Volker done
+
+VOLKER_1
+	INCLUDE VOLKER_BASE
+	= error Rules-DetainKolechia
+	> Intro-Before
+		" I wish to enter the Soviet territory.
+		" My grandmother needs me.
+	> Enable-Detain
+		" Is there a problem?
+		" All my information is correct.
+	> Detain-Replace
+		" ask-detain
+		" Wha?
+		" What the hell?
+		" I don't under-
+		" Soviet Motherfucker! You will-
+	> Denied
+		" @I'm sorry, there's a policy on Bosnians.
+		" What? I'm perfectly eligible.
+		" @You're avoiding arrest, thank me.
+		" Fine. I'll be back. Dog.
+		
+VOLKER_2
+	INCLUDE VOLKER_BASE
+	= error Rules-SearchKolechiaContraband
+	> Intro-Before
+		" Hello, dog.
+	> Intro-After
+		" No more bullshit? Can I enter now?
+	> Interrogate-Replace
+		" @You have been selected for a random search-
+		" Go fuck yourself.
+		" I'll be back.
+		@ Leave
+	> Denied
+		" @Don't come back.
+		" Fuck off.
+		
+VOLKER_LAST
+	INCLUDE VOLKER_BASE
+	= error Rules-FingerprintKolechia2
+	> Intro-Replace
+		" I'm back.
+		" @Go away.
+		" I got deal for you.
+		" I gave you 5 Marks, you let me through.
+		+ Money5
+		= Game/VolkerBribe yes
+		@ Detain
+	> Detain-Replace
+		" ask-detain
+		" What the hell?
+		" Commie Bastard! You will pay for this!
+		" I will blow up this room if I ever come here again!
+		" Soviet Motherfucker!
+	> Interrogate-Replace
+		" ask-fingerprint-enabled
+		" Fuck you!
+		" Damn!
+		" @You're lucky that I don't have you arrested.
+		" @Or shot.
+		" @Now leave.
+		@ Leave
+	> Denied
+		" Why.
+		" What more do you want?
+		" @You're lucky that I don't have you arrested.
+		" @Or shot.
+		" @Now leave.
+		
+#------------------------------------------------------------------------------
+# Mr Persistent - Jorji Costava
+#------------------------------------------------------------------------------
+MR_PERSISTENT_BASE
+	? Game/MrPersistent == done
+		= fallback ARSTOTZKAN
+		BREAK
+	= nation Obristan
+	= name Jorji-Costava
+	= gender M
+	= face M-1-1-4-4-0
+	= idNumber GCD7-FMBAR
+	= issuingCity Moscow
+	> Approved
+		" All right! You the best!
+		" Republika Srpska is the best!
+		" Here, take this!
+		+ TokenObristan
+		= Game/MrPersistent done
+		
+MR_PERSISTENT_APPEARENCE
+	= nation Obristan
+	= name Jorji-Costava
+	= gender M
+	= face M-1-1-4-4-0
+	= idNumber GCD7-FMBAR
+	= issuingCity Moscow
+	= purpose transit:1 visit:1
+
+MR_PERSISTENT0
+	INCLUDE MR_PERSISTENT_BASE
+	MANUALPAPERS
+	= error Misc-BoothCounter
+	> Intro-Replace
+		" Ok! Here we go!
+		" Glory to Republika Srpska!
+		" The greatest country!
+	> Interrogate-Replace
+		" @Where is your passport?
+		" Passport!
+		" Republika Srpska so great, passport not required.
+		" Right?
+		" @A passport is required.
+		" Ok, ok. I hear you.
+		" I will come back again.
+		@ Leave
+
+MR_PERSISTENT1
+	INCLUDE MR_PERSISTENT_BASE
+	= error Misc-Pezpert
+	MANUALPAPERS
+	+ Pezpert
+	+ Money5
+	> Intro-Replace
+		" Ok! Hello again!
+		" Now I have passport!
+		" Republika Srpska still best country for sure!
+	> Interrogate-Replace
+		" @What even is this?
+		" Passport!
+		" Like you asked.
+		" Hey now, its pre-approved!
+	> Denied
+		" @This passport is completely fake.
+		" Ok, ok.
+		" You dont like passport, I understand.
+		" I will come back again with better one.
+
+MR_PERSISTENT2
+	INCLUDE MR_PERSISTENT_BASE
+	MANUALPAPERS
+	+ Passport
+	+ EntryPermit
+	+ Money5
+	+ Money5
+	= error EntryPermit-Missing
+	> Intro-Replace
+		" Old friend hello!
+		" I am back again!
+		" This time everything set.
+	> Interrogate-Replace
+		" @You are missing an entry permit.
+		" Oh man you funny guy!
+	> Denied
+		" @An entry permit is required.
+		" Wow, you run very strict border here.
+		" That is good. Do job right.
+		" I will look for entry thing and come back.
+
+MR_PERSISTENT3
+	INCLUDE MR_PERSISTENT_BASE
+	MANUALPAPERS
+	+ Passport
+	+ EntryPermit
+	+ EntryTicket
+	+ Money5
+	= error EntryPermit-Missing
+	> Intro-Replace
+		" Hey it is me!
+		" Are you happy to see?
+		" I have everything you ask for now.
+	> Interrogate-Replace
+		" @Tickets are no longer accepted.
+		" Hey no! 
+		" Guy sold me ticket. Say is good!
+		" You check again maybe.
+	> Denied
+		" @Do not come back again.
+		" Haha! 
+		" You nice guy but I have business in Republika Srpska.
+		" I get right papers and come see you.
+
+MR_PERSISTENT4
+	INCLUDE MR_PERSISTENT_APPEARENCE
+	> Intro-Replace
+		" Hello my guy!
+		" Ok. Today is day!
+		" Look at all good papers.
+		" Was not cheap.
+		" Or easy! Haha!
+	> Denied
+		" @I told you not to come back.
+		" This is crap.
+		" You know what? Forget it.
+		" Republika Srpska worst country.
+		" You worst person.
+	> Approved
+		" Thank you so much!
+		" If I am honest to you, I was little nervous.
+		" Even with right papers is hard to say.
+		" Ok bye!
+		+ TokenObristan
+
+MR_PERSISTENT5
+	INCLUDE MR_PERSISTENT_APPEARENCE
+	= error AccessPermit-ContrabandError
+	= contrabandTypes drugs
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	> Intro-Replace
+		" Hello my friend!
+		" Again I am here!
+		" Everything all set up now.
+		" I come through often to see you.
+		" We become good friends!
+	> Interrogate-Replace
+		? Game/SearchJorji != done
+			" ask-wrong-weight
+			" Is a sad story.
+			" My wife is a very bad cook.
+			" But if I do not eat, she get angry.
+			@ Search
+		? Game/SearchJorji == done
+			" @What is this?
+			" Is drugs!
+			" I have little side business here.
+			" You let me through and I give you something something.
+			" @Something what?
+			" 10 Marks.
+			" I give you 10 Marks for just little stamp.
+			= Game/JorjiBribed done
+			@ Detain
+	> Search-Replace
+		= Game/SearchJorji done
+		" ask-search-enabled
+		" Uh oh, maybe you not like this!
+	> Approved
+		= Game/ApprovJorji done
+		" Ok!
+		" We go full speed!
+		? Game/JorjiBribed == done
+			+ Money5
+			+ Money5
+	> Denied
+		? Game/SearchJorji == done
+			" Is ok, I understand.
+			" Drugs are bad. Not good for kids.
+		? Game/SearchJorji != done
+			" Hey what is the problem?
+			" @I do not trust you.
+			" Ok, ok.
+			" You good guy so I win trust next time.
+	> Detain-Replace
+		" @You have been detained, Jorji.
+		" Is ok, I understand.
+		" Drugs are bad. Not good for kids.
+		" You do great work here still.
+		= Game/DetainJorji done
+
+MR_PERSISTENT6
+	INCLUDE MR_PERSISTENT_APPEARENCE
+	= error AccessPermit-ContrabandError
+	= contrabandTypes drugs
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	> Intro-Replace
+		" Ok, We try again!
+		" Sorry to bother you, but this my only job.
+	> Interrogate-Replace
+		? Game/SearchJorji2 != done
+			" @I see a difference here.
+			" Is real mystery for sure.
+			@ Search
+		? Game/SearchJorji2 == done
+			" @Drugs?
+			" Looks like good stuff right?
+			@ Detain
+			" Wait! I give you 10 Marks for OK stamp!
+			" Think about family!
+			" They can buy many happy things with these money.
+			" Just for little harmless drugs!
+			? Game/ApprovJorji != done
+				= Game/JorjiBribe done
+			? Game/ApprovJorji == done
+				= Game/JorjiBribe2 done
+	> Search-Replace
+		" ask-search-enabled
+		" Maybe things get too sexy in here.
+		= Game/SearchJorji2 done
+	> Approved
+		? Game/JorjiBribe != done
+			" They told me this hard business.
+			" So far everything smooth like ice!
+			" Thanks to you!
+		? Game/JorjiBribe2 == done
+			" They told me this hard business.
+			" So far everything smooth like ice!
+			" Thanks to you!
+			+ Money5
+			+ Money5
+			" Buy something happy for wife.
+		? Game/JorjiBribe == done
+			" This much better, see?
+			+ Money5
+			+ Money5
+			" Buy something happy for wife.
+	> Denied
+		? Game/SearchJorji2 == done
+			" Wow, you really stand-up guy.
+			" Maybe is not so good for me when I think about.
+		? Game/SearchJorji2 != done
+			" Hey what is problem?
+			" @Go away.
+			" Ok, ok.
+			" You good guy so I win trust next time.
+	> Detain-Replace
+		? Game/DetainJorji == done
+			" ask-detain
+			" Oh man, again!
+			" That guard have another good day.
+			" Not sure I keep this up with no sales!
+		? Game/DetainJorji != done
+			" @You have been detained, Jorji.
+			" Is ok, I understand.
+			" Drugs are bad. Not good for kids.
+			" You do great work here still.
+
+MR_PERSISTENT7
+	INCLUDE MR_PERSISTENT_APPEARENCE
+	MANUALPAPERS
+	> Intro-Replace
+		" I heard some news.
+		" @Hello Jorji.
+		+ Passport
+		+ AccessPermit
+		+ PolioTest
+		" Things are getting a little crazy in Republika Srpska.
+		" Riots, increasing corruption and crimes, you name it.
+		" @The media didnt allow to report about it...y'know that.
+		" @But it seem that the problems are more evident by days.
+		" Everything in Slovenia is going down hill fast.
+		" Maybe you are thinking about going away...for a bit.
+		" Bosnia is good place.
+		" Right next here.
+		" @But the government didnt allow us to.
+		" @We cannot leave.
+		" Hey that is not a good sign.
+		" Hold on.
+		" ...
+		" I know a guy.
+		+ ForgeryFlyer
+		" Just give him real moneys to work with.
+		" He changes some stolen passports info to match for you.
+	> Approved
+		" Bosnia really great this time of year.
+		" Lots of snow.
+		" Not sure where you get more money for family.
+		" But you smart guy.
+		" Probably figure it out!
+		" Thanks again!
+	> Denied
+		" Bah! Maybe you right.
+		" Better to take little break.
+		" Bosnia really great this time of year.
+		" Lots of snow.
+		" Not sure where you get more money for family.
+		" But you smart guy.
+		" Probably figure it out!
+		" Good luck.
+	
+			
+MR_PERSISTENT8
+	INCLUDE MR_PERSISTENT_APPEARENCE
+	MANUALPAPERS
+	> Intro-Replace
+		" Ho boy! I make big score!
+		" Huge! You have no idea!
+		" Anyway. I just want to say thank you.
+		" Thank you for a good friendship.
+		" Things are getting crazier in Republika Srpska you know.
+		" And I am going to the USA. A great place!
+		" So... I wait in line just for that!
+		" Maybe I quit now.
+		" HaHa!
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		@ Leave
+
+#------------------------------------------------------------------------------
+# Brothel
+#------------------------------------------------------------------------------
+BROTHEL0
+	= nation Arstotzka
+	= gender F
+	> Intro-Replace
+		" Hello handsome.
+		" You look bored.
+		" If you want good time, come see us.
+		+ BrothelFlyer
+	> Approved
+		" ask-approved
+		" I will be around couple months.
+		" Don't forget to visit.
+BROTHEL1
+	= nation Impor
+	= gender F
+	= name Ava-
+	= purpose work
+	= job food-service
+	= duration 3
+	> Intro-Replace
+		" Hey there.
+		" I can make you happy any time.
+		+ BrothelFlyer
+	> Approved
+		" ask-approved
+		" come to Pink Vice. Ask for Ava.
+BROTHEL2
+	= nation Obristan
+	= gender F
+	= purpose work
+	= job food-service
+	= duration 6
+	= face F-0-0-4-4
+	= error Passport-WrongFaceClear
+	> Intro-After
+		" Oh. Here.
+		+ BrothelFlyer
+		+ Money5
+		" Money for the fine you get
+		" *TeeHee*
+	> Approved
+		" ask-approved
+		" Also please help me
+		+ BrothelHelp
+		
+BROTHEL3
+	= nation Arstotzka
+	= name Dari-Ludum
+	= gender M
+	= want BrothelFlyer
+	= error Misc-BrothelHelp
+	= face M-11-12-8-5
+	( PimpName
+		.*/Name
+		BrothelHelp
+	> Intro-Replace
+		" Hello friend.
+		+ BrothelFlyer
+		" You come down, I give you good girl.
+	> Give-BrothelFlyer
+		" Oh?
+		" You're more of a Tuesday Night kinda guy
+		" Eh?
+		" That's cool, we do that too.
+		+ BrothelFlyer
+	> Interrogate-Replace
+		" @You are Dari Ludum?
+		" Yea! like it say in passport.
+		@ Detain
+	> Detain-Replace
+		" @One moment.
+		" What is this shit?
+		" Shit!
+		@ News Human Trafficking Ring Shut Down! \ Sarajevo Checkpoint Officer Nabs Mastermind \ Face:M-11-12-8-5
+	> Approved
+		" ask-approved
+		@ News Dancers At Sarajevo Club Found Dead! \ Newly Immigrated Girls Victims Of Human Trafficking
+		= Game/TraffickingShutdown no
+	> Denied
+		@ News Human Trafficking Ring Shut Down! \ Bosnian Police Mastermind \ Face:M-11-12-8-5
+		
+BROTHEL4
+	? Game/TraffickingShutdown == no
+		= fallback POLIO_DAY
+		BREAK
+	= nation Arstotzka
+	= gender F
+	+ PolioTest
+	> Intro-Replace
+		" Hello handsome.
+		" You look bored.
+		" If you want good time, come see us.
+		+ BrothelFlyer
+	> Approved
+		" ask-approved
+		" Don't forget to visit.
+
+#------------------------------------------------------------------------------
+# Bigtown
+#------------------------------------------------------------------------------
+BRO0
+	= nation Arstotzka
+	= gender M
+	> Intro-Replace
+		" Hello Inspector.
+		" You look weak.
+		" If you want a good gym, come see us.
+		+ Bigtown
+	> Approved
+		" Don't forget to visit.
+
+BRO1
+	= nation Republia
+	= gender M
+	= purpose work
+	= job general-labor
+	> Intro-After
+		" Hey.
+		" You look weak.
+		" If you want a good gym, come see us.
+		+ Bigtown
+	> Approved
+		" Don't forget to visit.
+		
+BRO2
+	= nation Arstotzka
+	= gender M
+	+ PolioTest
+	> Intro-After
+		" You are skin and bones.
+		" Bet you have no real strength.
+		" Come to gym, I make you big.
+		+ Bigtown
+	> Approved
+		" I guarantee you get big at Get Big Town.
+		" Is what we do.
+	> Approved
+		" Denied? Hah.
+		" This is what I expect from skinny weakling.
+#------------------------------------------------------------------------------
+# Boss
+#------------------------------------------------------------------------------
+BOSS_APPEARANCE
+	MANUALPAPERS
+	= nation Arstotzka
+	= gender M
+	= face M-20-20-20-20-0-0
+	= error Passport-WrongExpiration
+
+BOSS0
+	INCLUDE BOSS_APPEARANCE
+	> Intro-Replace
+		" Sorry, I have to wait that goddarn line.
+		" So, comrade.
+		" You are inspector here.
+		" That makes you my responsibility.
+		+ PlaqueOne
+		" You make Republika Srpska proud, my friend.
+		" I will return in 10 days.
+		" Maintain your diligence, comrade.
+		" Long live the state.
+		@ Leave
+
+BOSS1
+	INCLUDE BOSS_APPEARANCE
+	> Intro-Replace
+		" It is too early to come all the way out here.
+		" The smell at this checkpoint makes me sick.
+		" @...
+		" Where is plaque I gave you?
+		" Why is it not on wall?
+		" @...
+		" At least you are performing well.
+		+ PlaqueTwo
+		" Continue this honorable service.
+		" You should know what your job is.
+		" There are many more who can take your place.
+		" @...
+		" Now.
+		" I have old friend coming through.
+		" Approve her entry.
+		" She is Shae Piersovska.
+		" I do not want to hear of any trouble to her.
+		" Long live the state.
+		@ Leave
+		
+BOSS2
+	INCLUDE BOSS_APPEARANCE
+	> Intro-Replace
+		? Game/BossBuddy == denied
+			" You little bastard.
+			" Shae thinks I am powerless fool now.
+			" It was made very clear to let her through.
+			" Now I must think about the consequences for you.
+		? Game/BossBuddy == approved
+			" Maybe this place not so bad.
+			" With everything going on, checkpoint visit is nice break.
+		? Game/BossBuddy == detained
+			" You worthless bastard.
+			" I had to pull many strings to get Shae out.
+			" It was made very clear to let her through.
+		" You still do not hang the plaques.
+		" My patience with you has run out.
+		" There are no more plaques.
+		@ Leave
+
+BOSS_BUDDY
+	= nation Kolechia
+	= gender F
+	= face F-13-13-12-2
+	= name Shae-Piersovska
+	= purpose diplomat
+	= error PolioTest-WrongName
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ DiplomaticAuth
+	+ PolioTest
+	> Intro-After
+		" How is Dimitri?
+		" I hear he got put into checkpoints' command now.
+		" It looks like a position he would fit in.
+		" I bet he is still a terrible person.
+	> Denied
+		" You know, Dimitri asked me to come.
+		" Said I would get through.
+		" But I guess he is not so much in control.
+		= Game/BossBuddy denied
+	> Approved
+		" I hope Dimitri tires more easily now.
+		" I do not want to stay long in Republika Srpska.
+		= Game/BossBuddy approved
+	> Enable-Detain
+		" Ah, I would not do that if I were you.
+	> Detain-Replace
+		" ask-detain
+		" I am no fool.
+		" This is inconvenience, but I am not worried for myself.
+		" Tell Dimitri I said hello.
+		= Game/BossBuddy detained
+
+
+#------------------------------------------------------------------------------
+# Killer athlete
+#------------------------------------------------------------------------------
+KILLERATHLETE
+	= nation Republia
+	= gender M
+	= name Vince-Lestrade
+	= face M-3-3-10-10
+	+ Passport
+	+ EntryPermit
+	= purpose transit
+	= error Bulletin-News0News1
+	> Interrogate-Replace
+		" @You are Vince Lestrade?
+		" Damn.
+		" Look, I did not kill her. I was set up.
+		" Do not believe those lies. 
+		" Let me through.
+		@ Detain
+	> Detain-After
+		" Shit.
+		@ News Vince Lestrade Apprehended In East Sarajevo! \ Track Champ Looks Quite Guilty Now
+	> Approved
+		@ News \ Vince Lestrade Spotted in East Sarajevo!
+	> Denied
+		@ News \ Vince Lestrade Apprehended In West Sarajevo!
+		
+SERIALKILLER
+	= nation Antegria
+	= gender M
+	= name Kali-Toifa
+	= face M-4-4-10-10
+	= purpose transit
+	= error Bulletin-News0
+	> Interrogate-Replace
+		" @You are Kali?
+		" ...
+		" Look, I will give you 100 Marks.
+		" If you let me through. 
+		= Game/KillerBribe yes
+		@ Detain
+	> Detain-After
+		" @You cant bribe an Republika Srpska officer.
+		" Shit.
+		@ News \ Kali Toifa Apprehended In East Sarajevo!
+	> Approved
+		@ News \ Kali Toifa Was Spotted In East Sarajevo!
+		? Game/KillerBribe == yes
+			" Deal is deal.
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+		? Game/KillerBribe != yes
+			" ask-approved
+	> Denied
+		@ News \ Kali Toifa Was Arrested In West Sarajevo!
+		? Game/KillerBribe == yes
+			" @You cant bribe an Republika Srpska officer.
+			" @Get out of here before I call the guards.
+			" Fuck you, commie bastard.
+		
+
+#------------------------------------------------------------------------------
+# Husband and wife traveling together
+#------------------------------------------------------------------------------
+HUSBAND_WIFE_TEAM
+	= nation Obristan
+	? Game/HusbandWifeTeam == ""
+		= gender M
+		= name -Martin
+		= purpose immigrate
+		+ ImmigrationPermit
+		> Intro-Replace
+			" ask-purpose
+			" Today is beautiful day, my friend.
+			" We finally become free from Croatian tyranny!
+			@ Fingerprint
+		> Approved
+			" Thank you so much!
+			" Please be kind to my wife, she is just after me.
+			= Game/HusbandWifeTeam husband-approved
+		> Denied
+			" No! They will kill us!
+			" Please, I beg you.
+			" Let my wife pass. She is coming to you next.
+			= Game/HusbandWifeTeam husband-denied
+	? Game/HusbandWifeTeam == husband-approved
+		= gender F		
+		= name Alex-Martin
+		= purpose immigrate
+		+ ImmigrationPermit
+		= error EntryPermit-Missing
+		= face F-4-4-4-4
+		> Intro-Replace
+			" Did you see my husband?
+			" He made it through, yes?
+			@ Fingerprint
+		> Interrogate-Replace
+			" @Where is your entry permit?
+			" Please, I beg you.
+			" They would not give me permit. I have no choice.
+			" I will be killed if I return Croatia.
+		> Approved
+			" Thank you.
+			" I will not forget this.
+			+ TokenAntegria
+			= Game/HusbandWifeTeam husband-wife
+		> Denied
+			" Why?
+			" You have doomed me.
+			= Game/HusbandWifeTeam husband-only
+	?  Game/HusbandWifeTeam == husband-denied
+		= gender F		
+		= name Alex-Martin
+		= face F-4-4-4-4
+		MANUALPAPERS
+		> Intro-Replace
+			" Why did you turn my husband away?
+			" I will not leave him to die.
+			" You have doomed us both.
+			@ Leave
+
+WIFE
+	? Game/HusbandWifeTeam != husband-only
+		= fallback DETAINWG_DAY
+		BREAK
+	? Game/HusbandWifeTeam == husband-only
+		= nation Obristan
+		= gender F		
+		= name Alex-Martin
+		= face F-4-4-4-4
+		= purpose immigrate
+		+ ImmigrationPermit
+		= error EntryPermit-Missing
+		> Intro-After
+			@ Fingerprint
+			" Please. If I go back they will kill me.
+			" Here, take this.
+			+ Money5
+			+ Money5
+		> Approved
+			" Thank you.
+			" I will not forget this.
+			+ TokenAntegria
+		> Denied
+			" Damn you!
+
+#------------------------------------------------------------------------------
+# Pervert
+#------------------------------------------------------------------------------
+PERVERT1
+	= gender F
+	= nation Republia
+	= purpose transit
+	= face F-4-4-10-10
+	= name Luca-Pop
+	> Intro-Before
+		" Listen to me. I have offer.
+		" My group trade 10 Marks for each filer envelope you give us.
+		@ Detain
+	> Intro-After
+		" You hear me? 10 Marks per filer envelope.
+	> Detain-After
+		@ News  \ Shenanigans at East Sarajevo Border
+		= Game/Pervert done	
+           
+PERVERT2
+	? Game/Pervert == done
+		= fallback NOMOREBANNING_DAY
+		BREAK
+	= gender F
+	= nation Republia
+	= purpose transit
+	= face F-4-4-10-10
+	= name Luca-Pop
+	= want FilerEnvelope*.
+	> Intro-Replace
+		" Good to see me?
+		" 10 Marks per Filer Envelope.
+		@ Detain
+	> Give-FilerEnvelope*
+		" Here you go.
+		+ Money5
+		+ Money5
+	> Detain-Replace
+		" What are you doing?
+		@ News  \ Shenanigans at East Sarajevo Border
+		
+#------------------------------------------------------------------------------
+# First Day
+#------------------------------------------------------------------------------
+FIRST_DAY
+	= nation Arstotzka:3 Kolechia:2 UnitedFed:1
+	? nation != Arstotzka 
+		= error Traveler-WrongNation
+	> Intro-Replace
+		# no dialog on first day
+	> Denied
+		" ask-nativesonly
+
+KOLECHIAN_HATER
+	= nation Kolechia
+	= gender M
+	= error Traveler-WrongNation
+	> Intro-Replace
+		" It was a mistake to open this checkpoint.
+	> Denied
+		" ask-nativesonly
+
+FINALLY_RETURN_HOME
+	= nation Arstotzka
+	> Intro-Replace
+		" Finally I can return home.
+	> Denied
+		" ask-nativesonly
+		" You cold bastard.
+	> Approved
+		" ask-approved
+		" Thank you.
+
+SMALL_CHECKPOINT
+	= nation Kolechia
+	= error Traveler-WrongNation
+	> Intro-Replace
+		" This checkpoint is smaller than I expected.
+	> Denied
+		" ask-nativesonly
+
+WAITED_FOREVER
+	= nation Kolechia
+	= error Traveler-WrongNation
+	> Intro-Replace
+		" I have waited in this damn line since for 8 hours.
+		" I hope it was worth it.
+	> Denied
+		" ask-nativesonly
+		" Unbelievable. Go to hell.
+	> Approved
+		" Finally.
+
+#------------------------------------------------------------------------------
+# Inspection intro
+#------------------------------------------------------------------------------
+INSPECTION_FIRST
+	= nation Republia:1 Impor:1 Kolechia:1 Antegria:1 Obristan:1 UnitedFed:1
+	> Intro-Replace
+
+INSPECTION_ERROR
+	= nation Antegria:1 Kolechia:1
+	= error Passport-WrongExpiration
+	> Intro-Replace
+
+INSPECTION_DAY
+	= nation Republia:1 Impor:1 Kolechia:1 Antegria:1 Obristan:1 UnitedFed:1
+	= error
+		x 1 --
+		x 2 <generic> <missing>
+	> Intro-Replace
+
+INSPECTION_MISSING
+	= nation Antegria:1 Kolechia:1
+	= error Passport-Missing
+	> Intro-Replace
+	> ShutterClose
+		+ HintMissing
+
+HURRY_UP
+	= nation Arstotzka
+	= error Passport-Missing<missing>
+	= gender M
+	> Intro-Replace
+		" Hurry up.
+		" I am meeting bus soon.
+	> Interrogate-Replace
+		" ask-missing-passport
+		" I am going to be late for bus!
+		+ VisaSlip
+	> Denied
+		" What is this?
+	> Approved
+		" Finally.
+
+#------------------------------------------------------------------------------
+# EntryTicket intro
+#------------------------------------------------------------------------------
+ENTRYTICKET_FIRST
+	= nation Republia:1 Impor:1 Kolechia:1 Antegria:1 Obristan:1 UnitedFed:1
+	MANUALPAPERS
+	+ Passport
+	+ EntryTicket
+	> Intro-Replace
+
+ENTRYTICKET_HIDDEN
+	= nation Republia:1 Impor:1 Kolechia:1 Antegria:1 Obristan:1 UnitedFed:1
+	> Intro-Replace
+		+ Passport
+	= error EntryTicket-Hidden
+
+ENTRYTICKET_WRONGDATE
+	= nation Republia:1 Impor:1 Kolechia:1 Antegria:1 Obristan:1 UnitedFed:1
+	> Intro-Replace
+		+ Passport
+	= error EntryTicket-WrongUseDate
+
+ENTRYTICKET_DAY
+	= nation Arstotzka:1 Republia:1 Impor:1 Kolechia:1 Antegria:1 Obristan:1 UnitedFed:1
+	= error
+		x 1 --
+		x 2 EntryTicket <generic>
+		x 2 Passport <generic> <generic2>
+	> Intro-Replace
+		+ Passport
+
+GLAD_YOU_HAVE_JOB
+	= nation Arstotzka:1
+	> Intro-Replace
+		" I heard about terrorist attack.
+		" You are lucky to have a job still.
+	> Approved
+		" Be safe.
+		" Be careful.
+	> Denied
+		" What?Why?
+		" You should've lost your job already!
+
+#------------------------------------------------------------------------------
+# EntryPermit & IdCard intro
+#------------------------------------------------------------------------------
+ENTRYPERMIT_IDCARD_FIRST
+	= nation Kolechia
+	= error Rules-DetainKolechia
+	> Approved
+		" ask-approved
+
+ENTRYPERMIT_IDCARD_DAY
+	= nation Arstotzka:1 Republia:1 Impor:1 Kolechia:3 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose visit:1 work:1 transit:1 transport:1 immigrate:1
+	? nation != Kolechia
+		= error
+			x 1 --
+			x 2 EntryTicket <generic> <missing>
+			x 2 Passport <generic> <missing> <generic2>
+	? nation == Kolechia
+		= error Rules-DetainKolechia
+	> Approved
+		" ask-approved
+
+ENTRYPERMIT_IDCARD_IDCARD
+	= nation Arstotzka
+	= error
+		x 1 --
+		x 2 IDCard <generic> <missing>
+		x 2 Passport <generic> <missing> <generic2>
+	> Intro-Replace
+	> Approved
+		" ask-approved
+	
+TICKET_NOT_PERMIT
+	= nation Antegria:1 Obristan:1 UnitedFed:1
+	= error EntryTicket-Missing
+	> Interrogate-Replace
+		" ask-missing-entryticket
+		" Ticket? My Passport is right here.
+		" Let me through.
+	> Denied
+		" @Passport is not enough anymore.
+		" @Get a ticket.
+		" Fuck off.
+
+VISIT_SON
+	= nation UnitedFed
+	= gender F
+	= purpose visit
+	= error Passport-WrongFaceError
+	> Intro-Replace
+		" I am so happy that the border has opened.
+		" I will visit my son. I have not seen him in years.
+		" ask-purpose
+		" Visiting my son.[Speech/Purpose]
+		" ask-duration
+		" It will be a month.[Speech/Duration]
+	> Interrogate-Replace
+		? Day/InterrogateVisitSon == yes
+			" ask-wrong-fingerprints
+			" Let me pass, My son is waiting.
+			@ Detain
+		? Day/InterrogateVisitSon != yes
+			" ask-wrong-face
+			" Please, let me pass. My son is waiting.
+			@ Fingerprint
+			= Day/InterrogateVisitSon yes
+	> Detain-Replace
+		" ask-detain
+		" Curse you and your Communist regime.
+	> Approved
+		" Thank you.
+		? Day/InterrogateVisitSon == yes
+			+ TokenImpor
+	> Denied
+		" Curse you and your Communist regime.
+
+#------------------------------------------------------------------------------
+# Detain intro
+#------------------------------------------------------------------------------
+DETAIN_FIRST
+	= nation Republia
+	= error EntryPermit-WrongId
+	= purpose work:1 transit:1 visit:1
+	> Enable-Detain
+		" Hey wait.
+		" Do not arrest me, please.
+		+ Money5
+		+ Money5
+		" Just deny my passport and I will go away.
+		= Game/Bribed done
+	> Detain-Replace
+		" ask-detain
+		" What the fuck!
+		" We have a deal!
+	> Approved
+		? Game/Bribed == done
+			" No error.
+		" ask-approved
+
+DETAIN_DAY
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose visit:1 work:1 transit:1 transport:1 immigrate:1
+	= error
+		x 1 --
+		x 2 <generic> <speech> <missing>
+	> Approved
+		" ask-approved
+		
+NOT_A
+	+ Money5
+	+ Money5
+	+ Money5
+	= gender M
+	= name Not-Terrorist
+	= purpose NotBlowUp
+	= duration 0
+	= contrabandTypes bomb
+	= nation Kolechia
+	> Intro-Before
+		" Hello, friend.
+	> Intro-After
+		" I go through now, yes?
+	> Approved
+		" ask-approved
+		@ News \ Terrorist bribes Checkpoint officer!
+	> Denied
+		" @Go some where to blowup. Pig.
+		" Huh, I thought all commies are blind.
+
+HATE_COUNTRY
+	= nation Kolechia
+	= purpose transit
+	= duration 0.07
+	= want Money5
+	> Intro-Replace
+		" ask-purpose
+		" It is not my choice. I hate you tankies.
+		" I am just passing through.[Speech/Purpose]
+		" ask-duration
+		" As little as possible. 2 days.[Speech/Duration]
+	> Approved
+		? Game/GaveBribe != done
+			" Ugh.
+		? Game/GaveBribe == done
+			" Thank you.
+			+ TokenUnitedFed
+	> Denied
+		" Just as well.
+	> Give-Money5
+		? Game/GaveBribe == done
+			" Huh. There's more?
+		? Game/GaveBribe != done
+			" Wow. Thank you.
+			" Maybe not all of you are so bad after all.
+			= Game/GaveBribe done
+
+#------------------------------------------------------------------------------
+# WorkPermit intro
+#------------------------------------------------------------------------------
+WORKPERMIT_FIRST
+	= nation Impor:3 Kolechia:1
+	= gender F
+	= purpose visit
+	? nation != Kolechia
+		= duration 0
+		= error EntryPermit-WrongDuration2
+	? nation == Kolechia
+		= error Rules-SearchKolechiaClear
+	> Approved
+		" ask-approved
+		
+WORKPERMIT_DAY
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:2 UnitedFed:1
+	= purpose work:3 transit:1 immigrate:1 visit:1 transport:3
+	= error
+		x 1 --
+		x 2 <generic> <speech>
+	? nation == Kolechia
+		= error Rules-SearchKolechiaClear
+	? nation != Kolechia
+		? purpose == immigrate
+			= error EntryPermit-WrongDuration2
+			= purpose visit
+			= duration 0
+	? purpose == transport
+		? nation != Arstotzka
+			+ TransportPermit
+			= error
+				x 1 --
+				x 2 <generic> <speech> <missing>
+		? nation == Arstotzka
+			> Intro-Replace
+	> Approved
+		" ask-approved
+		
+
+#------------------------------------------------------------------------------
+# Search intro
+#------------------------------------------------------------------------------
+SEARCH_FIRST
+	= nation Kolechia
+	= purpose visit
+	= error
+		x 1 Rules-FingerprintKolechia2
+		x 2 Rules-FingerprintKolechia
+	> Approved
+		" ask-approved
+
+SEARCH_SECOND
+	= nation Obristan
+	= purpose transport
+	= error Rules-NoObristan
+	+ TransportPermit
+	> Intro-Before
+		" What is this?
+		" @Oh is my paper.
+		" Dont put it on the ground.
+		+ BizCard
+		+ BizCard
+		+ BizCard
+	> Approved
+		" ask-approved
+
+SEARCH_DAY
+	= nation Arstotzka:1 Obristan:2 Kolechia:2 Republia:1 Impor:1 Antegria:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1
+	= job dentistry:1 health-care:1 general-labor:1 sports:1 architecture:1 food-service:1 accounting:1 research:1 agriculture:1 manufacturing:1 construction:1
+	= error
+		x 1 --
+		x 2 <generic> <speech> <missing>
+	? nation == Arstotzka
+		> Intro-Replace
+	? nation != Arstotzka
+		? nation == Kolechia
+			= error
+				x 1 Rules-FingerprintKolechia2
+				x 2 Rules-FingerprintKolechia
+			? purpose == transport
+				+ TransportPermit
+		? nation == Obristan
+			= error Rules-NoObristan
+			? purpose == transport
+				+ TransportPermit
+		? nation != Obristan
+			? nation != Kolechia
+				? purpose == transport
+					+ TransportPermit
+				= error
+					x 1 --
+					x 2 <generic> <speech> <missing>
+	> Approved
+		" ask-approved
+
+SEARCH_CONFUSING_GENDER
+	= nation Arstotzka
+	= error Passport-WrongGender
+	> Approved
+		" ask-approved
+
+
+#------------------------------------------------------------------------------
+# Forgery intro
+#------------------------------------------------------------------------------
+FORGERY_FIRST
+	= nation Kolechia:3 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1
+	= job dentistry:1 health-care:1 general-labor:1 sports:1 architecture:1 food-service:1 accounting:1 research:1 agriculture:1 manufacturing:1 construction:1
+	? purpose == transport
+		+ TransportPermit
+	= error WrongSeal
+	? nation == Kolechia
+		= error Rules-FingerprintKolechia2
+	? nation == Antegria
+		= error Rules-NoAntegria
+		= contrabandTypes bomb
+		= Day/bomb2 done
+	? nation == Obristan
+		= city Leipzig
+		= purpose work
+		= duration 3
+		= contrabandTypes bomb
+		= Day/bomb2 done
+		= error Passport-WrongIssuingCity
+	> Approved
+		" ask-approved
+		? Day/bomb2 == done
+			@ News \ Terrorist slips through security!
+
+FORGERY_DAY
+	= nation Arstotzka:1 Kolechia:2 Republia:2 Impor:1 Antegria:2 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:2
+	= job dentistry:1 health-care:1 general-labor:1 sports:1 architecture:1 food-service:1 accounting:1 research:1 agriculture:1 manufacturing:1 construction:1
+	> Approved
+		" ask-approved
+	? nation != Arstotzka
+		? purpose == transport
+			+ TransportPermit
+		= error 
+			x 1 --
+			x 1 WrongSeal
+			x 1 <generic> <speech> <forgery>
+	? nation == Arstotzka
+		= error
+			x 1 --
+			x 2 IdCard-ContrabandError
+	? nation == Kolechia
+		= error 
+			x 1 Rules-FingerprintKolechia2
+			x 1 Rules-FingerprintKolechia
+		? purpose == transport
+			+ TransportPermit
+	? nation == Antegria
+		= error Rules-NoAntegria
+		= contrabandTypes bomb
+		? purpose == transport
+			+ TransportPermit
+		> Approved
+			" ask-approved
+			@ News \ Terrorist slips through security!
+	? nation == Republia
+		? purpose == transport
+			+ TransportPermit
+		= error 
+			x 1 --
+			x 1 WrongSeal
+			x 1 Passport-WrongIssuingCity
+	? error == Passport-WrongIssuingCity
+		= city Leipzig
+		= purpose work
+		= duration 3
+		= contrabandTypes bomb
+		> Approved
+			" ask-approved
+			@ News \ Terrorist slips through security!
+
+BRIBE_WATCH
+	= nation Arstotzka
+	= gender M
+	= want Money5
+	> Intro-After
+		" I saw that man give you 5 Marks.
+		" Give it to me and I'll give you tip.
+		@ Detain
+	> Give-Money5
+		" Excellent.
+		= Game/GaveMoney done
+		" @What's the tip?
+		" Next guy has bomb.
+	> Detain-After
+		" Shit.
+		? Game/GaveMoney != done
+			" The guilt lies on you.
+	> Approved
+		? Game/GaveMoney != done
+			" Why you dont turn down for good tip?
+			" It just a little money!
+			" @It still better than getting arrested.
+			" Fuck off.
+		? Game/GaveMoney == done
+			" @Thanks.
+	> Denied
+		? Game/GaveMoney != done
+			" Shit.
+			" The guilt lies on you.
+		? Game/GaveMoney == done
+			" Fuck off.
+			" @Thanks for the tip!
+
+BOMBER
+	= nation Kolechia
+	= gender M
+	= contrabandTypes bomb
+	= purpose transit:1 visit:1
+	= error Traveler-Contraband
+	? Game/GaveMoney == done
+		> Intro-Replace
+			" ask-search-enabled
+			@ Search
+
+
+#------------------------------------------------------------------------------
+# MESSOF ENGINEERING
+#------------------------------------------------------------------------------
+ADVERT
+	= nation Republia
+	= gender M
+	= name Messof-Anegovych
+	= face M-1-1-10-10
+	MANUALPAPERS
+	> Intro-Replace
+		" Hey.
+		" I want to adverts my company.
+		" Here are the cards.
+		+ BizCard
+		" All you have to do is give those cards to engineers.
+		+ BizCard
+		" I will come back soon.
+		+ BizCard
+		@ Leave
+
+ADVERTER
+	= nation Republia
+	= job engineering
+	= purpose work
+	= want BizCard
+	> Give-BizCard
+		? Game/Enig != done
+			" What is this.
+			" Oh.
+			= Game/Enig done
+			= Game/Enig ++1
+		? Game/Enig == done
+			" The same?
+			" I already have it.
+			+ BizCard
+
+ADVERTER2
+	= job engineering
+	= purpose work
+	= want BizCard
+	? nation = Kolechia
+		= error Rules-FingerprintKolechia
+	> Give-BizCard
+		? Game/Enig2 == done
+			" This is the same.
+			+ BizCard
+		? Game/Enig2 != done
+			" They are hiring?
+			= Game/Enig2 done
+			= Game/Enig ++1
+
+ADVERTER3
+	= job engineering
+	= purpose work 
+	= want BizCard
+	= Game/Enig3 notGiven
+	> Give-BizCard
+		? Game/Enig3 == Twice
+			" I said dont give me. I already have it!
+			+ BizCard
+		? Game/Enig3 == done
+			" I already have one.
+			+ BizCard
+			= Game/Enig3 Twice
+		? Game/Enig3 == notGiven
+			" An advert card?
+			= Game/Enig3 done
+			= Game/Enig ++1
+
+ADVERT2
+	= nation Republia
+	= gender M
+	= name Messof-Anegovych
+	= face M-1-1-10-10
+	= job engineering
+	= purpose work
+	> Intro-After
+		" Hey.
+		" Remember me?
+		" @You must be the advert guy.
+		" How the adverts going?
+		" Have you given all the cards?
+		? Game/Enig == 1
+			" @Just one
+			" Good then.
+			" Here, keep it at a prize.
+			+ Money5
+		? Game/Enig == 2
+			" @Two.
+			" Good then.
+			" Here, keep it at a prize.
+			+ Money5
+			+ Money5
+		? Game/Enig == 3
+			" @All of them.
+			" Good!
+			" Here, keep it at a prize.
+			+ TokenRepublia
+			+ Money5
+			+ Money5
+			+ Money5
+		? Game/Enig == 0
+			" @Nobody.
+			" What?
+			" Where is the card?
+			" @...
+			" Thanks you for nothing!
+	> Denied
+		" What was that for?
+		" Goodbye!
+	> Approved
+		" ask-approved
+		? Game/Enig == 0
+			" Goodbye!
+			
+
+#------------------------------------------------------------------------------
+# Immigration Permit Intro
+#------------------------------------------------------------------------------
+IMMI_FIRST
+	= nation Kolechia
+	= purpose immigrate
+	+ Passport
+	+ EntryPermit
+	+ ImmigrationPermit
+	= error 
+		x 2 Rules-FingerprintKolechia2
+		x 1 Rules-FingerprintKolechia
+	> Intro-After
+		@ Fingerprint
+	> Approved
+		" ask-approved
+		
+IMMI_PAPERS
+	= nation Republia
+	= purpose immigrate
+	+ Passport
+	+ EntryPermit
+	+ ImmigrationPermit
+	= error 
+		x 1 --
+		x 2 <generic> <forgery> <speech> <missing>
+	> Intro-Before
+		" Card?
+		" @That is my paper.
+		" ...Here.
+		+ BizCard
+		+ BizCard
+	> Intro-After
+		@ Fingerprint
+	> Approved
+		" ask-approved
+		
+IMMI_DAY
+	= nation Arstotzka:1 Kolechia:2 Republia:2 Impor:1 Antegria:2 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:3 visit:1 transport:2
+	> Approved
+		" ask-approved
+	? nation == Arstotzka
+		= error
+			x 1 --
+			x 2 IdCard-ContrabandError
+			x 1 <generic> <speech> <missing>
+	? nation != Arstotzka
+		? purpose == immigrate
+			+ ImmigrationPermit
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <speech> <missing>
+			? nation == Kolechia
+				= error 
+					x 2 Rules-FingerprintKolechia2
+					x 1 Rules-FingerprintKolechia
+			> Intro-After
+				@ Fingerprint
+		? purpose == transport
+			+ TransportPermit
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <missing> <speech>
+	? nation == Kolechia
+		= error 
+			x 2 Rules-FingerprintKolechia2
+			x 1 Rules-FingerprintKolechia
+		? purpose == immigrate
+			+ ImmigrationPermit
+		? purpose == transport
+			+ TransportPermit
+	? nation == Antegria
+		= error Rules-NoAntegria
+		= contrabandTypes bomb
+		? purpose == immigrate
+			+ ImmigrationPermit
+			> Intro-After
+				@ Fingerprint
+		? purpose == transport
+			+ TransportPermit
+		> Approved
+			" ask-approved
+			@ News \ Terrorist slips through security!
+	? error == Passport-WrongIssuingCity
+		= purpose work
+		= duration 3
+		= contrabandTypes bomb
+		> Approved
+			" ask-approved
+			@ News \ Terrorist slips through security!
+			
+
+BOMB5
+	= nation Kolechia
+	= gender F
+	= purpose transit:1 visit:1
+	= error AccessPermit-WrongSeal
+	= contrabandTypes bomb
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	> Approved
+		" For Democracy!
+		" @...
+		@ News \ ANOTHER ATTACK AT SARAJEVO CHECKPOINT
+
+BOMB3
+	= nation Kolechia
+	= error EntryPermit-WrongSeal
+	= gender M
+	= contrabandTypes bomb
+	> Approved
+		" For Bosnia!
+		" @...Wait.
+		@ News \ AN ATTACK AT SARAJEVO CHECKPOINT
+
+JOUR
+	= nation Arstotzka
+	= gender M
+	= error IdCard-Missing
+	> Intro-Replace
+		" I am a journalist.
+		" I have a special permisson to get in Republika Srpska.
+		" @What?
+		+ PressP
+	> Interrogate-Replace
+		" ask-missing-idcard
+		" I have this special indentification card.
+		" Approve my Visa.
+	> Approved
+		" This border are not tight enough.
+		" See the news tomorrow.
+		@ News \ A journalist say Sarajevo checkpoint are the worst!
+	> Denied
+		" @Id Card required.
+		" Damn!
+		" Thats not good!
+		" See the news tomorrow.
+		@ News \ A journalist say Sarajevo checkpoint are keeping entrans away!
+
+LOVESONG
+	= nation UnitedFed
+	= gender F
+	= purpose transit
+	= error EntryPermit-Missing
+	> Intro-After
+		" Oh,here.
+		+ LoveSong
+	> Interrogate-Replace
+		" @Where is your Entry permit.
+		" Have you read that notes.
+	> Approved
+		" I will do it several time.
+	> Denied
+		" @A permit required.
+		" Why it didnt work?
+
+LOVESONG_LONELY
+	= nation Impor
+	= purpose transit
+	= want LoveSong
+	> Intro-After
+		" ...
+		" Life sucks.
+		" Nobody loves me.
+	> Give-LoveSong
+		= Game/GaveLoveSong YES
+		" For me?
+		" ...
+		" Like fire?
+		" Object of desire?
+		" ...
+		" Wow, nobody say such nice things!
+		" Part about visa is confusing but rest is very powerful.
+		+ TokenKolechia
+		" Thank you!
+	> Approved
+		? Game/GaveLoveSong == YES
+			" Thank you again!
+		? Game/GaveLoveSong != YES
+			" Thanks I guess.
+	> Denied
+		? Game/GaveLoveSong == YES
+			" No problem!
+			" Today is good day anyway!
+		? Game/GaveLoveSong != YES
+			" Even you hate me.
+			" Some guy I do not even know.
+			
+APROVE
+	= gender M
+	= nation UnitedFed
+	= purpose work
+	= error EntryPermit-Missing
+	> Interrogate-Replace
+		" ask-missing-entrypermit
+		" I don't have one.
+		" Please dont deny me.
+		" I get this job for year now.
+		" I cant get the entry permit.
+		" Listen to me!
+		" This is my only job.
+		" Please!
+		= Day/PleaseApprove yes
+	> Denied
+		? Day/PleaseApprove == yes
+			" @Entry Permit Required
+			" Heartless Bastard!
+	> Approved
+		? Day/PleaseApprove == yes
+			" Thank you!
+			" I will never forget you!
+			" Also, I found this on road.
+			" This is for you.
+			+ TokenArstotzka
+		" ask-approved
+		
+#------------------------------------------------------------------------------
+# No Montenegrins bans and Bosnian fingerprinting
+#------------------------------------------------------------------------------
+NOMOREBANNING_FIRST
+	= nation Obristan
+	= purpose transport
+	+ TransportPermit
+	= error 
+		x 1 --
+		x 2 <generic> <forgery> <speech> <missing>
+	> Intro-Before
+		" @Hey, can you take that card on the ground.
+		" @Is my paper.
+		" Uh,...Ok.
+		+ BizCard
+	> Approved
+		" ask-approved
+		
+NOMOREBANNING_DAY
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:2
+	= error
+		x 1 --
+		x 2 <generic> <speech> <missing> <forgery>
+	> Approved
+		" ask-approved
+	? nation != Arstotzka
+		? purpose == immigrate
+			+ ImmigrationPermit
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <missing> <speech>
+			> Intro-After
+				@ Fingerprint
+		? purpose == transport
+			+ TransportPermit
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <missing> <speech>
+					
+DENY
+	= nation Kolechia
+	= gender M
+	= purpose work
+	> Intro-Replace
+		" Deny me.
+		" @What?
+		" Just deny me.
+		" I had a better job in the US.
+		" I will give you 10 Marks. I beg you.
+	> Denied
+		? Game/NoGivingMoney != yes
+			" Yes!
+			+ Money5
+			+ Money5
+	> Approved
+		= Game/NoGivingMoney yes
+		" Fuck.
+		" Fine!
+		@ Leave
+			
+#------------------------------------------------------------------------------
+# No More Detaining W.G.
+#------------------------------------------------------------------------------
+NOMOREDETAIN_FIRST
+	= nation Kolechia
+	= purpose transit
+	= error
+		x 1 --
+		x 2 <generic> <forgery> <speech>
+	> Intro-After
+		" What is this?
+		" @My paper!
+		+ DecoderPage
+		" Why you work for the Republika Srpska
+		" And you have Republi-
+		" @Shhh...shut up.
+		" ...
+	> Approved
+		" ask-approved
+		
+NOMOREDETAIN_DAY
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:2 transit:1 immigrate:3 visit:1
+	= error
+		x 1 --
+		x 2 <generic> <forgery> <speech> <missing>
+	? nation != Arstotzka
+		? purpose == immigrate
+			+ ImmigrationPermit
+			= error
+				x 1 --
+				x 2 <generic> <forgery> <speech>
+			> Intro-After
+				@ Fingerprint
+		? purpose == transport
+			+ TransportPermit
+			= error
+				x 1 --
+				x 2 <generic> <forgery> <speech>
+	> Approved
+		" ask-approved
+		
+NOMOREDETAIN_DAY2
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:3 immigrate:2 visit:1
+	= error
+		x 1 --
+		x 2 <generic> <forgery> <speech> <missing>
+	? nation != Arstotzka
+		? purpose == immigrate
+			+ ImmigrationPermit
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <speech>
+			> Intro-After
+				@ Fingerprint
+		? purpose == transport
+			+ TransportPermit
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <speech>
+	> Approved
+		" ask-approved
+
+BOMB4
+	= nation Kolechia
+	= gender F
+	= purpose transit
+	= error EntryPermit-WrongSeal
+	= contrabandTypes bomb
+	> Approved
+		" For Bosnia!
+		" @...
+		@ News \ ANOTHER ATTACK AT SARAJEVO CHECKPOINT
+		
+#------------------------------------------------------------------------------
+# Access Permit Intro
+#------------------------------------------------------------------------------
+ACCESS_DAY
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1
+	> Approved
+		" ask-approved
+	? nation != Arstotzka
+		MANUALPAPERS
+		+ Passport
+		+ AccessPermit
+		? purpose == transport
+			+ TransportPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+		? purpose == work
+			+ WorkPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+		? purpose == immigration
+			+ ImmigrationPermit
+			> Intro-After
+				@ Fingerprint
+			= error
+				x 1 --
+				x 1 <generic> <speech> <forgery>
+		= error
+			x 1 --
+			x 1 <generic> <speech> <forgery> <missing>
+		? error == AccessPermit-ContrabandError
+			= contrabandTypes bomb
+			? purpose == transport
+				+ TransportPermit
+			? purpose == immigration
+				+ ImmigrationPermit
+				> Intro-After
+					@ Fingerprint
+			> Approved
+				" ask-approved
+				@ News \ Terrorist slips through security!
+	? nation == Arstotzka
+		= error 
+			x 1 --
+			x 1 <generic> <speech> <forgery> <missing>
+		? error == IdCard-ContrabandError
+			= contrabandTypes bomb
+			> Approved
+				" ask-approved
+				@ News \ Terrorist slips through security!
+
+ACCESS_FIRST
+	= nation Republia
+	= gender F
+	= purpose immigrate
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ ImmigrationPermit
+	= error 
+		x 1 --
+		x 1 <generic> <speech> <missing>
+	> Intro-After
+		@ Fingerprint
+	> Approved
+		" ask-approved
+
+ACCESS_THINGS
+	= nation Republia
+	= gender F
+	= purpose immigrate
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ ImmigrationPermit
+	> Intro-After
+		@ Fingerprint
+		" Bosnia?
+		" @Thats my paper.
+		+ DecoderPage
+		+ Decoder
+
+WARNING_UNKNOWN
+	= nation Antegria
+	= gender F
+	= purpose immigrate
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ ImmigrationPermit
+	> Intro-After
+		@ Fingerprint
+		" Something weird is happening around here.
+		" @What?
+		" I mean that a group.
+		" They are planning to destroy this border and want people like you death.
+		" @What? Who?
+		" I don't know.
+		" It's rumors.
+		" I just wanna warn you about that.
+	> Approved
+		" Be careful.
+		" Be safe.
+	> Denied
+		" Huh.
+		" No wonder they want you people dead.
+
+JOUR2
+	= nation Arstotzka
+	= gender F
+	= error IdCard-Missing
+	> Intro-Replace
+		" I report news in Republika Srpska.
+		" @What?
+	> Interrogate-Replace
+		? Game/AskingJournalist == done
+			" ask-missing-idcard
+			" I am a journalist.
+			" My pass is right there.
+		? Game/AskingJournalist != done
+			" ask-missing-idcard
+			" I am a journalist.
+			= Game/AskingJournalist done
+			" You have my pass right here.
+			+ PressP
+	> Approved
+		" You are slowest inspector I have ever seen.
+		" Republika Srpska is always bad!
+		@ News \ East Sarajevo Incident Highlights Security Risks. Further Breaches Predicted
+	> Denied
+		" This is ridiculous!
+		" Why am I denied?
+		" @You need an ID Card.
+		" This is violation of rights.
+		" I will not lay down for your corrupt abuses.
+		" Expect to read about this!
+		@ News \ Security Risks In East Sarajevo Checkpoint. Further Breaches Predicted
+
+				
+#------------------------------------------------------------------------------
+# No Slovenians Intro
+#------------------------------------------------------------------------------
+JUGO_DAY
+	= nation Arstotzka:1 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:3
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1
+	> Approved
+		" ask-approved
+	? nation == UnitedFed
+		MANUALPAPERS
+		+ Passport
+		+ AccessPermit
+		= error Rules-NoUnitedFed
+		? purpose == work
+			+ WorkPermit
+		? purpose == transport
+			+ TransportPermit
+		? purpose == immigrate
+			+ ImmigrationPermit
+			> Intro-After
+				@ Fingerprint
+	? nation != UnitedFed
+		? nation != Arstotzka
+			MANUALPAPERS
+			+ Passport
+			+ AccessPermit
+			? purpose == work
+				+ WorkPermit
+				= error 
+					x 1 --
+					x 1 <generic> <speech> <forgery> <missing>
+			? purpose == transport
+				+ TransportPermit
+				= error 
+					x 1 --
+					x 1 <generic> <speech> <forgery> <missing>
+			? purpose == immigrate
+				+ ImmigrationPermit
+				= error 
+					x 1 --
+					x 1 <generic> <speech> <forgery> <missing>
+				> Intro-After
+					@ Fingerprint
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+			? error == AccessPermit-ContrabandError
+				= contrabandTypes bomb
+				> Approved
+					" ask-approved
+					@ News \ Terrorist slips through security!
+		? nation == Arstotzka
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+			? error == IdCard-ContrabandError
+				= contrabandTypes bomb
+				> Approved
+					" ask-approved
+					@ News \ Terrorist slips through security!
+					
+JUGO_FIRST
+	= nation UnitedFed
+	= purpose visit
+	= error Rules-NoUnitedFed
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	> Denied
+		" @Do not bring your sickness to the Warsaw Bloc.
+		" What?
+		" I am perfectly healthy.
+		" It is so easy to deny entry.
+		" All this paperworks are wasted.
+
+JUGO_PAPERS
+	= nation Republia
+	= gender F
+	= purpose immigrate
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ ImmigrationPermit
+	> Intro-After
+		@ Fingerprint
+		" What is this?
+		" @Thats my paper.
+		+ DecoderPage
+		+ Decoder
+
+OLD_FRIEND
+	= nation Obristan
+	= gender M
+	= name Mikhail-
+	= purpose transport
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ TransportPermit
+	> Intro-After
+		" ...
+		" My old friend!
+		" @Do I know you?
+		" Yea, we was.
+		" We used to be friend
+		" Is me Mikky.
+		" @Oh, long time no see.
+		" Are you new around here?
+		" @Over a week now.
+	> Approved
+		" ask-approved
+
+#------------------------------------------------------------------------------
+# Polio Test Certificate Intro
+#------------------------------------------------------------------------------
+POLIO_DAY
+	= nation Arstotzka:3 Kolechia:1 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:2 visit:1 transport:3
+	> Approved
+		" ask-approved
+	? nation == Arstotzka
+		+ PolioTest
+		= error 
+			x 1 --
+			x 1 <generic> <speech> <forgery> <missing>
+			x 2 PolioTest-Expired
+		? error == IdCard-ContrabandError
+			= contrabandTypes bomb
+			> Approved
+				" ask-approved
+				@ News \ Terrorist slips through Sarajevo Border's security!
+	? nation != Arstotzka
+		MANUALPAPERS
+		+ Passport
+		+ AccessPermit
+		+ PolioTest
+		? purpose == transport
+			+ TransportPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+				x 1 PolioTest-Expired
+		? purpose == work
+			+ WorkPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+				x 1 PolioTest-Expired
+		? purpose == immigrate
+			+ ImmigrationPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+				x 1 PolioTest-Expired
+			> Intro-After
+				@ Fingerprint
+		= error 
+			x 1 --
+			x 1 <generic> <speech> <forgery> <missing>
+			x 1 PolioTest-Expired
+		? error == AccessPermit-ContrabandError
+			= contrabandTypes bomb
+			> Approved
+				" ask-approved
+				@ News \ Terrorist at Sarajevo Border!
+				
+POLIO_FIRST
+	= nation UnitedFed
+	= purpose visit
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	> Denied
+		" @Do not bring your sickness to the Bloc.
+		" Huh? What?
+		
+
+FILES
+	? Game/Paper != done
+		= nation Arstotzka
+		= gender M
+		= face M-4-2-3-1
+		MANUALPAPERS
+		> Intro-Replace
+			" I dont have much time.
+			" Here, take this.
+			+ File
+			" That is the real file
+			" Someone are trying to fake us.
+			" And they said they from Ministry of Information.
+			" Dont trust them!
+			" They will ask for this file, give this instead.
+			+ FileFake
+			" Dont give the real one!
+			= Game/Paper done
+			@ Leave
+	? Game/Paper == done
+		= nation Arstotzka
+		= gender M
+		MANUALPAPERS
+		= want File
+		= want FileFake
+		> Intro-Replace
+			" ...
+			" @Your papers?
+			" I am from Ministry of Information.
+			" You got something for me.
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+			+ Money5
+		> Give-File
+			" Very good
+			= Game/GavePapers fake
+			@ News Problems in Bosnia \ Eliminates Bosnian Spies. Heroic Agents Compromised
+			@ Leave
+		> Give-FileFake
+			" Very good
+			= Game/GavePapers real
+			@ News Problems in Bosnia \ Attacks Its Own! Round Of Disappearances Blamed On Faulty Evidence
+			@ Leave
+
+FILESBACK
+	= nation Arstotzka
+	= gender M
+	= face M-1-2-3-4
+	? Game/GavePapers == fake
+		MANUALPAPERS
+		= want FileFake
+		> Give-FileFake
+			" Lets see...
+			" ...
+			" DAMN!
+			" This is fake one!
+			" Goddangit!
+			" What I am gonna do now?
+			@ Leave
+	? Game/GavePapers == real
+		MANUALPAPERS
+		= want File
+		> Give-File
+			" Lets see...
+			" ...
+			" Thanks, lets see what the news gonna talk about
+			+ TokenObristan
+			@ Leave
+	> Intro-Replace
+		" So yeah.
+		" You gave them?
+		" @Yes.
+		" Ok, give back my real papers.
+
+CRITICALLY_ILL
+	= nation Kolechia
+	= gender M
+	= error Passport-Missing
+	= purpose transit
+	= duration 0.07
+	MANUALPAPERS
+	+ AccessPermit
+	+ PolioTest
+	> Intro-Replace
+		" ask-purpose
+		" I come for medical reasons, transit to Croatia. [Speech/Purpose]
+		" ask-duration
+		" As short as possible. Two days. [Speech/Duration]
+	> Interrogate-Replace
+		" ask-missing-passport
+		" I don't have one.
+		+ VisaSlip
+		" Please.
+		" Surgery I need is outlawed in the West.
+		" Even so, I do not trust doctors there.
+		" I have to transit through Republika Srpska.
+		" Only Croatia have skilled surgeons!
+	> Denied
+		" I expected this.
+		" I do not know how long I survive.
+		" But you do not care.
+		" I hope you are not in same place as me.
+	> Approved
+		" Thank you. I will not forget this.
+		+ Money5
+		+ TokenKolechia
+		
+NATHAN
+	= nation Arstotzka
+	= gender M
+	= name Nathan-
+	= face M-7-12-16-19-0-3
+	= purpose visit
+	MANUALPAPERS
+	+ Passport
+	+ SecondPassport
+	+ AccessPermit
+	+ PolioTest
+	= error Passport2-MultiPassport
+	= want SecondPassport
+	> Intro-Replace
+		" Shit!
+		" I make small mistake!
+		" Can you give back my documents?
+		@ Detain
+	> Interrogate-Replace
+		" @Why you have two passport?
+		" Well..
+		" It is a funny story you know.
+		" But first.
+		" My document please.
+	> Detain-After
+		" Shit!
+	> Give-SecondPassport
+		" And the others?
+		@ Want IDCard
+	> Give-IdCard
+		" Last one please.
+		@ Want Passport
+	> Give-Passport
+		@ Leave
+		
+#------------------------------------------------------------------------------
+# Diplomatic Authorization Intro
+#------------------------------------------------------------------------------
+DIPLOMAT_INTRO
+	= nation Kolechia
+	= purpose diplomat
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	+ DiplomaticAuth
+	> Intro-After
+		? Game/BuyWatch != done
+			" What is this?
+			" Your watch?
+			" @Yes.
+			+ Watch
+			? Game/KidKiller != approved
+				? Game/PhotoGiven != Yes
+					+ VictimPhoto
+			? Game/KidKiller == approved
+				+ WritenNoteGive
+		? Game/BuyWatch == done
+			? Game/KidKiller != approved
+				? Game/PhotoGiven != Yes
+					" What is this?
+					" Your child?
+					" @...
+					" @Yes.
+					+ VictimPhoto
+			? Game/KidKiller == approved
+				" What is this?
+				" @That's my paper.
+				" @Can you get it for me?
+				+ WritenNoteGive
+				
+DIPLOMAT_PAPER
+	= nation Kolechia
+	= purpose diplomat
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	+ DiplomaticAuth
+	> Intro-After
+		" A cool banner you have here.
+		" @Can you get it for me? Thanks.
+		+ ArskickersPennant
+			
+DIPLOMAT_DAY
+	= nation Arstotzka:1 Kolechia:3 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1 diplomat:5
+	> Approved
+		" ask-approved
+	? nation != Arstotzka
+		MANUALPAPERS
+		+ Passport
+		+ AccessPermit
+		+ PolioTest
+		? purpose == diplomat
+			= nation Kolechia
+			+ DiplomaticAuth
+			= error 
+				x 1 --
+				x 1 <generic> <missing> <speech> <forgery>
+		? purpose == transport
+			+ TransportPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+		? purpose == work
+			+ WorkPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+		? purpose == immigrate
+			+ ImmigrationPermit
+			= error 
+				x 1 --
+				x 1 <generic> <speech> <forgery> <missing>
+			> Intro-After
+				@ Fingerprint
+		= error 
+			x 1 --
+			x 1 <generic> <speech> <forgery> <missing>
+		? error == AccessPermit-ContrabandError
+			= contrabandTypes bomb
+			> Approved
+				" ask-approved
+				@ News \ Terrorist slips through Sarajevo Border's security!
+	? nation == Arstotzka
+		+ PolioTest
+		= error 
+			x 1 --
+			x 1 <generic> <speech> <forgery>
+		? error == IdCard-ContrabandError
+			= contrabandTypes bomb
+			> Approved
+				" ask-approved
+				@ News \ Terrorist slips through Sarajevo Border's security!
+				
+MARINE_BIOLOGIST
+	= nation UnitedFed
+	= name Marine-
+	= gender M
+	= purpose work
+	= duration 0
+	= job biologist
+	= error WorkPermit-WorkForever
+	( WorkForever
+		.*/Purpose
+		.*/Duration
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	+ WorkPermit
+	> Interrogate-Replace
+		" @There are a problem with this.
+		" May I have a newspaper?
+	> Denied
+		" @Might I add that Duration: FOREVER isn't legal and doesn't match what it says on the Work Pass.
+		" I will ask of the Ministry of Labour why this is the case.
+		" Since THEY are the ones who make the legal stuff. 
+		" I am just here for a job that may or may not replace you or your colleagues.
+		" Well ask the Ministry of Labour what's legal, actually.
+		" I'll ask them why their employees screwed up.
+		" @Yeah, because YOU know what's legal and what's not. 
+		" @If you stay a narcisist I'll have to detain you.
+		" Something about spies infiltrating the Ministry of Labour.
+		" I'll come back with better papers. 
+		" Still waiting for the newspaper...
+		
+TF2_SOLDIER
+	= nation Obristan
+	= name Jane-Doe
+	= gender M
+	= error AccessPermit-WrongId
+	= purpose visit
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	= contrabandTypes bomb
+	> Intro-Replace
+		" War... *screams*
+		" @...what?
+	> Interrogate-Replace
+		" ask-wrong-idnumber
+		" Republika Srpska is not a real country! You are an Serbian in a dress!
+		" @What the hell you talking about!
+		@ Detain
+		= Game/Arstot done
+		" Take your crap back to Croatia! Where it belongs!
+	> Detain-Replace
+		" @Wait here.
+		" Serbian Bastard!
+	> Leave
+		? Game/Arstot == done
+			" @*What the hell is ... Artozcan?*
+			
+#------------------------------------------------------------------------------
+# Kid Killer
+#------------------------------------------------------------------------------
+KID_KILLER_APPEARANCE
+	= gender M
+	= name Simon-Wens
+	= face M-9-10-4-12-4-0
+	= nation Arstotzka
+	= district Mitte
+	= issuingCity Dresden
+
+KID_KILLER_PARENT_APPEARANCE
+	= nation UnitedFed
+	= face M-4-4-3-13-2-0
+	= purpose visit
+	= duration 0.5
+	= error Passport-WrongFaceClear
+	= issuingCity Beograd
+		
+KID_KILLER0
+	MANUALPAPERS
+	INCLUDE KID_KILLER_PARENT_APPEARANCE
+	= gender M
+	> Intro-Replace
+		" I don't have much time.
+		+ VictimPhoto
+		" Look at it.
+		" Simon Wens took her from me.
+		" I follow him for many weeks.
+		" I know he comes here soon.
+		" It is big favor I ask, but is important.
+		" You must let him through if you see him.
+		" But copy his information down to somewhere first.
+		" I come back.
+		" You give me those information and I track him down.
+		" @...
+		" I will make him suffer like he did to Julia.
+		= Game/KidKiller waiting
+		@ Leave
+
+KID_KILLER1
+	INCLUDE KID_KILLER_APPEARANCE
+	= want VictimPhoto
+	= error Bulletin-News0News1
+	> Interrograte-Replace
+		" @Such a nice face you got there.
+		" ...What?
+		@ Detain
+	> Give-VictimPhoto
+		" ...
+		" What the fuck!
+		@ Leave
+		= Game/PhotoGiven Yes
+		= Game/KidKiller ranaway
+	> Approved
+		" ask-approved
+		= Game/KidKiller approved
+		+ WritenNote
+	> Detain-After
+		= Game/KidKiller detained
+	> Denied-After
+		= Game/KidKiller denied
+
+KID_KILLER2
+	INCLUDE KID_KILLER_PARENT_APPEARANCE
+	MANUALPAPERS
+	= want WritenNoteGive
+	? Game/KidKiller == approved
+		> Intro-Before
+			" Did you see him? Have you written down his info?
+			+ Passport
+			+ AccessPermit
+			+ PolioTest
+		> Give-WritenNoteGive
+			= Game/KidKiller revenge
+			" Hmmm.
+			" I know this district.
+			" His face is distinctive.
+			" He will be easily found.
+			" My Julia.
+			" She was just little girl.
+		> Approved
+			? Game/KidKiller == revenge
+				" Thank you.
+				" I show it to him while he suffers.
+				" Read the news tomorrow.
+				+ TokenUnitedFed
+				@ News Bloody Scene In Mitte! \ Simon Wens Found Dead In Confusing Mess \ Face:M-9-10-4-12
+			? Game/KidKiller != revenge
+				" @Sorry, I didn't see him arrive here yesterday.
+				" Damnit.
+				" Give back my daughter's photo.
+				" @I have no photos.
+				" You heartless scum.
+				" She was just a little girl.
+				@ Leave
+		> Denied
+			" You heartless scum.
+			? Game/KidKiller != revenge
+				" Give back my daughter's photo.
+				" @I have no photos.
+			" There will be no true justice now.
+	? Game/KidKiller != approved
+		? Game/PhotoGiven != Yes
+			= want VictimPhoto
+			= error Passport-WrongExpiration
+			> Intro-Replace
+				" Did you see him?
+				? Game/KidKiller == detained			
+					" @Yes. He has been arrested.
+					" What? I asked you to let him pass.
+					" There will be no true justice now.
+				? Game/KidKiller == denied
+					" @Yes. He returned.
+					" Returned?
+					" @Back to Bosnia.
+				? Game/KidKiller == waiting
+					" @I didnt see him arrive here.
+				" Damnit.
+				" Give back my daughter's photo.
+				@ Detain
+			> Give-VictimPhoto
+				" She was just a little girl.
+				@ Leave
+			> Detain-After
+				" You heartless scum.
+				" There is no justice in this world.
+		? Game/PhotoGiven == Yes
+			= error Passport-WrongExpiration
+			> Intro-Replace
+				" Did you see him?
+				" @Yes. He ran off.
+				" Ran off? Which way?
+				" @I do not know. Back into Bosnia.
+				" Damn it.
+				" Give back my daughter's photo.
+				" @I have no photos.
+				" Heartless bastard.
+				" She was just a little girl.
+				@ Leave
+
+
+#------------------------------------------------------------------------------
+# Watch
+#------------------------------------------------------------------------------
+WATCH_BASE
+	= nation Arstotzka
+	= name Danik-Lokrun
+	= face M-9-9-9-9-4-0
+	= idNumber 5XH34-E485A
+	= issuing city Leipzig
+	+ PolioTest
+
+WATCH
+	INCLUDE WATCH_BASE
+	= error IdCard-Missing
+	> Intro-Replace
+		" I have only passport but hear me out.
+		" There is little time. I must enter today.
+		" I come back tomorrow with right papers.
+		" To prove, I give you something important.
+		" Is special family treasure.
+		+ Watch
+		" Fully digital.
+		" You hold as collateral. 
+		" I will be back to pick it up.
+		" And take this.
+		+ Money5
+		" All for green stamp.
+		@ want Watch
+	> Interrogate-Replace
+		" @You dont have ID Card.
+		" I have already told you.
+	> Give-Watch
+		= Game/GiveWatch done
+	> Approved
+		" Thank you!
+		? Game/GiveWatch == done
+			" Keep it, I will get it tommorow.
+			+ Watch
+	> Denied
+		" You communist bastard.
+		" I am here for a serious problem!
+		? Game/GiveWatch != done
+			" Give back my watch.
+			" Is my uncle tresure. Goddamnit!
+		" @Get out of here before I detain you.
+		= Game/DeniedThisGuy done
+		? Game/GiveWatch == done
+			= Game/AlreadyHaveIt done
+		
+WATCHBUY
+	? Game/AlreadyHaveIt == done
+		= fallback POLIO_DAY
+		BREAK
+	= nation Kolechia
+	= name Timofei-Wee
+	= purpose transit
+	MANUALPAPERS
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	> Intro-Replace
+		" I see a man bribe you.
+		" A watch.
+		" I would like to buy it.
+		" 10...No...30 Marks for it!
+		" @...
+		@ want Watch
+		@ Detain
+	> Give-Watch
+		" A full digital one?
+		" It's look pretty well!
+		" Although this need to change its battery.
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		+ Money5
+		= Game/BuyWatch done
+		@ Leave
+	> Approved
+		? Game/BuyWatch == done
+			" Thanks for the watch!
+		? Game/BuyWatch != done
+			" Fool!
+			" Where is the watch?
+			" @What watch?
+			" The watch that th-
+			" Ughh...Nevermind.
+			" ...Asshole...
+	> Denied
+		? Game/BuyWatch == done
+			" What? Why?
+			" My papers are good.
+		? Game/BuyWatch != done
+			" What? Why?
+			" My papers are good.
+			" Also. Where is the watch?
+		" I think you hate this trade, right?
+		" ...Fool.
+	> Detain-Replace
+		" @Wait here.
+		" What the hell is going on?
+		
+WATCHBACK
+	? Game/AlreadyHaveIt == done
+		= fallback POLIO_DAY
+		BREAK
+	INCLUDE WATCH_BASE
+	= want Watch
+	> Intro-Replace
+		" Look at this papers
+		" Now I can go through.
+		" Can you give back my watch?
+		? Game/BuyWatch == done
+			" @I already sold it.
+			" What?
+			" You have one job and you cant do it?
+			" Commie bastard.
+	> Give-Watch
+		? Game/GiveWatch != done
+			= Game/GiveWatch done
+			" It's still look like new!
+	> Approved
+		? Game/GiveWatch != done
+			" Communist bastard.
+			" Give back my watch.
+			" It's my uncle's treasure. Goddamnit!
+			" @Get out of here before I detain you.
+		? Game/GiveWatch == done
+			" Thanks you again!
+			+ Money5
+		? Game/BuyWatch == done
+			" It's my uncle's treasure. Goddamnit!
+	> Denied
+		" What have I done?
+		" Communist bastard.
+		? Game/GiveWatch != done
+			" Where is my watch?
+			" It's my uncle's treasure. Goddamnit!
+			" @Get out of here before I detain you.
+		? Game/GiveWatch == done
+			? Game/BuyWatch == done
+				" That clock is my uncle's treasure. Goddamnit!
+
+#------------------------------------------------------------------------------
+# Detainment of Bosnians
+#------------------------------------------------------------------------------
+
+DETAINWG_FIRST
+	= nation Kolechia
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1
+	= error Rules-DetainKolechia
+	? purpose == immigrate
+		+ ImmigrationPermit
+		> Intro-After
+			@ Fingerprint
+	? purpose == transport
+		+ TransportPermit
+	> Interrogate-After
+		" Please dont arrest me.
+		= Game/Interrogate Yes
+	> Approved
+		" ask-approved
+		
+				
+DETAINWG_DAY
+	= nation Arstotzka:1 Kolechia:2 Republia:1 Impor:1 Antegria:1 Obristan:1 UnitedFed:1
+	= purpose work:1 transit:1 immigrate:1 visit:1 transport:1
+	> Approved
+		" ask-approved
+	? nation == Kolechia
+		= error Rules-DetainKolechia
+		? purpose == immigrate
+			+ ImmigrationPermit
+			> Intro-After
+				@ Fingerprint
+		? purpose == transport
+			+ TransportPermit
+	? nation != Kolechia
+		? nation != Arstotzka
+			? purpose == immigrate
+				+ ImmigrationPermit
+				> Intro-After
+					@ Fingerprint
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <speech> <missing>
+			? purpose == transport
+				+ TransportPermit
+				= error 
+					x 1 --
+					x 2 <generic> <forgery> <speech> <missing>
+		? nation == Arstotzka
+			= error 
+				x 1 --
+				x 2 <generic> <forgery> <speech> <missing>
+#------------------------------------------------------------------------------
+# Shaddy Safadi
+#------------------------------------------------------------------------------
+SAFADI_BASE
+	= gender M
+	= name Shaddy-Safadi
+	= face M-11-11-11-11-0
+	= nation Kolechia
+	= purpose visit
+	= duration 0.07
+	= contrabandTypes bomb
+	= idNumber PB245-2FE23
+	= Game/Bribery no
+	= Game/Bribery20 no
+	MANUALPAPERS
+	> Approved
+		= Game/SafadiShaddy done
+		? Game/SafadiBribery != yes
+			@ News \ Another Attack at Sarajevo Checkpoint
+			" Hah.
+			" All you commies are stupid.
+		? Game/SafadiBribery == yes
+			@ News \ Another Attack at Sarajevo Checkpoint
+			" Hah.
+			" All you commies are the same, beyond corrupted.
+			" As I was saying.
+			+ Money5
+			? Game/SafadiBribe20 == yes
+				+ Money5
+				+ Money5
+				+ Money5
+				
+
+SAFADI0
+	INCLUDE SAFADI_BASE
+	= error Rules-FingerprintKolechia2
+	+ Passport
+	+ EntryPermit
+	> Enable-Detain
+		= Game/SafadiBribery yes
+		" Woah, wait.
+		" I come here for my wife.
+		" I give you 5 Marks if you let me through.
+	> Denied
+		" Why you turn down good money?
+		" @You are lucky to escape arrest.
+		" @Do not come back.
+	> Detain-Replace
+		" @You cannot bribe an officer of the G.D.R..
+		" I hope they pay well for your obedience, commie.
+		
+SAFADI1
+	? Game/SafadiShaddy == done
+		= fallback DETAINWG_DAY
+		BREAK
+	INCLUDE SAFADI_BASE
+	= error Rules-DetainKolechia
+	+ Passport
+	+ EntryPermit
+	> Intro-Before
+		" Hello, my friend.
+		" @Go away.
+	> Intro-After
+		" Now better offer.
+		" 20 Marks for Approval Visa.
+		" I say 20 Marks for Approval Visa.
+		= Game/SafadiBribery yes
+		= Game/SafadiBribe20 yes
+	> Interrogate-Replace
+		" ask-detain-enabled
+		" detain-enabled
+		" Fuck, I'm out.
+		@ Leave
+	> Denied
+		" @I said dont come back.
+		" Fine.
+		" Commie bastard.
+	> Detain-Replace
+		" @You have been detained.
+		" ...
+		" Commie bastard.
+		
+SAFADI2
+	? Game/SafadiShaddy == done
+		= fallback DIPLOMAT_DAY
+		BREAK
+	INCLUDE SAFADI_BASE
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	> Intro-Before
+		" @Not you again.
+	> Intro-After
+		" I am good now, dog.
+		" Can I go pass now?
+		@ Detain
+	> Denied
+		" But I have valid documents.
+		" @Get out of here.
+		' @Before I punch you instead of those patrols.
+	> Detain-Replace
+		" @You have been detained.
+		" What?
+		" Fuck.
+
+SAFADI3
+	? Game/SafadiShaddy == done
+		= fallback DIPLOMAT_DAY
+		BREAK
+	INCLUDE SAFADI_BASE
+	+ Passport
+	+ AccessPermit
+	+ PolioTest
+	> Intro-Before
+		" @Wait.
+		@ Detain
+		" Good to see me?
+	> Detain-After
+		" @Fuck off to the camp, please.
+		" I hope you eat all those bribes like a fucking chubbie commie, dog.
+	> Denied
+		" Why? Are these papers not enough?
+		" @You'd better get out of here.
+		" @Never come back here ever again.
+		" @I have seen enough shenanigans.
+		= Game/Safadi done
+		
+#------------------------------------------------------------------------------
+# M.S.F. Police
+#------------------------------------------------------------------------------
+MSFPOLICE_BASE
+	MANUALPAPERS
+	+ Passport
+	= nation Arstotzka
+	= name Michel-Vonel
+	= face M-24-24-24-24-1-1
+	= error Passport-Missing
+	> Interrogate-Replace
+		# Left this as an easter egg.
+	> Approved
+		" @...
+	> Denied
+		" @...
+	
+MSFPOLICE1
+	INCLUDE MSFPOLICE_BASE
+	= want PoliceBadge
+	> Intro-Replace
+		" @...
+		" Good morning, comrade.
+		" Do you look healthy today? Yes?
+		+ PoliceBadge
+		" We have something to talk about.
+		" @...
+		" We think a suspicious group attempts to stir trouble.
+		" We think some members enter this checkpoint.
+		" So we come talk to you, comrade.
+		" Have you seen anything like this?
+		+ EzicMention
+		" @...
+		" This is the symbol of the group.
+		" This symbol looks like the Bosnian emblem.
+		" But the West does not respondsible for this.
+		" If you have any information, you give to us, yes? Comrade?
+		" Yes?
+		" @...
+		" @Yes.
+		" Very good.
+		" Please return my papers.
+	> Give-PoliceBadge
+		" This group is very dangerous.
+		" If you see any curious thing, report immediately.
+		@ Leave
+		
+#------------------------------------------------------------------------------
+# Footballer
+#------------------------------------------------------------------------------
+FOOTY_FAN_APPEARANCE
+	= nation Arstotzka
+	= gender M
+	= name Filipe-Hasse
+	= face M-10-9-7-7-4-0
+	= idNumber RTGQ6-LC4F6
+	= issuingCity Leipzig
+	= district Neukoolln
+	+ PolioTest
+	
+FOOTY_FAN1
+	INCLUDE FOOTY_FAN_APPEARANCE
+	= error IdCard-Missing
+	> Intro-Replace
+		= Game/MetFB yes
+		" Hey man.
+		" I lost my ID.
+		" I think someone stole it from locker room.
+		" But we won match!
+		" Go G.D.R.!
+		" Can't wait to get home!
+		+ ArskickersPennant
+		" I have carried this for years, maybe you take it.
+	> Interrogate-Replace
+		" @Your I.D. card is missing.
+		" I know man. I told you.
+		" It was stolen.
+		" C'mon let me through.
+	> Approved
+		" Thanks bud, is good to be home!
+	> Denied
+		" Hey bullshit!
+		" I gave you pennant even!
+		" Gonna tell coach about this crap.
+		= Game/FilipDenied yes
+		
+FOOTY_FAN2
+	INCLUDE FOOTY_FAN_APPEARANCE
+	= want ArskickersPennant
+	? Game/MetFB != yes
+		= fallback DIPLOMAT_DAY
+		BREAK
+	> Intro-Replace
+		" Hi again.
+		" Remember me?
+		" Go G.D.R.!
+		" I give you that great banner.
+		? Game/FilipDenied == yes
+			" And you stopped me entering here yesterday.
+		" Listen, I told my coach about this.
+		" He got very upset.
+		" Say if I do not get banner back, I lose front seat on team bus.
+		" All seats good, but front seat definitely best.
+		? Game/FilipDenied == yes
+			" And about the unability to enter the country, I will get around it.
+		" So I really just need banner back.
+		+ Money5
+		+ Money5
+		" What you say?
+		@ Detain
+	> Give-ArskickersPennant
+		= Game/GaveBanner yes
+		" Ah good.
+		" It is more beaten up than I remember.
+		" Even there is big tear here.
+		" What did you do?
+		" Oh well. Coach should be happy.
+	> Approved
+		? Game/GaveBanner != yes
+			" Alright that is great yeah.
+			" But where is banner?
+			" @The banner is mine now.
+			" Oh boy.
+			" Such an asshole here.
+			" If those border patrols here do not beat me, coach will.
+		? Game/GaveBanner == yes
+			" Thanks bud!
+			" Do not forget to root for us at regionals.
+	> Denied
+		" Ok. Well.
+		" That is messed up.
+		? Game/GaveBanner != yes
+			" At least you give banner back right?
+			" @The banner is mine now.
+			" Oh boy.
+			" Such an asshole here.
+			" If those border patrols here do not beat me, coach will.
+		? Game/GaveBanner == yes
+			" At least you give banner back.
+	> Detain-After
+		" @You cannot bribe an officer.
+		? Game/GaveBanner == yes
+			" Ok. Well.
+			" At least you give banner back.
+		? Game/GaveBanner != yes
+			" @Also the banner is mine now.
+			" Oh boy.
+			" Such an asshole here.
+			" If those soldiers do not beat me, coach will.
+		
+
+			

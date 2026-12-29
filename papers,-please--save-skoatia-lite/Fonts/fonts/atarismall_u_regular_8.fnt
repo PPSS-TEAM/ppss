@@ -4,7 +4,7 @@
  <pages>
   <page id="0" file="atarismall_u_regular_8.png"/>
  </pages>
- <chars count="1358">
+ <chars count="1396">
   <char width="0" page="0" x="1" y="8" xoffset="0" chnl="0" letter="space" height="0" yoffset="8" xadvance="4" id="32"/>
   <char width="1" page="0" x="2" y="2" xoffset="0" chnl="0" letter="!" height="6" yoffset="2" xadvance="2" id="33"/>
   <char width="3" page="0" x="4" y="2" xoffset="0" chnl="0" letter="&quot;" height="2" yoffset="2" xadvance="4" id="34"/>
@@ -1363,6 +1363,44 @@
   <char width="3" page="0" x="57" y="277" xoffset="0" chnl="0" letter="ﾝ" height="6" yoffset="1" xadvance="4" id="65437"/>
   <char width="3" page="0" x="61" y="277" xoffset="0" chnl="0" letter="ﾞ" height="1" yoffset="1" xadvance="4" id="65438"/>
   <char width="3" page="0" x="65" y="277" xoffset="0" chnl="0" letter="ﾟ" height="3" yoffset="1" xadvance="4" id="65439"/>
+  <char width="3" page="0" x="1" y="284" xoffset="0" chnl="0" letter="Č" height="9" yoffset="-1" xadvance="4" id="268"/>
+  <char width="3" page="0" x="5" y="285" xoffset="0" chnl="0" letter="č" height="8" yoffset="0" xadvance="4" id="269"/>
+  <char width="3" page="0" x="9" y="284" xoffset="0" chnl="0" letter="Ž" height="9" yoffset="-1" xadvance="4" id="381"/>
+  <char width="3" page="0" x="13" y="285" xoffset="0" chnl="0" letter="ž" height="8" yoffset="0" xadvance="4" id="382"/>
+  <char width="3" page="0" x="17" y="284" xoffset="0" chnl="0" letter="Š" height="9" yoffset="-1" xadvance="4" id="352"/>
+  <char width="3" page="0" x="21" y="285" xoffset="0" chnl="0" letter="š" height="8" yoffset="0" xadvance="4" id="353"/>
+  <char width="3" page="0" x="25" y="287" xoffset="0" chnl="0" letter="đ" height="6" yoffset="2" xadvance="4" id="273"/>
+  <char width="4" page="0" x="29" y="286" xoffset="0" chnl="0" letter="Ђ" height="7" yoffset="1" xadvance="5" id="1026"/>
+  <char width="4" page="0" x="34" y="286" xoffset="0" chnl="0" letter="ђ" height="7" yoffset="1" xadvance="5" id="1106"/>
+  <char width="6" page="0" x="39" y="287" xoffset="0" chnl="0" letter="Љ" height="6" yoffset="2" xadvance="7" id="1033"/>
+  <char width="6" page="0" x="46" y="288" xoffset="0" chnl="0" letter="љ" height="5" yoffset="3" xadvance="7" id="1113"/>
+  <char width="5" page="0" x="53" y="287" xoffset="0" chnl="0" letter="Њ" height="6" yoffset="2" xadvance="6" id="1034"/>
+  <char width="5" page="0" x="59" y="288" xoffset="0" chnl="0" letter="њ" height="5" yoffset="3" xadvance="6" id="1114"/>
+  <char width="4" page="0" x="65" y="287" xoffset="0" chnl="0" letter="Ћ" height="6" yoffset="2" xadvance="5" id="1035"/>
+  <char width="4" page="0" x="70" y="287" xoffset="0" chnl="0" letter="ћ" height="6" yoffset="2" xadvance="5" id="1115"/>
+  <char width="3" page="0" x="75" y="287" xoffset="0" chnl="0" letter="Џ" height="6" yoffset="2" xadvance="4" id="1039"/>
+  <char width="3" page="0" x="79" y="288" xoffset="0" chnl="0" letter="џ" height="5" yoffset="3" xadvance="4" id="1119"/>
+  <char width="4" page="0" x="83" y="287" xoffset="0" chnl="0" letter="Қ" height="7" yoffset="2" xadvance="5" id="1178"/>
+  <char width="4" page="0" x="88" y="288" xoffset="0" chnl="0" letter="қ" height="6" yoffset="3" xadvance="5" id="1179"/>
+  <char width="4" page="0" x="93" y="287" xoffset="0" chnl="0" letter="Ң" height="7" yoffset="2" xadvance="5" id="1186"/>
+  <char width="4" page="0" x="98" y="288" xoffset="0" chnl="0" letter="ң" height="6" yoffset="3" xadvance="5" id="1187"/>
+  <char width="3" page="0" x="103" y="287" xoffset="0" chnl="0" letter="Ө" height="6" yoffset="2" xadvance="4" id="1256"/>
+  <char width="3" page="0" x="107" y="288" xoffset="0" chnl="0" letter="ө" height="5" yoffset="3" xadvance="4" id="1257"/>
+  <char width="3" page="0" x="111" y="287" xoffset="0" chnl="0" letter="Ұ" height="6" yoffset="2" xadvance="4" id="1200"/>
+  <char width="3" page="0" x="115" y="288" xoffset="0" chnl="0" letter="ұ" height="5" yoffset="3" xadvance="4" id="1201"/>
+  <char width="3" page="0" x="119" y="287" xoffset="0" chnl="0" letter="Ү" height="6" yoffset="2" xadvance="4" id="1198"/>
+  <char width="3" page="0" x="123" y="288" xoffset="0" chnl="0" letter="ү" height="5" yoffset="3" xadvance="4" id="1199"/>
+  <char width="3" page="0" x="127" y="287" xoffset="0" chnl="0" letter="Ә" height="6" yoffset="2" xadvance="4" id="1240"/>
+  <char width="3" page="0" x="131" y="288" xoffset="0" chnl="0" letter="ә" height="5" yoffset="3" xadvance="4" id="1241"/>
+  <char width="4" page="0" x="135" y="287" xoffset="0" chnl="0" letter="Ғ" height="6" yoffset="2" xadvance="5" id="1170"/>
+  <char width="4" page="0" x="140" y="288" xoffset="0" chnl="0" letter="ғ" height="5" yoffset="3" xadvance="5" id="1171"/>
+  <char width="4" page="0" x="162" y="11" xoffset="0" chnl="0" letter="Đ" height="6" yoffset="2" xadvance="5" id="272"/>
+  <char width="1" page="0" x="24" y="2" xoffset="0" chnl="0" letter="ʼ" height="2" yoffset="2" xadvance="2" id="700"/>
+  <char width="1" page="0" x="24" y="2" xoffset="0" chnl="0" letter="’" height="2" yoffset="2" xadvance="2" id="8217"/>
+  <char width="3" page="0" x="156" y="2" xoffset="0" chnl="0" letter="Ј" height="6" yoffset="2" xadvance="4" id="1032"/>
+  <char width="3" page="0" x="1" y="11" xoffset="0" chnl="0" letter="ј" height="7" yoffset="2" xadvance="4" id="1112"/>
+  <char width="3" page="0" x="148" y="2" xoffset="0" chnl="0" letter="Һ" height="6" yoffset="2" xadvance="4" id="1210"/>
+  <char width="3" page="0" x="274" y="2" xoffset="0" chnl="0" letter="һ" height="6" yoffset="2" xadvance="4" id="1211"/>
  </chars>
  <kernings count="0"/>
 </font>

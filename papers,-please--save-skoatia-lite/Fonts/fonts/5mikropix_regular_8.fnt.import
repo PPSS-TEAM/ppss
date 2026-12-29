@@ -13,5 +13,5 @@ dest_files=["res://.godot/imported/5mikropix_regular_8.fnt-c06a19c0c15f2448b1bf2
 [params]
 
 fallbacks=[]
-compress=true
-scaling_mode=2
+compress=false
+scaling_mode=0
