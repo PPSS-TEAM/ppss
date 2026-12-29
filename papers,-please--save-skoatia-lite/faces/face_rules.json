@@ -1,0 +1,2226 @@
+{
+	"f": {
+		"enabled_sheets": [
+			0,
+			1,
+			2,
+			3,
+			4
+		],
+		"exclusive_bodies": [],
+		"exclusive_eyes": [],
+		"exclusive_heads": [],
+		"exclusive_mouths": [],
+		"heads": {
+			"0_0": {
+				"blocked_bodies": [
+					"0_2"
+				],
+				"blocked_eyes": [
+					"0_2"
+				],
+				"blocked_mouths": [
+					"0_2"
+				],
+				"eyes_offsets": {
+					"0_3": [
+						-1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_3": [
+						0,
+						1
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"0_1": {
+				"blocked_bodies": [
+					"0_2",
+					"0_3",
+					"1_3"
+				],
+				"blocked_eyes": [
+					"0_2"
+				],
+				"blocked_mouths": [
+					"0_2"
+				],
+				"eyes_offsets": {
+					"0_0": [
+						-1,
+						-2
+					],
+					"0_3": [
+						-2,
+						-2
+					],
+					"1_0": [
+						-2,
+						-2
+					]
+				},
+				"head_offsets": {
+					"0_0": [
+						-1,
+						3
+					],
+					"0_3": [
+						0,
+						4
+					]
+				},
+				"mouth_offsets": {
+					"0_0": [
+						0,
+						1
+					],
+					"0_2": [
+						0,
+						-2
+					],
+					"4_2": [
+						1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"0_2": {
+				"blocked_bodies": [
+					"0_1"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"0_3": {
+				"blocked_bodies": [
+					"0_2"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [
+					"0_2"
+				],
+				"eyes_offsets": {
+					"0_1": [
+						1,
+						-1
+					]
+				},
+				"head_offsets": {
+					"0_0": [
+						0,
+						3
+					],
+					"0_1": [
+						0,
+						1
+					]
+				},
+				"mouth_offsets": {
+					"0_0": [
+						-1,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"1_1": {
+				"blocked_bodies": [],
+				"blocked_eyes": [
+					"0_1",
+					"0_2"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"1_2": {
+				"blocked_bodies": [],
+				"blocked_eyes": [
+					"0_0",
+					"3_0",
+					"3_1",
+					"3_2",
+					"3_3",
+					"4_0",
+					"4_1",
+					"4_2",
+					"4_3",
+					"5_2"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_2": [
+						-1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_3": [
+						0,
+						1
+					]
+				},
+				"mouth_offsets": {
+					"3_1": [
+						1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"2_2": {
+				"blocked_bodies": [],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"4_1": [
+						-2,
+						0
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_1": {
+				"blocked_bodies": [],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_0": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"1_1": [
+						2,
+						2
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_2": {
+				"blocked_bodies": [],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"0_1": [
+						1,
+						6
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_3": {
+				"blocked_bodies": [],
+				"blocked_eyes": [],
+				"blocked_mouths": [
+					"0_2"
+				],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"2_3": [
+						0,
+						3
+					],
+					"3_1": [
+						-1,
+						2
+					]
+				},
+				"mouth_offsets": {
+					"0_3": [
+						1,
+						0
+					],
+					"1_2": [
+						0,
+						-2
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_1": {
+				"blocked_bodies": [],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"3_1": [
+						1,
+						3
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_2": {
+				"blocked_bodies": [
+					"2_1"
+				],
+				"blocked_eyes": [
+					"2_1"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"4_0": [
+						0,
+						2
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_3": {
+				"blocked_bodies": [
+					"3_2"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"3_2": [
+						0,
+						1
+					]
+				},
+				"head_offsets": {
+					"3_2": [
+						1,
+						2
+					],
+					"3_3": [
+						0,
+						3
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			}
+		}
+	},
+	"m": {
+		"enabled_sheets": [
+			0,
+			1,
+			2,
+			3,
+			4
+		],
+		"exclusive_bodies": [
+			"0_0",
+			"1_3",
+			"4_3",
+			"5_0",
+			"5_1",
+			"5_2",
+			"5_3",
+			"6_0",
+			"6_1",
+			"11_0",
+			"11_1",
+			"11_2",
+			"11_3"
+		],
+		"exclusive_eyes": [],
+		"exclusive_heads": [],
+		"exclusive_mouths": [],
+		"heads": {
+			"0_0": {
+				"blocked_bodies": [
+					"1_0",
+					"1_3",
+					"3_2",
+					"4_1",
+					"5_0",
+					"6_2"
+				],
+				"blocked_eyes": [
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_1",
+					"3_1",
+					"4_2"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_2": [
+						-1,
+						1
+					],
+					"1_0": [
+						-2,
+						0
+					],
+					"2_2": [
+						-1,
+						2
+					],
+					"4_0": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_2": [
+						-1,
+						1
+					],
+					"1_2": [
+						-1,
+						3
+					],
+					"2_0": [
+						0,
+						1
+					],
+					"2_1": [
+						2,
+						1
+					],
+					"2_2": [
+						1,
+						1
+					],
+					"2_3": [
+						0,
+						4
+					],
+					"3_1": [
+						0,
+						2
+					],
+					"3_3": [
+						-1,
+						1
+					],
+					"4_2": [
+						-1,
+						1
+					],
+					"4_3": [
+						0,
+						2
+					],
+					"6_3": [
+						-1,
+						-1
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"0_1": {
+				"blocked_bodies": [
+					"0_0",
+					"1_0",
+					"1_1",
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_3",
+					"3_2",
+					"4_0",
+					"4_2",
+					"4_3",
+					"5_0",
+					"5_1",
+					"5_2",
+					"6_0",
+					"6_1",
+					"6_3",
+					"11_0",
+					"11_1",
+					"11_2",
+					"11_3"
+				],
+				"blocked_eyes": [
+					"1_2",
+					"1_3",
+					"6_0",
+					"6_1",
+					"6_2",
+					"6_3",
+					"11_0",
+					"11_1",
+					"11_2",
+					"11_3"
+				],
+				"blocked_mouths": [
+					"1_3"
+				],
+				"eyes_offsets": {
+					"0_2": [
+						-1,
+						1
+					],
+					"1_0": [
+						-3,
+						-1
+					],
+					"2_2": [
+						-1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_2": [
+						1,
+						4
+					],
+					"0_3": [
+						0,
+						4
+					],
+					"2_1": [
+						2,
+						7
+					],
+					"2_2": [
+						1,
+						3
+					],
+					"3_0": [
+						2,
+						1
+					],
+					"3_1": [
+						2,
+						7
+					],
+					"3_3": [
+						1,
+						1
+					],
+					"4_0": [
+						1,
+						1
+					],
+					"4_1": [
+						0,
+						1
+					],
+					"5_0": [
+						1,
+						1
+					]
+				},
+				"mouth_offsets": {
+					"1_0": [
+						1,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"0_2": {
+				"blocked_bodies": [
+					"0_0",
+					"1_0",
+					"1_1",
+					"1_2",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_2",
+					"4_2",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_0": [
+						0,
+						-2
+					],
+					"0_1": [
+						2,
+						-1
+					],
+					"3_2": [
+						1,
+						-1
+					],
+					"5_2": [
+						1,
+						-1
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						0,
+						2
+					],
+					"0_2": [
+						0,
+						1
+					],
+					"0_3": [
+						0,
+						2
+					],
+					"2_1": [
+						1,
+						0
+					],
+					"2_2": [
+						1,
+						2
+					],
+					"3_0": [
+						1,
+						1
+					],
+					"3_1": [
+						2,
+						5
+					],
+					"4_3": [
+						-1,
+						4
+					],
+					"6_3": [
+						0,
+						-3
+					]
+				},
+				"mouth_offsets": {
+					"0_1": [
+						0,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"0_3": {
+				"blocked_bodies": [
+					"0_0",
+					"1_0",
+					"1_3",
+					"2_3",
+					"3_2",
+					"4_1",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_2",
+					"1_3",
+					"3_1",
+					"4_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_1": [
+						0,
+						1
+					],
+					"0_2": [
+						-1,
+						1
+					],
+					"1_2": [
+						-1,
+						2
+					],
+					"1_3": [
+						0,
+						2
+					],
+					"2_0": [
+						-1,
+						0
+					],
+					"2_2": [
+						-1,
+						0
+					],
+					"2_3": [
+						-1,
+						0
+					],
+					"4_1": [
+						-2,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_0": [
+						0,
+						3
+					],
+					"0_1": [
+						0,
+						2
+					],
+					"0_2": [
+						0,
+						2
+					],
+					"0_3": [
+						0,
+						2
+					],
+					"1_1": [
+						2,
+						4
+					],
+					"1_2": [
+						0,
+						6
+					],
+					"2_0": [
+						1,
+						5
+					],
+					"2_1": [
+						3,
+						4
+					],
+					"2_2": [
+						2,
+						3
+					],
+					"3_0": [
+						2,
+						2
+					],
+					"3_1": [
+						2,
+						5
+					],
+					"4_0": [
+						1,
+						1
+					],
+					"4_2": [
+						0,
+						3
+					],
+					"4_3": [
+						0,
+						3
+					],
+					"6_3": [
+						-1,
+						-2
+					]
+				},
+				"mouth_offsets": {
+					"0_1": [
+						0,
+						1
+					],
+					"1_3": [
+						1,
+						0
+					],
+					"2_1": [
+						0,
+						2
+					],
+					"3_2": [
+						1,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"1_0": {
+				"blocked_bodies": [
+					"0_1",
+					"0_2",
+					"0_3",
+					"1_3",
+					"3_0",
+					"3_3",
+					"4_0",
+					"4_1",
+					"4_2",
+					"4_3",
+					"5_0",
+					"6_3"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_1": [
+						2,
+						0
+					],
+					"1_1": [
+						1,
+						1
+					],
+					"4_0": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"2_0": [
+						0,
+						3
+					],
+					"2_1": [
+						0,
+						2
+					],
+					"2_2": [
+						1,
+						1
+					],
+					"3_1": [
+						1,
+						3
+					]
+				},
+				"mouth_offsets": {
+					"0_1": [
+						-1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"1_1": {
+				"blocked_bodies": [
+					"1_0",
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_2",
+					"4_2",
+					"5_0",
+					"6_2"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"1_1": [
+						-1,
+						0
+					],
+					"2_1": [
+						1,
+						0
+					],
+					"2_2": [
+						-1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						-1,
+						2
+					],
+					"0_2": [
+						0,
+						13
+					],
+					"0_3": [
+						-1,
+						5
+					],
+					"1_2": [
+						0,
+						7
+					],
+					"2_2": [
+						1,
+						3
+					],
+					"3_0": [
+						1,
+						0
+					],
+					"3_1": [
+						1,
+						5
+					],
+					"4_0": [
+						1,
+						3
+					],
+					"4_3": [
+						-1,
+						6
+					],
+					"6_3": [
+						-1,
+						-1
+					]
+				},
+				"mouth_offsets": {
+					"0_0": [
+						1,
+						0
+					],
+					"1_0": [
+						2,
+						0
+					],
+					"1_2": [
+						1,
+						1
+					],
+					"3_2": [
+						1,
+						0
+					],
+					"4_1": [
+						1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"1_2": {
+				"blocked_bodies": [
+					"1_0",
+					"1_3",
+					"2_3",
+					"3_2",
+					"4_2",
+					"5_0",
+					"6_3"
+				],
+				"blocked_eyes": [
+					"1_3",
+					"4_0",
+					"4_1"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_1": [
+						1,
+						0
+					],
+					"2_1": [
+						1,
+						0
+					],
+					"4_0": [
+						1,
+						1
+					],
+					"4_2": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						0,
+						1
+					],
+					"0_2": [
+						0,
+						2
+					],
+					"0_3": [
+						0,
+						4
+					],
+					"1_1": [
+						1,
+						1
+					],
+					"2_0": [
+						0,
+						8
+					],
+					"2_1": [
+						1,
+						4
+					],
+					"2_2": [
+						2,
+						3
+					],
+					"3_1": [
+						2,
+						3
+					],
+					"4_0": [
+						0,
+						1
+					],
+					"4_1": [
+						-1,
+						1
+					],
+					"4_3": [
+						0,
+						4
+					],
+					"6_3": [
+						0,
+						-1
+					]
+				},
+				"mouth_offsets": {
+					"2_1": [
+						0,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"1_3": {
+				"blocked_bodies": [
+					"0_1",
+					"0_2",
+					"0_3",
+					"1_1",
+					"2_0",
+					"2_2",
+					"3_0",
+					"3_1",
+					"3_2",
+					"3_3",
+					"4_0",
+					"4_1",
+					"4_2",
+					"5_0",
+					"6_0",
+					"6_2",
+					"6_3"
+				],
+				"blocked_eyes": [
+					"4_1",
+					"4_2",
+					"6_0",
+					"6_1",
+					"6_2",
+					"6_3",
+					"11_0",
+					"11_1",
+					"11_2",
+					"11_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"2_1": [
+						2,
+						0
+					]
+				},
+				"head_offsets": {
+					"1_0": [
+						1,
+						0
+					],
+					"2_1": [
+						2,
+						1
+					]
+				},
+				"mouth_offsets": {
+					"1_3": [
+						1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"2_0": {
+				"blocked_bodies": [
+					"1_0",
+					"1_2",
+					"1_3",
+					"3_2",
+					"4_1",
+					"5_0"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_3": [
+						2,
+						0
+					],
+					"2_1": [
+						1,
+						0
+					],
+					"2_2": [
+						0,
+						-1
+					],
+					"3_0": [
+						1,
+						0
+					],
+					"3_1": [
+						2,
+						0
+					],
+					"4_0": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_2": [
+						-1,
+						1
+					],
+					"0_3": [
+						-1,
+						2
+					],
+					"2_2": [
+						1,
+						1
+					],
+					"2_3": [
+						-1,
+						4
+					],
+					"3_0": [
+						1,
+						1
+					],
+					"3_1": [
+						1,
+						4
+					],
+					"3_2": [
+						0,
+						4
+					],
+					"4_2": [
+						-2,
+						1
+					],
+					"4_3": [
+						-1,
+						2
+					],
+					"6_3": [
+						-1,
+						-2
+					]
+				},
+				"mouth_offsets": {
+					"1_0": [
+						1,
+						0
+					],
+					"1_1": [
+						-1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"2_1": {
+				"blocked_bodies": [
+					"1_0",
+					"1_3",
+					"2_3",
+					"3_2",
+					"3_3",
+					"4_1",
+					"4_2",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_2",
+					"1_3",
+					"3_1",
+					"3_2",
+					"4_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_0": [
+						-1,
+						0
+					],
+					"1_0": [
+						-1,
+						0
+					],
+					"1_1": [
+						-1,
+						2
+					],
+					"1_2": [
+						-2,
+						0
+					],
+					"2_3": [
+						-1,
+						0
+					],
+					"3_3": [
+						-1,
+						1
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						-1,
+						1
+					],
+					"0_2": [
+						0,
+						4
+					],
+					"0_3": [
+						0,
+						1
+					],
+					"1_1": [
+						0,
+						1
+					],
+					"1_2": [
+						-1,
+						3
+					],
+					"2_0": [
+						0,
+						6
+					],
+					"2_2": [
+						1,
+						3
+					],
+					"3_0": [
+						0,
+						2
+					],
+					"3_1": [
+						1,
+						5
+					],
+					"4_0": [
+						0,
+						1
+					],
+					"4_3": [
+						0,
+						4
+					],
+					"6_3": [
+						-1,
+						0
+					]
+				},
+				"mouth_offsets": {
+					"0_0": [
+						1,
+						-1
+					],
+					"0_1": [
+						1,
+						0
+					],
+					"1_2": [
+						1,
+						1
+					],
+					"4_3": [
+						1,
+						-2
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"2_2": {
+				"blocked_bodies": [
+					"0_1",
+					"1_0",
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_2",
+					"4_2",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_2",
+					"1_3",
+					"2_3",
+					"3_2",
+					"4_2",
+					"6_0",
+					"6_1",
+					"6_2",
+					"6_3",
+					"11_0",
+					"11_1",
+					"11_2",
+					"11_3"
+				],
+				"blocked_mouths": [
+					"1_0",
+					"1_3",
+					"2_3",
+					"3_2"
+				],
+				"eyes_offsets": {
+					"0_1": [
+						1,
+						1
+					],
+					"2_1": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_2": [
+						-1,
+						2
+					],
+					"0_3": [
+						-1,
+						2
+					],
+					"1_1": [
+						0,
+						3
+					],
+					"3_1": [
+						1,
+						6
+					],
+					"3_3": [
+						0,
+						2
+					],
+					"4_0": [
+						0,
+						2
+					],
+					"4_1": [
+						-1,
+						2
+					],
+					"4_3": [
+						-1,
+						2
+					],
+					"6_3": [
+						-2,
+						0
+					]
+				},
+				"mouth_offsets": {
+					"0_0": [
+						0,
+						-1
+					],
+					"1_2": [
+						1,
+						1
+					],
+					"2_0": [
+						1,
+						0
+					],
+					"2_3": [
+						1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"2_3": {
+				"blocked_bodies": [
+					"1_0",
+					"1_3",
+					"3_2",
+					"3_3",
+					"4_1",
+					"5_0",
+					"6_2"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"3_2": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						0,
+						1
+					],
+					"0_2": [
+						0,
+						3
+					],
+					"0_3": [
+						0,
+						4
+					],
+					"1_0": [
+						2,
+						7
+					],
+					"1_1": [
+						1,
+						0
+					],
+					"1_2": [
+						0,
+						1
+					],
+					"2_0": [
+						1,
+						2
+					],
+					"2_1": [
+						2,
+						1
+					],
+					"2_2": [
+						1,
+						1
+					],
+					"3_1": [
+						1,
+						6
+					],
+					"4_0": [
+						1,
+						0
+					],
+					"4_3": [
+						-2,
+						3
+					]
+				},
+				"mouth_offsets": {
+					"2_2": [
+						-1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_0": {
+				"blocked_bodies": [
+					"0_1",
+					"1_0",
+					"1_1",
+					"1_2",
+					"1_3",
+					"2_1",
+					"2_3",
+					"3_2",
+					"4_2",
+					"4_3",
+					"5_0"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [
+					"3_2"
+				],
+				"eyes_offsets": {
+					"0_2": [
+						-1,
+						0
+					],
+					"1_0": [
+						-2,
+						0
+					],
+					"3_3": [
+						-2,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_2": [
+						0,
+						5
+					],
+					"0_3": [
+						-1,
+						6
+					],
+					"2_0": [
+						0,
+						11
+					],
+					"2_2": [
+						1,
+						6
+					],
+					"3_1": [
+						1,
+						9
+					],
+					"3_3": [
+						0,
+						2
+					],
+					"4_0": [
+						0,
+						3
+					],
+					"4_1": [
+						-1,
+						1
+					],
+					"6_3": [
+						-2,
+						0
+					]
+				},
+				"mouth_offsets": {
+					"1_0": [
+						2,
+						0
+					],
+					"1_1": [
+						-1,
+						0
+					],
+					"1_3": [
+						1,
+						0
+					],
+					"2_2": [
+						1,
+						1
+					],
+					"4_1": [
+						2,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_1": {
+				"blocked_bodies": [
+					"0_1",
+					"1_0",
+					"3_2",
+					"4_1",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"1_1": [
+						-1,
+						1
+					]
+				},
+				"head_offsets": {
+					"0_2": [
+						0,
+						2
+					],
+					"0_3": [
+						-1,
+						3
+					],
+					"1_0": [
+						0,
+						8
+					],
+					"1_1": [
+						1,
+						1
+					],
+					"1_2": [
+						-1,
+						2
+					],
+					"2_0": [
+						1,
+						2
+					],
+					"2_1": [
+						0,
+						1
+					],
+					"2_2": [
+						1,
+						2
+					],
+					"2_3": [
+						0,
+						2
+					],
+					"3_1": [
+						1,
+						1
+					],
+					"4_2": [
+						-1,
+						0
+					],
+					"4_3": [
+						-1,
+						2
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_2": {
+				"blocked_bodies": [
+					"1_3",
+					"3_3",
+					"4_1",
+					"5_0",
+					"6_2"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"0_2": [
+						-1,
+						0
+					],
+					"1_2": [
+						-1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						-1,
+						1
+					],
+					"0_2": [
+						0,
+						7
+					],
+					"0_3": [
+						-1,
+						5
+					],
+					"1_0": [
+						1,
+						7
+					],
+					"1_1": [
+						0,
+						3
+					],
+					"1_2": [
+						-1,
+						1
+					],
+					"1_3": [
+						0,
+						7
+					],
+					"2_0": [
+						0,
+						2
+					],
+					"2_2": [
+						-1,
+						2
+					],
+					"2_3": [
+						-1,
+						3
+					],
+					"3_1": [
+						0,
+						3
+					],
+					"3_2": [
+						0,
+						4
+					],
+					"4_0": [
+						0,
+						1
+					],
+					"4_2": [
+						-2,
+						0
+					],
+					"4_3": [
+						-1,
+						3
+					],
+					"6_3": [
+						-2,
+						0
+					]
+				},
+				"mouth_offsets": {
+					"1_0": [
+						0,
+						4
+					],
+					"4_0": [
+						1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"3_3": {
+				"blocked_bodies": [
+					"1_0",
+					"1_1",
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_1",
+					"3_2",
+					"4_2",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"2_0": [
+						-1,
+						0
+					],
+					"3_0": [
+						1,
+						-1
+					],
+					"3_1": [
+						1,
+						1
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						-1,
+						5
+					],
+					"0_2": [
+						-1,
+						3
+					],
+					"0_3": [
+						-1,
+						3
+					],
+					"2_2": [
+						0,
+						4
+					],
+					"3_0": [
+						0,
+						2
+					],
+					"4_0": [
+						0,
+						2
+					],
+					"4_1": [
+						-1,
+						4
+					],
+					"4_3": [
+						-1,
+						4
+					],
+					"6_2": [
+						0,
+						1
+					],
+					"6_3": [
+						-2,
+						0
+					]
+				},
+				"mouth_offsets": {
+					"0_2": [
+						1,
+						0
+					],
+					"1_2": [
+						2,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_0": {
+				"blocked_bodies": [
+					"0_1",
+					"1_0",
+					"1_1",
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_1",
+					"3_2",
+					"4_2",
+					"5_0"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"0_1": [
+						-1,
+						1
+					],
+					"0_2": [
+						-1,
+						3
+					],
+					"0_3": [
+						-1,
+						4
+					],
+					"1_1": [
+						0,
+						1
+					],
+					"2_2": [
+						0,
+						3
+					],
+					"3_0": [
+						0,
+						1
+					],
+					"4_1": [
+						-1,
+						1
+					],
+					"4_3": [
+						-1,
+						3
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_1": {
+				"blocked_bodies": [
+					"0_1",
+					"1_0",
+					"1_1",
+					"1_2",
+					"1_3",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_1",
+					"3_2",
+					"4_2",
+					"4_3",
+					"5_0",
+					"6_3"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [
+					"1_2",
+					"4_2"
+				],
+				"eyes_offsets": {},
+				"head_offsets": {
+					"0_2": [
+						1,
+						4
+					],
+					"0_3": [
+						1,
+						3
+					],
+					"2_2": [
+						1,
+						3
+					],
+					"3_0": [
+						2,
+						2
+					],
+					"3_3": [
+						1,
+						1
+					],
+					"4_0": [
+						2,
+						5
+					],
+					"4_3": [
+						0,
+						2
+					],
+					"6_2": [
+						1,
+						2
+					]
+				},
+				"mouth_offsets": {
+					"3_1": [
+						-1,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_2": {
+				"blocked_bodies": [
+					"1_0",
+					"1_2",
+					"1_3",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"1_0": [
+						-1,
+						0
+					],
+					"1_2": [
+						-1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						1,
+						2
+					],
+					"0_2": [
+						1,
+						4
+					],
+					"0_3": [
+						1,
+						3
+					],
+					"1_1": [
+						2,
+						3
+					],
+					"1_2": [
+						1,
+						2
+					],
+					"2_0": [
+						3,
+						3
+					],
+					"2_1": [
+						2,
+						2
+					],
+					"2_2": [
+						2,
+						3
+					],
+					"2_3": [
+						1,
+						4
+					],
+					"3_0": [
+						1,
+						1
+					],
+					"3_1": [
+						3,
+						8
+					],
+					"3_2": [
+						2,
+						5
+					],
+					"3_3": [
+						1,
+						2
+					],
+					"4_0": [
+						2,
+						2
+					],
+					"4_1": [
+						0,
+						1
+					],
+					"4_3": [
+						0,
+						6
+					]
+				},
+				"mouth_offsets": {
+					"3_1": [
+						-1,
+						1
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"4_3": {
+				"blocked_bodies": [
+					"1_0",
+					"1_1",
+					"1_3",
+					"2_0",
+					"2_1",
+					"2_3",
+					"3_2",
+					"4_2",
+					"5_0"
+				],
+				"blocked_eyes": [
+					"1_3"
+				],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"3_1": [
+						1,
+						0
+					]
+				},
+				"head_offsets": {
+					"0_1": [
+						0,
+						3
+					],
+					"0_2": [
+						0,
+						4
+					],
+					"0_3": [
+						0,
+						4
+					],
+					"1_2": [
+						0,
+						3
+					],
+					"2_0": [
+						1,
+						4
+					],
+					"2_2": [
+						1,
+						2
+					],
+					"3_1": [
+						2,
+						5
+					],
+					"4_0": [
+						1,
+						1
+					],
+					"6_3": [
+						0,
+						-1
+					]
+				},
+				"mouth_offsets": {
+					"1_1": [
+						-2,
+						0
+					]
+				},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"5_0": {
+				"blocked_bodies": [
+					"5_1",
+					"5_2"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"5_1": {
+				"blocked_bodies": [
+					"5_0",
+					"5_2"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"5_2": {
+				"blocked_bodies": [
+					"5_0"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"5_3": {
+				"blocked_bodies": [
+					"4_3",
+					"5_0"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {},
+				"head_offsets": {},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			},
+			"6_3": {
+				"blocked_bodies": [
+					"4_2"
+				],
+				"blocked_eyes": [],
+				"blocked_mouths": [],
+				"eyes_offsets": {
+					"1_1": [
+						-6,
+						3
+					],
+					"2_1": [
+						-5,
+						2
+					],
+					"2_2": [
+						-7,
+						2
+					]
+				},
+				"head_offsets": {
+					"6_2": [
+						0,
+						8
+					]
+				},
+				"mouth_offsets": {},
+				"only_own_body": false,
+				"only_own_eyes": false,
+				"only_own_mouth": false
+			}
+		}
+	},
+	"version": 2
+}

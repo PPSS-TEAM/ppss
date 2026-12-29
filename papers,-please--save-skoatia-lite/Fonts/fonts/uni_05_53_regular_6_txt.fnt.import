@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cbsk5x6qk7sx3"
+path="res://.godot/imported/uni_05_53_regular_6_txt.fnt-0b09cde3a033e51898def027ce3f6a45.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/uni_05_53_regular_6_txt.fnt"
+dest_files=["res://.godot/imported/uni_05_53_regular_6_txt.fnt-0b09cde3a033e51898def027ce3f6a45.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

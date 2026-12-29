@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://o1rg4yere454"
+path="res://.godot/imported/4mini_regular_8_txt.fnt-3c828317acfbc5ddf771ffe89d025769.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/4mini_regular_8_txt.fnt"
+dest_files=["res://.godot/imported/4mini_regular_8_txt.fnt-3c828317acfbc5ddf771ffe89d025769.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

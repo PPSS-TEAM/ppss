@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PersonPalette" format=3 uid="uid://dni4ittke4dtk"]
+
+[ext_resource type="Script" uid="uid://b8usp6cwka3ua" path="res://faces/palettes/person_palette.gd" id="1_7d8wc"]
+
+[resource]
+script = ExtResource("1_7d8wc")
+palette_name = "Republian"
+hair = Color(0.35686275, 0.16078432, 0.09411765, 1)
+skin = Color(0.6784314, 0.44705883, 0.34509805, 1)
+cheeks = Color(0.8666667, 0.7411765, 0.7882353, 1)
+clothes_light = Color(0.5764706, 0.23921569, 0.4627451, 1)
+clothes_dark = Color(0.32156864, 0.13333334, 0.25490198, 1)
+metadata/_custom_type_script = "uid://b8usp6cwka3ua"

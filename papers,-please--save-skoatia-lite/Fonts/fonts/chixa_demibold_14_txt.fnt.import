@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bka8mx6itkjlp"
+path="res://.godot/imported/chixa_demibold_14_txt.fnt-fd15e6d9e6655cb9e546e9bf0bf4f2d0.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/chixa_demibold_14_txt.fnt"
+dest_files=["res://.godot/imported/chixa_demibold_14_txt.fnt-fd15e6d9e6655cb9e546e9bf0bf4f2d0.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

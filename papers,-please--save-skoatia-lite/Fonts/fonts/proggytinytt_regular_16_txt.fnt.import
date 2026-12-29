@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://74m0kgsbx0bn"
+path="res://.godot/imported/proggytinytt_regular_16_txt.fnt-56afb38bdda891d58cf160a2920f261b.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/proggytinytt_regular_16_txt.fnt"
+dest_files=["res://.godot/imported/proggytinytt_regular_16_txt.fnt-56afb38bdda891d58cf160a2920f261b.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

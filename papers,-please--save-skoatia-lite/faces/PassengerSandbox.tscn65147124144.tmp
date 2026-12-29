@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2ctej6sfhyge"]
+
+[ext_resource type="Script" uid="uid://cudvnajy1nxen" path="res://faces/passenger_sandbox.gd" id="1_4y1a6"]
+[ext_resource type="PackedScene" uid="uid://1r1plqnlt81k" path="res://faces/Passenger.tscn" id="2_i4mkg"]
+
+[node name="Node2D" type="Node2D" unique_id=1594458821]
+script = ExtResource("1_4y1a6")
+
+[node name="Passenger" parent="." unique_id=911518682 instance=ExtResource("2_i4mkg")]
+position = Vector2(321, 199)

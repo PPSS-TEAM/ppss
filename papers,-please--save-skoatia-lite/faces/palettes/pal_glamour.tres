@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PersonPalette" format=3 uid="uid://b0kfw8d7gaas"]
+
+[ext_resource type="Script" uid="uid://b8usp6cwka3ua" path="res://faces/palettes/person_palette.gd" id="1_ng06h"]
+
+[resource]
+script = ExtResource("1_ng06h")
+palette_name = "Glamour"
+hair = Color(0.6313726, 0.33333334, 0.49411765, 1)
+skin = Color(0.8156863, 0.59607846, 0.69411767, 1)
+cheeks = Color(0.80784315, 0.7019608, 0.7490196, 1)
+clothes_light = Color(0.6666667, 0.5686275, 0.61960787, 1)
+clothes_dark = Color(0.36862746, 0.12156863, 0.25490198, 1)
+metadata/_custom_type_script = "uid://b8usp6cwka3ua"

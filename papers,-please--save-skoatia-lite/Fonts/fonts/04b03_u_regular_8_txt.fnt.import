@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cbn4rphahkwog"
+path="res://.godot/imported/04b03_u_regular_8_txt.fnt-85813e2d48a67ad2a3962438bad1c1fc.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/04b03_u_regular_8_txt.fnt"
+dest_files=["res://.godot/imported/04b03_u_regular_8_txt.fnt-85813e2d48a67ad2a3962438bad1c1fc.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

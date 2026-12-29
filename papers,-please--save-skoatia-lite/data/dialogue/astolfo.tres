@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="UniquePassengerData" format=3 uid="uid://gx1hfujgnw26"]
+
+[ext_resource type="Script" uid="uid://gy8ix8e0ivwa" path="res://data/dialogue/dialogue_line.gd" id="1_3u686"]
+[ext_resource type="Script" uid="uid://mr4ne6ge3bxw" path="res://data/dialogue/dialogue_exchange.gd" id="2_4lcpe"]
+[ext_resource type="Resource" uid="uid://b0kfw8d7gaas" path="res://faces/palettes/pal_glamour.tres" id="2_jaoof"]
+[ext_resource type="Script" uid="uid://4mfolksbi0n7" path="res://data/dialogue/unique_passenger_data.gd" id="3_jaoof"]
+[ext_resource type="AudioStream" uid="uid://mumahr88pvhc" path="res://sounds/speech-astolfo.wav" id="3_wj3g4"]
+
+[sub_resource type="Resource" id="Resource_wj3g4"]
+script = ExtResource("1_3u686")
+text = "... Вы женщина?"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_cr6ar"]
+script = ExtResource("1_3u686")
+speaker = "passenger"
+text = "Čč Žž Šš Đđ ʼ Ђђ Љљ"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_gck87"]
+script = ExtResource("1_3u686")
+text = "Њњ Ћћ Џџ Јј Ққ Ңң Өө Ұұ Үү Һһ Әә Ғғ"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_qocvv"]
+script = ExtResource("1_3u686")
+speaker = "passenger"
+text = "Не смущайтесь - простор открыт!"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_exk8x"]
+script = ExtResource("1_3u686")
+text = "Предпочту посмущаться."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_4lcpe"]
+script = ExtResource("1_3u686")
+speaker = "passenger"
+text = "Хихихи. Вы такой забавный ^^"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_jaoof"]
+script = ExtResource("1_3u686")
+text = "Сударь, ведите себя скромней! Кхм."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_noltv"]
+script = ExtResource("1_3u686")
+speaker = "passenger"
+text = "Ну и ну)"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_esxls"]
+script = ExtResource("1_3u686")
+text = "Тишина!"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_a07ey"]
+script = ExtResource("1_3u686")
+speaker = "passenger"
+text = "Ахахахахаха!"
+hold_sec = -1.0
+pause_after_sec = -1.0
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_d1kjl"]
+script = ExtResource("1_3u686")
+text = "ТИХО!"
+hold_sec = 0.0
+pause_after_sec = 0.0
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_47hpr"]
+script = ExtResource("1_3u686")
+speaker = "passenger"
+text = "Вы такой миленький, когда сердтесь)"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[resource]
+script = ExtResource("3_jaoof")
+id = "astolfo"
+display_name = "Андрей Ожиданов"
+appear_day = 23
+gender = "m"
+head_key = "5_3"
+body_key = "5_3"
+eyes_key = "5_3"
+mouth_key = "5_3"
+custom_palette = ExtResource("2_jaoof")
+mirror_mode = "normal"
+real_height_cm = 180
+doc_height_cm = 180
+real_weight_kg = 56
+doc_weight_kg = 56
+country_id = "UnitedFed"
+custom_voice = ExtResource("3_wj3g4")
+intro_lines = Array[ExtResource("1_3u686")]([SubResource("Resource_wj3g4"), SubResource("Resource_cr6ar"), SubResource("Resource_gck87"), SubResource("Resource_qocvv"), SubResource("Resource_exk8x"), SubResource("Resource_4lcpe"), SubResource("Resource_jaoof"), SubResource("Resource_noltv"), SubResource("Resource_esxls"), SubResource("Resource_a07ey"), SubResource("Resource_d1kjl"), SubResource("Resource_47hpr")])
+metadata/_custom_type_script = "uid://4mfolksbi0n7"

@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://btmbotd3xlwf5"]
+
+[ext_resource type="Script" uid="uid://bh21add8vytgs" path="res://main_menu/main_menu.gd" id="1_ia84y"]
+[ext_resource type="Texture2D" uid="uid://baftxr7xm8pkm" path="res://main_menu/images/Background2.png" id="2_6at21"]
+[ext_resource type="Texture2D" uid="uid://dy7l6hv6um5jj" path="res://main_menu/images/Logotype.png" id="3_og6xe"]
+[ext_resource type="Texture2D" uid="uid://dbsntqwegqwve" path="res://main_menu/images/UselessButton.png" id="4_mvfl2"]
+[ext_resource type="Texture2D" uid="uid://dj4rpt8p2bkhg" path="res://main_menu/images/SettingsButton.png" id="5_qvn4f"]
+[ext_resource type="Texture2D" uid="uid://diahbxunsbb8r" path="res://main_menu/images/PlayButton.png" id="7_kwfav"]
+[ext_resource type="Texture2D" uid="uid://bw5fo4lo0dkwd" path="res://main_menu/images/YtButton.png" id="7_og6xe"]
+[ext_resource type="Texture2D" uid="uid://p2552l3t05d0" path="res://main_menu/images/ModsButton.png" id="8_n70vs"]
+[ext_resource type="Texture2D" uid="uid://bmgx2mo3em1w8" path="res://main_menu/images/AppealButton.png" id="9_6at21"]
+[ext_resource type="Texture2D" uid="uid://bryp46t8uoo7h" path="res://main_menu/images/TmeButton.png" id="9_og6xe"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ia84y"]
+load_path = "res://.godot/imported/OuterBackground.png-ee590177f8249df4fa7fa2c349a4e194.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik5pj"]
+atlas = ExtResource("4_mvfl2")
+region = Rect2(0, 0, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbg0u"]
+atlas = ExtResource("4_mvfl2")
+region = Rect2(0, 34, 34, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl3lb"]
+atlas = ExtResource("5_qvn4f")
+region = Rect2(0, 0, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rebl3"]
+atlas = ExtResource("5_qvn4f")
+region = Rect2(0, 45, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ny42"]
+atlas = ExtResource("9_og6xe")
+region = Rect2(0, 0, 94, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gslu"]
+atlas = SubResource("AtlasTexture_2ny42")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p30lc"]
+load_path = "res://.godot/imported/TmeButton.png-fff420cbd370b32f62edf4712c046409.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_birbe"]
+atlas = SubResource("CompressedTexture2D_p30lc")
+region = Rect2(0, 16, 94, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mvfl2"]
+atlas = ExtResource("7_og6xe")
+region = Rect2(0, 0, 164, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbvwl"]
+atlas = ExtResource("7_og6xe")
+region = Rect2(0, 17, 165, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loqqd"]
+atlas = ExtResource("7_kwfav")
+region = Rect2(0, 0, 114, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt7pd"]
+atlas = ExtResource("7_kwfav")
+region = Rect2(0, 22, 114, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aql1r"]
+atlas = ExtResource("8_n70vs")
+region = Rect2(0, 0, 114, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_re6cy"]
+atlas = ExtResource("8_n70vs")
+region = Rect2(0, 22, 114, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ia84y"]
+atlas = ExtResource("9_6at21")
+region = Rect2(0, 0, 92, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6at21"]
+atlas = ExtResource("9_6at21")
+region = Rect2(0, 9, 92, 9)
+
+[node name="MainMenu" type="Control" unique_id=634488173]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ia84y")
+
+[node name="OuterBackground" type="TextureRect" parent="." unique_id=1454367754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_ia84y")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuArea" type="Control" parent="." unique_id=48141365]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="MenuArea" unique_id=1062859671]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_6at21")
+stretch_mode = 3
+
+[node name="Logo" type="TextureRect" parent="MenuArea" unique_id=1364981615]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -158.0
+offset_top = 6.0
+offset_right = 157.0
+offset_bottom = 245.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("3_og6xe")
+stretch_mode = 3
+
+[node name="UselessButton" type="TextureButton" parent="MenuArea" unique_id=765451865]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 46.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_ik5pj")
+texture_pressed = SubResource("AtlasTexture_wbg0u")
+texture_hover = SubResource("AtlasTexture_wbg0u")
+
+[node name="SettingsButton" type="TextureButton" parent="MenuArea" unique_id=1745204917]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -57.0
+offset_right = 57.0
+offset_bottom = -12.0
+grow_vertical = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_nl3lb")
+texture_pressed = SubResource("AtlasTexture_rebl3")
+texture_hover = SubResource("AtlasTexture_rebl3")
+
+[node name="TmeButton" type="TextureButton" parent="MenuArea" unique_id=1386548394]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 129.0
+offset_bottom = 31.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_2gslu")
+texture_pressed = SubResource("AtlasTexture_birbe")
+texture_hover = SubResource("AtlasTexture_birbe")
+
+[node name="YtButton" type="TextureButton" parent="MenuArea" unique_id=1551245994]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 45.0
+offset_right = 178.0
+offset_bottom = 61.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_mvfl2")
+texture_pressed = SubResource("AtlasTexture_jbvwl")
+texture_hover = SubResource("AtlasTexture_jbvwl")
+
+[node name="Buttons" type="VBoxContainer" parent="MenuArea" unique_id=1207529707]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -94.0
+offset_right = 57.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="TextureButton" parent="MenuArea/Buttons" unique_id=2101772544]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_loqqd")
+texture_pressed = SubResource("AtlasTexture_bt7pd")
+texture_hover = SubResource("AtlasTexture_bt7pd")
+
+[node name="ModsButton" type="TextureButton" parent="MenuArea/Buttons" unique_id=722565869]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_aql1r")
+texture_pressed = SubResource("AtlasTexture_re6cy")
+texture_hover = SubResource("AtlasTexture_re6cy")
+
+[node name="AppealButton" type="TextureButton" parent="MenuArea/Buttons" unique_id=609190596]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_ia84y")
+texture_pressed = SubResource("AtlasTexture_6at21")
+texture_hover = SubResource("AtlasTexture_6at21")
+
+[connection signal="pressed" from="MenuArea/UselessButton" to="." method="_on_useless_button_pressed"]
+[connection signal="pressed" from="MenuArea/Buttons/PlayButton" to="." method="_on_play_button_pressed"]

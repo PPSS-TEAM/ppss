@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://brymiup0003ek"
+path="res://.godot/imported/04b03_regular_6_txt.fnt-83f01bfcd6057384aebceaffd6e624fb.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/04b03_regular_6_txt.fnt"
+dest_files=["res://.godot/imported/04b03_regular_6_txt.fnt-83f01bfcd6057384aebceaffd6e624fb.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
