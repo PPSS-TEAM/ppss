@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="UniquePassengerData" format=3 uid="uid://us4b45exkaiu"]
+
+[ext_resource type="Script" uid="uid://gy8ix8e0ivwa" path="res://data/dialogue/dialogue_line.gd" id="1_pyd6p"]
+[ext_resource type="Script" uid="uid://mr4ne6ge3bxw" path="res://data/dialogue/dialogue_exchange.gd" id="2_aib87"]
+[ext_resource type="Resource" uid="uid://ci2uk8t0r81d5" path="res://faces/palettes/pal_romantism.tres" id="2_m24nf"]
+[ext_resource type="Script" uid="uid://4mfolksbi0n7" path="res://data/dialogue/unique_passenger_data.gd" id="3_m24nf"]
+[ext_resource type="AudioStream" uid="uid://bi6afio5ww40u" path="res://sounds/speech-entrant.wav" id="3_qervi"]
+
+[sub_resource type="Resource" id="Resource_aib87"]
+script = ExtResource("1_pyd6p")
+text = "Счастливого пути!"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_m24nf"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Спасибо!"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_nfxkg"]
+script = ExtResource("1_pyd6p")
+text = "Документы, пожалуйста."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_qervi"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Ой, наконец-то домой!"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_136sb"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Увижусь в кой-то веке с женой"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_mmm3m"]
+script = ExtResource("1_pyd6p")
+text = "А чем вы здесь занимались?"
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_770vf"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Да я на время войны был."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_yvt2u"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Задержался."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_knpwh"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Но вроде сейчас в Арстотцке помягче."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_y1w2l"]
+script = ExtResource("1_pyd6p")
+speaker = "passenger"
+text = "Даже границу со Скоатией открыли."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[sub_resource type="Resource" id="Resource_oho6w"]
+script = ExtResource("1_pyd6p")
+text = "Ну да, приятно."
+metadata/_custom_type_script = "uid://gy8ix8e0ivwa"
+
+[resource]
+script = ExtResource("3_m24nf")
+id = "day1_guest"
+display_name = "Курт Докей"
+head_key = "2_0"
+body_key = "3_0"
+eyes_key = "5_2"
+mouth_key = "2_3"
+custom_palette = ExtResource("2_m24nf")
+mirror_mode = "mirrored"
+real_height_cm = 172
+doc_height_cm = 172
+real_weight_kg = 54
+doc_weight_kg = 54
+country_id = "Arstotzka"
+issuing_city = "Грештин"
+force_clean_passport = true
+custom_voice = ExtResource("3_qervi")
+intro_lines = Array[ExtResource("1_pyd6p")]([SubResource("Resource_nfxkg"), SubResource("Resource_qervi"), SubResource("Resource_136sb"), SubResource("Resource_mmm3m"), SubResource("Resource_770vf"), SubResource("Resource_yvt2u"), SubResource("Resource_knpwh"), SubResource("Resource_y1w2l"), SubResource("Resource_oho6w")])
+approved_lines = Array[ExtResource("1_pyd6p")]([SubResource("Resource_aib87"), SubResource("Resource_m24nf")])
+metadata/_custom_type_script = "uid://4mfolksbi0n7"

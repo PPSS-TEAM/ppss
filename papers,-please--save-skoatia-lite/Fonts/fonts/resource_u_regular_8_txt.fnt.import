@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bdbyy02kilwha"
+path="res://.godot/imported/resource_u_regular_8_txt.fnt-93875b7c90886f7ad26fcf7add09f6a2.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/resource_u_regular_8_txt.fnt"
+dest_files=["res://.godot/imported/resource_u_regular_8_txt.fnt-93875b7c90886f7ad26fcf7add09f6a2.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

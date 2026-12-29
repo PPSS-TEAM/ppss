@@ -1,0 +1,101 @@
+{
+	"documents": [
+		{
+			"id": "passport",
+			"label": "Паспорт",
+			"json_path": "res://papers/passports/passports_layout.json",
+			"assets_dir": "res://papers/passports",
+			"preview_scene": "res://papers/passports/passport.tscn",
+			"default_size": [130, 162],
+			"has_outer": true,
+			"fields": [
+				{
+					"id": "photo",
+					"label": "Фото",
+					"kind": "rect",
+					"pos_key": "photo_pos",
+					"size_key": "photo_size",
+					"default_pos": [8, 97],
+					"default_size": [40, 48],
+					"color": "#44ccff"
+				},
+				{
+					"id": "stamp",
+					"label": "Штампы",
+					"kind": "rect",
+					"pos_key": "stamp_pos",
+					"size_key": "stamp_size",
+					"default_pos": [18, 16],
+					"default_size": [94, 52],
+					"color": "#ffaa22"
+				},
+				{
+					"id": "name",
+					"label": "Имя",
+					"kind": "text",
+					"pos_key": "name_pos",
+					"align_key": "name_align",
+					"default_pos": [8, 86],
+					"sample": "Сид Вишес",
+					"worst": "Александр Константинович",
+					"color": "#55ff88"
+				},
+				{
+					"id": "dob",
+					"label": "ДР",
+					"kind": "text",
+					"pos_key": "dob_pos",
+					"align_key": "dob_align",
+					"default_pos": [70, 99],
+					"sample": "14.07.1959",
+					"worst": "28.12.1988",
+					"color": "#55ff88"
+				},
+				{
+					"id": "sex",
+					"label": "Пол",
+					"kind": "text",
+					"pos_key": "sex_pos",
+					"align_key": "sex_align",
+					"default_pos": [70, 108],
+					"sample": "МУЖ",
+					"worst": "ЖЕН",
+					"color": "#55ff88"
+				},
+				{
+					"id": "iss",
+					"label": "Город",
+					"kind": "text",
+					"pos_key": "iss_pos",
+					"align_key": "iss_align",
+					"default_pos": [70, 117],
+					"sample": "Грандшкент",
+					"worst": "Вост. Грештин",
+					"color": "#55ff88"
+				},
+				{
+					"id": "exp",
+					"label": "Срок",
+					"kind": "text",
+					"pos_key": "exp_pos",
+					"align_key": "exp_align",
+					"default_pos": [70, 126],
+					"sample": "08.02.1985",
+					"worst": "28.12.1988",
+					"color": "#55ff88"
+				},
+				{
+					"id": "number",
+					"label": "Номер",
+					"kind": "text",
+					"pos_key": "number_pos",
+					"align_key": "number_align",
+					"default_pos": [70, 149],
+					"sample": "NHYFX-ZU75F",
+					"worst": "WWWWW-WWWWW",
+					"color": "#55ff88"
+				}
+			]
+		}
+	]
+}

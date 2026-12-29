@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d3q3fne7oya67"
+path="res://.godot/imported/skinny_regular_6_txt.fnt-ec034933158d0cbae419bd73dfe401a4.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/skinny_regular_6_txt.fnt"
+dest_files=["res://.godot/imported/skinny_regular_6_txt.fnt-ec034933158d0cbae419bd73dfe401a4.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

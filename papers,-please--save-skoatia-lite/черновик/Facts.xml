@@ -1,0 +1,839 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<facts>
+	<nations>
+		<nation name="Obristan" cities="Zagreb;Split;Rijeka;Osijek" citizen="Croatian"/>
+		<nation name="Antegria" cities="Podgorica;Niksic;Bijelo Polje;Herceg Novi" citizen="Montenegrin"/>
+		<nation name="Republia" cities="Belgrade;Novi Sad;Nis;Kragujevac" citizen="Serbian"/>
+		<nation name="UnitedFed" cities="Ljubljana;Maribor;Celje;Kranj" citizen="Slovenian"/>
+		<nation name="Impor" cities="Skoplje;Bitola;Prilep;Ohrid" citizen="Macedonian"/>
+		<nation name="Kolechia" cities="West Sarajevo;Zenica;Tuzla;Mostar" citizen="Bosnian"/>
+		<nation name="Arstotzka" cities="East Sarajevo;Banja Luka;Bijeljina;Trebinje" citizen="Bosnian Serb"/>
+	</nations>
+
+	<purposes>
+		<purpose val="work"/>
+		<purpose val="visit"/>
+		<purpose val="transport"/>
+		<purpose val="transit"/>
+		<purpose val="immigrate"/>
+		<purpose val="diplomat"/>
+	</purposes>
+
+	<durations>
+		<duration val="0.07" text="2 DAYS" purposes="transit transport"/>
+		<duration val="0.25" text="7 DAYS" purposes="visit transit transport diplomat"/>
+		<duration val="0.5" text="14 DAYS" purposes="visit transit transport diplomat"/>
+		<duration val="1" text="1 MONTH" purposes="visit work diplomat"/>
+		<duration val="2" text="2 MONTHS" purposes="visit work"/>
+		<duration val="3" text="3 MONTHS" purposes="visit work"/>
+		<duration val="6" text="6 MONTHS" purposes="work"/>
+		<duration val="12" text="1 YEAR" purposes="work"/>
+		<duration val="0" text="FOREVER" purposes="immigrate native"/>
+	</durations>
+
+	<districts>
+		<district val="Banja Luka"/>
+		<district val="Doboj"/>
+		<district val="Bijeljina"/>
+		<district val="Zvornik"/>
+		<district val="Sarajevo-Romanija"/>
+		<district val="Trebinje"/>
+		<district val="Prijedor"/>
+		<district val="Foča"/>
+		<district val="Višegrad"/>
+		<district val="Novi Vrh."/>
+		<district val="Srednja Neretva"/>
+	</districts>
+
+	<jobs>
+		<job val="dentistry"/>
+		<job val="health-care"/>
+		<job val="general-labor"/>
+		<job val="engineering"/>
+		<job val="sports"/>
+		<job val="architecture"/>
+		<job val="food-service"/>
+		<job val="aviation"/>
+		<job val="accounting"/>
+		<job val="fishing"/>
+		<job val="drafting"/>
+		<job val="research"/>
+		<job val="fine-arts"/>
+		<job val="agriculture"/>
+		<job val="manufacturing"/>
+		<job val="construction"/>
+		<job val="surveying"/>
+		<job val="statistics"/>
+		<job val="biologist"/>
+	</jobs>
+	
+	<goods>
+		<good val="standard" text="STANDARD"/>
+		<good val="fragile" text="FRAGILE"/>
+		<good val="perishable" text="PERISHABLE"/>
+		<good val="bulk" text="BULK"/>
+		<good val="high-value" text="HIGH-VALUE"/>
+	</goods>
+	
+	<accessnations>
+		<accessnation val="Croatia"/>
+		<accessnation val="Serbia"/>
+		<accessnation val="Macedonia"/>
+		<accessnation val="N.A.T.O. Representives"/>
+	</accessnations>
+	
+	<!-- Rules -->
+	<paper id="Rules" stay="true">
+		<fact id="RuleNeedPassport" val="Entrant must have a passport"/>
+		<fact id="RuleNeedEntryPermit" val="Foreigners require an entry permit"/>
+		<fact id="RuleNeedAccessPermit" val="Foreigners require an access permit"/>
+		<fact id="RuleNeedEntryTicket" val="Foreigners require an entry ticket"/>
+		<fact id="RuleNeedCurrentDocs" val="All documents must be current"/>
+		<fact id="RuleNeedWorkPermit" val="Workers must have a work pass"/>
+		<fact id="RuleNeedIdCard" val="RS citizens must have an ID card"/>
+		<fact id="RuleArstotzkaOnly" val="Republika Srpska citizens only"/>
+		<fact id="RuleNoAntegria" val="No entry from Montenegro"/>
+		<fact id="RuleNoKolechia" val="No entry from Bosnia"/>
+		<fact id="RuleNoObristan" val="No entry from Croatia"/>
+		<fact id="RuleNoUnitedFed" val="No entry from Slovenia"/>
+		<fact id="RuleNoContraband" val="No weapons or contraband"/>
+		<fact id="RuleSearchKolechia" val="All Bosnians must be searched"/>
+		<fact id="RuleDetainKolechia" val="Detain all Bosnians"/>
+		<fact id="RuleFingerprintKolechia" val="Fingerprint all Bosnians"/>
+
+		<fact id="RuleTran" val="Delivering goods must have a pass"/>
+		<fact id="RuleMilitary" val="No entry for foreign military"/>
+		<fact id="RuleNATO" val="No entry from N.A.T.O. Members"/>
+		<fact id="RuleImmiPermit" val="Immigrates require a special permit"/>
+		<fact id="RuleNeedPolioTest" val="Entrants require a Test Result"/>
+		<fact id="RuleCon" val="Confiscate all Bosnian passport"/>
+		<fact id="RuleDiplomat" val="Bosnian diplomat needs a special Diplomat Authorization"/>
+		<fact id="RuleLimitedVISADays" val="Foreigners can neither visit nor work forever"/>
+
+		<fact id="[NATIONS]-Passport0" val="PassportOuter[NATIONS].png"/>
+		<fact id="[NATIONS]-Passport1" val="PassportRule[NATIONS].png"/>
+		<fact id="[NATIONS]-IssuingCities" val="[ISSUINGCITIES]"/>
+
+		<fact id="Arstotzka-Districts" val="[DISTRICTS]"/>
+
+		<fact id="IssuingCity" val="RuleIssuingCity.png"/>
+		<fact id="EntryPermitSeals" val="RuleEntryPermitSeals.png"/>
+		<fact id="WorkPermitSeals" val="RuleWorkPermitSeals.png"/>
+		<fact id="SealRequired" val="RuleSealRequired.png"/>
+		
+		<fact id="AccessNations" val="Only selected countries are allowed"/>
+		
+		<fact id="DiploSealsKolechia" val="DiploSealsKolechia.png"/>
+		<fact id="DiploSealsObristan" val="DiploSealsObristan.png"/>
+		<fact id="DiploSealsAntegria" val="DiploSealsAntegria.png"/>
+		<fact id="DiploSealsImpor" val="DiploSealsImpor.png"/>
+		<fact id="DiploSealsRepublia" val="DiploSealsRepublia.png"/>
+		<fact id="DiploSealsUnitedFed" val="DiploSealsUnitedFed.png"/>
+		
+	</paper>
+
+	<confiscations>
+		<confiscation id="RuleCon" when="Traveler/Nationality == Kolechia" desc="Passport not confiscated"/>
+	</confiscations>
+	
+	<!-- Traveler -->
+	<paper id="Traveler">
+		<fact id="Nationality">
+			<invalidate when="Antegria" path="Rules/RuleNoAntegria"/>
+			<invalidate when="Obristan" path="Rules/RuleNoObristan"/>
+			<invalidate when="UnitedFed" path="Rules/RuleNoUnitedFed"/>
+			<invalidate when="Kolechia" path="Rules/RuleNoKolechia"/>
+			<invalidate whennot="Arstotzka" path="Rules/RuleArstotzkaOnly"/>
+			<desc when="Antegria" val="No Entry From Montenegro"/>
+			<desc when="Arstotzka" val="No Entry From Republika Srpska"/>
+			<desc when="Republia" val="No Entry From Serbia"/>
+			<desc when="UnitedFed" val="No Entry From Slovenia"/>
+			<desc when="Obristan" val="No Entry From Croatia"/>
+			<desc when="Impor" val="No Entry From Macedonia"/>
+			<desc when="Kolechia" val="No Entry From Bosnia"/>
+		</fact>
+		<fact id="Job"/>
+		<fact id="Purpose"/>
+		<fact id="Duration"/>
+		<fact id="Gender"/>
+		<fact id="Good"/>
+		<fact id="Contraband" desc="Possible Smuggler Admitted">
+			<!-- Only facts with generated contraband will appear, so it's ok to invalidate all of them -->
+			<invalidate path="Photo/ContrabandBack"/>
+			<invalidate path="Photo/ContrabandBackLegL"/>
+			<invalidate path="Photo/ContrabandBackLegR"/>
+			<desc when="*bomb" val="Possible Terrorist Admitted"/>
+		</fact>		
+	</paper>
+	
+	<!-- Booth -->
+	<paper id="Booth">
+		<fact id="Counter" val="VALID" desc="Missing documents"/>
+		<fact id="Clock" val="VALID"/>
+		<fact id="Face" val="VALID"/>
+		<fact id="Weight"/>
+		<fact id="Height"/>
+	</paper>
+
+	<!-- Bulletin -->
+	<paper id="Bulletin" stay="true" noticeerrors="false">
+		<fact id="NowDate"/>
+		<fact id="News0"/>
+		<fact id="News1"/>
+		<fact id="News2"/>
+		<fact id="News3"/>
+		<fact id="PagesNote"/>
+	</paper>
+
+	<!-- Photo -->
+	<paper id="Photo">
+		<fact id="Name"/>
+		<fact id="BodyFront"/>
+		<fact id="BodyBack"/>
+		<fact id="HeadFront"/>
+		<fact id="HeadBack"/>
+		<fact id="ContrabandBack"/>
+		<fact id="ContrabandBackLegL"/>
+		<fact id="ContrabandBackLegR"/>
+		<clearconfusion path="Passport/Gender"/>
+		<clearconfusion path="Rules/RuleSearchKolechia"/>
+		<clearconfusion path="IdCard/Weight"/>
+		<clearconfusion path="ImmigrationPermit/Weight"/>
+		<clearconfusion path="TestResult/Weight"/>
+	</paper>
+
+	<!-- Speech -->
+	<paper id="Speech">
+		<fact id="Purpose">
+			<invalidate when="work" path="Rules/RuleNeedWorkPermit"/>
+			<invalidate when="transport" path="Rules/RuleTran"/>
+			<invalidate when="immigrate" path="Rules/RuleImmiPermit"/>
+		</fact>
+		<fact id="Duration"/>
+	</paper>
+
+	<paper id="Transcript" stay="true">
+		<fact id=""/>
+	</paper>
+
+	<!-- Passport -->
+	<paper id="Passport">
+		<fact id=""/><!-- desc="Forbidden Nationality"/> -->
+		<fact id="Exists"><invalidate path="Rules/RuleNeedPassport"/></fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedPassport"/></fact>
+		<fact id="Name" format="Last, First"/>
+		<fact id="IdNumber"/>
+		<fact id="Face" desc="Passport: Non-matching photo"/>
+		<fact id="ExpirationDate" range="120 720"/>
+		<fact id="IssuingCity">
+			<invalidate when="Moscow"       path="Rules/Obristan-IssuingCities"/>
+			<invalidate when="Saint P."     path="Rules/Obristan-IssuingCities"/>
+			<invalidate when="Novosibirsk"  path="Rules/Obristan-IssuingCities"/>
+			<invalidate when="Yekaterin."   path="Rules/Obristan-IssuingCities"/>
+			<invalidate when="Budapest"     path="Rules/Antegria-IssuingCities"/>
+			<invalidate when="Debrecen"     path="Rules/Antegria-IssuingCities"/>
+			<invalidate when="Szeged"       path="Rules/Antegria-IssuingCities"/>
+			<invalidate when="Miskolc"      path="Rules/Antegria-IssuingCities"/>
+			<invalidate when="Bucharest"    path="Rules/Republia-IssuingCities"/>
+			<invalidate when="Lesrenadi"    path="Rules/Republia-IssuingCities"/>
+			<invalidate when="Cluj-Napoca"  path="Rules/Republia-IssuingCities"/>
+			<invalidate when="Iasi"         path="Rules/Republia-IssuingCities"/>
+			<invalidate when="Beograd"      path="Rules/UnitedFed-IssuingCities"/>
+			<invalidate when="Zagreb"       path="Rules/UnitedFed-IssuingCities"/>
+			<invalidate when="Sarajevo"     path="Rules/UnitedFed-IssuingCities"/>
+			<invalidate when="Skopje"       path="Rules/UnitedFed-IssuingCities"/>
+			<invalidate when="Sofia"        path="Rules/Impor-IssuingCities"/>
+			<invalidate when="Plovdiv"      path="Rules/Impor-IssuingCities"/>
+			<invalidate when="Varna"        path="Rules/Impor-IssuingCities"/>
+			<invalidate when="Skopje"       path="Rules/Impor-IssuingCities"/>
+			<invalidate when="Cologne"      path="Rules/Kolechia-IssuingCities"/>
+			<invalidate when="Bonn"         path="Rules/Kolechia-IssuingCities"/>
+			<invalidate when="West Berlin"  path="Rules/Kolechia-IssuingCities"/>
+			<invalidate when="Duusseldorf"  path="Rules/Kolechia-IssuingCities"/>
+		</fact>
+		<fact id="BirthDate"/>
+		<fact id="Gender"/>
+	</paper>
+
+	<!-- Second Passport -->
+	<paper id="SecondPassport" desc="Entrant Holds Conflicting Passports">
+		<fact id="" desc="Entrant Holds Conflicting Passports"/>
+		<fact id="Face"/>
+		<fact id="BirthDate"/>
+		<fact id="Gender"/>
+		<fact id="ExpirationDate" range="120 720"/>
+	</paper>
+	
+	<!-- Entry Ticket -->
+	<paper id="EntryTicket" desc="Entry Ticket">
+		<fact id=""/>
+		<fact id="Exists"><invalidate path="Rules/RuleNeedEntryTicket"/></fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedEntryTicket"/></fact>
+		<fact id="UseDate"/>
+	</paper>
+
+	<!-- Entry Permit -->
+	<paper id="EntryPermit" desc="Entry Permit">
+		<fact id=""/>
+		<fact id="Exists">
+			<invalidate path="Rules/RuleNeedEntryPermit"/>
+			<!-- This allows correlation with rule when carrying ticket instead of required permit -->
+			<invalidate path="Rules/RuleNeedEntryTicket"/>
+		</fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedEntryPermit"/></fact>
+		<fact id="Name" format="FIRST LAST">
+			<!--<invalidate path="IdentityRecord/Alias"/>-->
+		</fact>
+		<fact id="IdNumber"/>
+		<fact id="Purpose" format="FORDOC"/>
+		<fact id="Duration" format="FORDOC"/>
+		<fact id="ExpirationDate" range="10 30"/>
+		<fact id="Emblem/MinistryOfAdmission" desc="Forged Entry Permit">
+			<invalidate when="NONE" path="Rules/SealRequired"/>
+			<invalidate path="Rules/EntryPermitSeals"/>
+		</fact>
+	</paper>
+
+	<!-- Access Permit -->
+	<paper id="AccessPermit" desc="Access Permit">
+		<fact id=""/>
+		<fact id="Exists">
+			<invalidate path="Rules/RuleNeedAccessPermit"/>
+			<!-- This allows correlation with rule when carrying ticket instead of required permit -->
+			<invalidate path="Rules/RuleNeedEntryPermit"/>
+			<invalidate path="Rules/RuleNeedEntryTicket"/>
+		</fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedAccessPermit"/></fact>
+		<fact id="Name" format="FIRST LAST">
+			<!--<invalidate path="IdentityRecord/Alias"/>-->
+		</fact>
+		<fact id="IdNumber"/>
+		<fact id="Purpose" format="FORDOC"/>
+		<fact id="Duration" format="FORDOC"/>
+		<fact id="Weight"/>
+		<fact id="Height"/>
+		<fact id="ExpirationDate" range="10 30"/>
+		<fact id="Emblem/MinistryOfAdmission" desc="Forged Access Permit">
+			<invalidate when="NONE" path="Rules/SealRequired"/>
+			<invalidate path="Rules/EntryPermitSeals"/>
+		</fact>
+	</paper>
+	
+	<!-- Test Result -->
+	<paper id="TestResult">
+		<fact id=""/>
+		<fact id="Exists">
+			<invalidate path="Rules/RuleNeedPolioTest"/>
+		</fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedPolioTest"/></fact>
+		<fact id="Name" format="FIRST LAST">
+			<!--<invalidate path="IdentityRecord/Alias"/>-->
+		</fact>
+		<fact id="Gender" format="FORDOC"/>
+		<fact id="BirthDate"/>
+		<fact id="Height"/>
+		<fact id="Weight"/>
+	</paper>
+	
+	<!-- Polio Test -->
+	<paper id="PolioTest">
+		<fact id=""/>
+		<fact id="Exists">
+			<invalidate path="Rules/RuleNeedPolioTest"/>
+		</fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedPolioTest"/></fact>
+		<fact id="Name" format="FIRST LAST">
+			<!--<invalidate path="IdentityRecord/Alias"/>-->
+		</fact>
+		<fact id="IdNumber"/>
+		<fact id="ExpirationDate" range="1 3"/>
+	</paper>
+	
+	<!-- Transport Permit -->
+	<paper id="TransportPermit" desc="Transport Permit">
+		<fact id=""/>
+		<fact id="Exists">
+			<invalidate path="Rules/RuleTran"/>
+		</fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleTran"/></fact>
+		<fact id="Name" format="FIRST LAST">
+			<!--<invalidate path="IdentityRecord/Alias"/>-->
+		</fact>
+		<fact id="IdNumber"/>
+		<fact id="UseDate"/>
+		<fact id="Emblem/MinistryOfAdmission" desc="Forged Transport Permit">
+			<invalidate when="NONE" path="Rules/SealRequired"/>
+			<invalidate path="Rules/EntryPermitSeals"/>
+		</fact>
+	</paper>
+
+	<!-- Work Permit -->
+	<paper id="WorkPermit" desc="Work Pass">
+		<fact id=""/>
+		<fact id="Exists"><invalidate path="Rules/RuleNeedWorkPermit"/></fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedWorkPermit"/></fact>
+		<fact id="Name" format="FIRST LAST"/>
+		<fact id="Job" format="FORDOC"/>
+		<fact id="WorkEndDate"/>
+		<fact id="Emblem/MinistryOfLabor" desc="Forged Work Pass">
+			<invalidate when="NONE" path="Rules/SealRequired"/>
+			<invalidate path="Rules/WorkPermitSeals"/>
+		</fact>
+	</paper>
+
+	<!-- Immigration Permit -->
+	<paper id="ImmigrationPermit" desc="Immigration Permit">
+		<fact id=""/>
+		<fact id="Exists"><invalidate path="Rules/RuleImmiPermit"/></fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedEntryPermit"/></fact>
+		<fact id="Face"/>
+		<fact id="Name">
+			<invalidate path="IdentityRecord/Alias"/>
+			<invalidate path="ImmigrationPermit/Alias"/>
+		</fact>
+		<fact id="Alias" prefix="A.K.A. "/>
+		<fact id="IdNumber"/>
+		<fact id="BirthDate"/>
+		<fact id="Gender" format="FORDOC"/>
+		<fact id="Weight"/>
+		<fact id="Height"/>
+		<fact id="Fingerprints"/>
+		<fact id="ExpirationDate" range="10 30"/>
+		<fact id="Emblem/MinistryOfAdmission" desc="Forged Immigration Permit">
+			<invalidate when="NONE" path="Rules/SealRequired"/>
+			<invalidate path="Rules/EntryPermitSeals"/>
+		</fact>
+	</paper>
+	
+	<!-- Diplomatic Auth -->
+	<paper id="DiplomaticAuth">
+		<fact id=""/>
+		<fact id="Exists">
+			<invalidate path="Rules/RuleNeedDiplomaticAuth"/>
+		</fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedDiplomaticAuth"/></fact>
+		<fact id="Name" format="LAST FIRST"/>
+		<fact id="Name"/>
+		<fact id="IdNumber"/>
+		<fact id="Emblem/DiplomaticAuthKolechia" cite="Forged Diplomatic Authorization">
+			<invalidate when="NONE" path="Rules/DiploSealsKolechia"/>
+			<invalidate path="Rules/DiploSealsKolechia"/>
+		</fact>
+		<fact id="Emblem/DiplomaticAuthObristan" cite="Forged Diplomatic Authorization">
+			<invalidate when="NONE" path="Rules/DiploSealsObristan"/>
+			<invalidate path="Rules/DiploSealsObristan"/>
+		</fact>
+		<fact id="Emblem/DiplomaticAuthAntegria" cite="Forged Diplomatic Authorization">
+			<invalidate when="NONE" path="Rules/DiploSealsAntegria"/>
+			<invalidate path="Rules/DiploSealsAntegria"/>
+		</fact>
+		<fact id="Emblem/DiplomaticAuthRepublia" cite="Forged Diplomatic Authorization">
+			<invalidate when="NONE" path="Rules/DiploSealsRepublia"/>
+			<invalidate path="Rules/DiploSealsRepublia"/>
+		</fact>
+		<fact id="Emblem/DiplomaticAuthImpor" cite="Forged Diplomatic Authorization">
+			<invalidate when="NONE" path="Rules/DiploSealsImpor"/>
+			<invalidate path="Rules/DiploSealsImpor"/>
+		</fact>
+	</paper>
+	
+	<!-- Id Card -->
+	<paper id="IdCard" desc="Id Card">
+		<fact id=""/>
+		<fact id="Exists" ><invalidate path="Rules/RuleNeedIdCard"/></fact>
+		<fact id="Visible" editable="true"><invalidate path="Rules/RuleNeedIdCard"/></fact>		
+		<fact id="Name" format="LAST,/FIRST"/>
+		<fact id="Face" desc="Id Card: Non-matching photo"/>
+		<fact id="BirthDate"/>
+		<fact id="District"/>
+		<fact id="Height"/>
+		<fact id="Weight"/>
+	</paper>
+
+	<!-- IdentityRecord -->
+	<paper id="IdentityRecord" desc="Identity Record">
+		<fact id="Name" format="First Last"/>
+		<fact id="Alias" prefix="A.K.A. "/>
+		<fact id="Fingerprints"/>
+	</paper>
+
+	<!-- Fingerprints -->
+	<paper id="Fingerprints">
+		<fact id="Fingerprints"/>
+		<clearconfusion path="EntryPermit/Name"/>
+		<clearconfusion path="WorkPermit/Name"/>
+		<clearconfusion path="IdCard/Name"/>
+		<clearconfusion path="Rules/RuleFingerprintKolechia"/>
+		<clearconfusion path="Passport/Face"/>
+		<clearconfusion path="IdCard/Face"/>
+		<clearconfusion path="IdCard/Height"/>
+	</paper>
+	
+	<!-- Misc -->
+	<paper id="EzicIntro" stay="true">
+		<fact id="Corman" val="Corman Drex"/>
+	</paper>
+
+	<paper id="BrothelHelp" stay="true" noticeerrors="false">
+		<fact id=""/>
+	</paper>
+
+	<paper id="Pezpert" desc="Sovit is not a real country">
+		<fact id="" desc="Sovit is not a real country"/>
+		<fact id="Face"/>
+	</paper>
+
+	<paper id="LoveSong" stay="true" multi="true"/>
+	<paper id="LetterMOA" stay="true" multi="false"/>
+	<paper id="VictimPhoto" stay="true" multi="false"/>
+	<paper id="WritenNote" stay="true" noticeerrors="false"/>
+	<paper id="WritenNoteGive" stay="true" noticeerrors="false"/>
+	<paper id="Watch" stay="true" multi="false"/>
+	<paper id="EzicMention" stay="true" multi="false" noticeerrors="false"/>
+	<paper id="PoliceBadge" stay="true" multi="false" noticeerrors="false"/>
+	<paper id="Decoder" stay="true"/>
+	<paper id="DecoderPage" stay="true"/>
+	<paper id="ForgeryFlyer" stay="true" noticeerrors="false"/>
+	<paper id="ArskickersPennant" stay="true" multi="false"/>
+	<paper id="EzicMess1" stay="true" noticeerrors="false" multi="false"/>
+	<paper id="EzicMess2" stay="true" noticeerrors="false" multi="false"/>
+	<paper id="EzicMess3" stay="true" noticeerrors="false" multi="false"/>
+	<paper id="EzicMess4" stay="true" noticeerrors="false" multi="false"/>
+	<paper id="PlaqueOne" stay="true" noticeerrors="false" multi="false"/>
+	<paper id="PlaqueTwo" stay="true" noticeerrors="false" multi="false"/>
+	<paper id="BrothelFlyer" stay="true" multi="true"/>
+	<paper id="Watch" stay="true" multi="false" canrotate="false"/>
+	<paper id="Bigtown" stay="true" multi="true"/>
+	<paper id="BizCard" stay="true" multi="true"/>
+	<paper id="Money5" stay="true" multi="true"/>
+	<paper id="EzicFacesTop" stay="true" multi="false"/>
+	<paper id="EzicFacesMid" stay="true" multi="false"/>
+	<paper id="EzicFacesBot" stay="true" multi="false"/>
+	<paper id="EzicColor" stay="true" multi="false"/>
+	<paper id="EzicFilm" stay="true" multi="false"/>
+	<paper id="EzicNote" stay="true" multi="false" noticeerrors="false"/>
+	<paper id="Citation" stay="true" multi="true"/>
+	<paper id="File" stay="true" multi="true"/>
+	<paper id="FileFake" stay="true" multi="true"/>
+	<paper id="FilerEnvelope" stay="true" multi="true"/>
+	<paper id="TokenArstotzka" stay="true"/>
+	<paper id="TokenKolechia" stay="true"/>
+	<paper id="TokenAntegria" stay="true"/>
+	<paper id="TokenObristan" stay="true"/>
+	<paper id="TokenImpor" stay="true"/>
+	<paper id="TokenUnitedFed" stay="true"/>
+	<paper id="TokenRepublia" stay="true"/>
+
+	<!-- Press -->
+	<paper id="PressP">
+		<fact id=""/>
+		<fact id="Face"/>
+		<fact id="Name" format="LAST FIRST"/>
+	</paper>
+
+	<!-- Groups -->
+	<groups>
+		<group id="Appearance">
+			<path val="Passport/Gender"/>
+			<path val=".*/Face"/>
+			<path val="Photo/BodyBack"/>
+			<path val="Photo/BodyFront"/>
+		</group>
+		<group id="KillerName0">
+			<path val=".*/Name"/>
+			<path val=".*/Face"/>
+			<path val="Bulletin/News0"/>
+		</group>
+		<group id="KillerName1">
+			<path val=".*/Name"/>
+			<path val=".*/Face"/>
+			<path val="Bulletin/News1"/>
+		</group>
+		<group id="Name">
+			<path val=".*/Name"/>
+			<path val="IdentityRecord/Alias"/>
+			<path val="ImmigrationPermit/Alias"/>
+		</group>
+		<group id="IdNumber">
+			<path val=".*/IdNumber"/>
+		</group>
+		<group id="BirthDate">
+			<path val=".*/BirthDate"/>
+		</group>
+		<group id="Height">
+			<path val="Booth/Face"/>
+			<path val=".*/Height"/>
+		</group>		
+		<group id="Weight">
+			<path val="Booth/Face"/>
+			<path val="Booth/Weight"/>
+			<path val=".*/Weight"/>
+		</group>
+		<group id="District">
+			<path val="Rules/Arstotzka-Districts"/>
+			<path val="IdCard/District"/>
+		</group>		
+		<group id="Duration">
+			<path val="Speech/Duration"/>
+			<path val=".*/Duration"/>
+		</group>
+		<group id="DurationValid">
+			<path val="Speech/DurationValid"/>
+			<path val=".*/Duration"/>
+		</group>
+		<group id="Purpose">
+			<path val="Speech/Purpose"/>
+			<path val=".*/Purpose"/>
+		</group>
+		<group id="PurposeValid">
+			<path val="Speech/PurposeValid"/>
+			<path val=".*/Purpose"/>
+		</group>
+		<group id="EntrySeal">
+			<path val="EntryPermit/Emblem/MinistryOfAdmission"/>
+			<path val="AccessPermit/Emblem/MinistryOfAdmission"/>
+			<path val="Rules/EntryPermitSeals"/>
+			<path val="EntryPermit"/>
+			<path val="AccessPermit"/>
+		</group>
+		<group id="EntrySeal-TransportPermit">
+			<path val="TransportPermit/Emblem/MinistryOfAdmission"/>
+			<path val="Rules/EntryPermitSeals"/>
+			<path val="TransportPermit"/>
+		</group>
+		<group id="EntrySeal-ImmigrationPermit">
+			<path val="ImmigrationPermit/Emblem/MinistryOfAdmission"/>
+			<path val="Rules/EntryPermitSeals"/>
+			<path val="TransportPermit"/>
+		</group>
+		<group id="EntrySealRequired">
+			<path val="EntryPermit"/>
+			<path val="TransportPermit"/>
+			<path val="AccessPermit"/>
+			<path val="ImmigrationPermit"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="WorkSeal">
+			<path val="WorkPermit/Emblem/MinistryOfLabor"/>
+			<path val="Rules/WorkPermitSeals"/>
+			<path val="WorkPermit"/>
+		</group>
+		<group id="WorkSealRequired">
+			<path val="WorkPermit"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="PassportExp">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="Passport/ExpirationDate"/>
+			<path val="Rules/RuleNeedCurrentDocs"/>
+		</group>
+		<group id="EntryPermitExp">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="EntryPermit/ExpirationDate"/>
+			<path val="Rules/RuleNeedCurrentDocs"/>
+		</group>
+		<group id="AccessPermitExp">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="AccessPermit/ExpirationDate"/>
+			<path val="Rules/RuleNeedCurrentDocs"/>
+		</group>
+		<group id="PolioTestExp">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="PolioTest/ExpirationDate"/>
+			<path val="Rules/RuleNeedCurrentDocs"/>
+		</group>
+		<group id="ImmigrationPermitExp">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="ImmigrationPermit/ExpirationDate"/>
+			<path val="Rules/RuleImmiPermit"/>
+		</group>
+		<group id="EntryTicketUseDate">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="EntryTicket/UseDate"/>
+			<path val="TransportPermit/UseDate"/>
+			<path val="PolioTest/UseDate"/>
+		</group>
+		<group id="WorkEndDate">
+			<path val="Booth/Clock"/>
+			<path val="Bulletin/NowDate"/>
+			<path val="WorkPermit/WorkEndDate"/>
+			<path val="EntryPermit/Duration"/>
+			<path val="Speech/Duration"/>
+		</group>
+		<group id="IssuingCity[NATION]">
+			<path val="Passport/IssuingCity"/>
+			<path val="Rules/IssuingCity"/>
+			<path val="Rules/[NATION]-IssuingCities"/>
+		</group>
+		<group id="PassportAppearance[NATION]">
+			<path val="Passport"/>
+			<path val="Rules/[NATION]-Passport0"/>
+			<path val="Rules/[NATIONS]-Passport1"/>
+		</group>
+		<group id="PassportInnerAppearance[NATION]">
+			<path val="Passport"/>
+			<path val="Rules/[NATION]-Passport1"/>
+		</group>
+		<group id="PaperRequired-Passport">
+			<path val="Rules/RuleNeedPassport"/>
+			<path val="Passport"/>
+			<path val="Booth/Counter"/>
+			<path val="Pezpert"/>
+		</group>
+		<group id="PaperRequired-EntryTicket">
+			<path val="Rules/RuleNeedEntryTicket"/>
+			<path val="Rules/RuleNeedEntryPermit"/>
+			<path val="Booth/Counter"/>
+		</group>
+		<group id="PaperRequired-EntryPermit">
+			<path val="Rules/RuleNeedEntryPermit"/>
+			<path val="EntryPermit"/>
+			<path val="Booth/Counter"/>
+			<path val="EntryTicket"/>
+		</group>
+		<group id="PaperRequired-AccessPermit">
+			<path val="Rules/RuleNeedAccessPermit"/>
+			<path val="AccessPermit"/>
+			<path val="Booth/Counter"/>
+			<path val="EntryPermit"/>
+		</group>
+		<group id="PaperRequired-ImmigrationPermit">
+			<path val="Rules/RuleImmiPermit"/>
+			<path val="ImmigrationPermit"/>
+			<path val="Booth/Counter"/>
+			<path val="AccessPermit/Purpose"/>
+			<path val="Speech/Purpose"/>
+			<path val="Speech/PurposeValid"/>
+		</group>
+		<group id="PaperRequired-WorkPermit">
+			<path val="Rules/RuleNeedWorkPermit"/>
+			<path val="WorkPermit"/>
+			<path val="Booth/Counter"/>
+		</group>
+		<group id="PaperRequired-IdCard">
+			<path val="Rules/RuleNeedIdCard"/>
+			<path val="IdCard"/>
+			<path val="Booth/Counter"/>
+		</group>
+		<group id="PaperRequired-TransportPermit">
+			<path val="Rules/RuleTran"/>
+			<path val="TransportPermit"/>
+			<path val="Booth/Counter"/>
+		</group>
+		<group id="PaperRequired-PolioTest">
+			<path val="Rules/RuleNeedPolioTest"/>
+			<path val="PolioTest"/>
+			<path val="Booth/Counter"/>
+		</group>
+		<group id="Fingerprints">
+			<path val="IdentityRecord/Fingerprints"/>
+			<path val="Fingerprints/Fingerprints"/>
+			<path val="ImmigrationPermit/Fingerprints"/>
+		</group>
+		<group id="BodyGender">
+			<path val="Passport/Gender"/>
+			<path val="Photo/BodyFront"/>
+			<path val="Photo/BodyBack"/>
+		</group>
+		<group id="ProhibitedCountry">
+			<path val="Passport"/>
+			<path val="Rules/RuleArstotzkaOnly"/>
+		</group>
+		<group id="MustDetain">
+			<path val="Passport"/>
+			<path val="Rules/RuleDetainKolechia"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="MustFingerprint">
+			<path val="Passport"/>
+			<path val="Rules/RuleFingerprintKolechia"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="Contraband">
+			<path val="Rules/RuleNoContraband"/>
+			<path val="Photo/ContrabandBack"/>
+			<path val="Photo/ContrabandBackLegL"/>
+			<path val="Photo/ContrabandBackLegR"/>
+		</group>
+		<group id="SuspiciousKolechia">
+			<path val="Rules/RuleSearchKolechia"/>
+			<path val="Passport"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="ForthDays">
+			<path val="Rules/RuleDays"/>
+			<path val="EntryPermit/Duration"/>
+			<path val="Speech/Duration"/>
+		</group>
+		<group id="NoObristan">
+			<path val="Rules/RuleNoObristan"/>
+			<path val="Passport"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="NoAntegria">
+			<path val="Rules/RuleNoAntegria"/>
+			<path val="Passport"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="NoUnitedFed">
+			<path val="Rules/RuleNoUnitedFed"/>
+			<path val="Passport"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="NoImmi">
+			<path val="Rules/RuleImmi"/>
+			<path val="AccessPermit/Duration"/>
+			<path val="Speech/Duration"/>
+		</group>
+		<group id="ConfisKolechia">
+			<path val="Rules/RuleCon"/>
+			<path val="Passport"/>
+			<path val="Booth/Face"/>
+		</group>
+		<group id="TwoPassports">
+			<path val="Passport"/>
+			<path val="SecondPassport"/>
+		</group>
+		<group id="Diplo-Required">
+			<path val="Rules/RuleDiplomat"/>
+			<path val="Booth/Counter"/>
+			<path val="DiplomaticAuth"/>
+		</group>
+		<group id="Diplo-Seal-Kolechia">
+			<path val="DiplomaticAuth/Emblem/DiplomaticAuthKolechia"/>
+			<path val="Rules/DiploSealsKolechia"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="Diplo-Seal-Obristan">
+			<path val="DiplomaticAuth/Emblem/DiplomaticAuthObristan"/>
+			<path val="Rules/DiploSealsObristan"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="Diplo-Seal-Impor">
+			<path val="DiplomaticAuth/Emblem/DiplomaticAuthImpor"/>
+			<path val="Rules/DiploSealsImpor"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="Diplo-Seal-Antegria">
+			<path val="DiplomaticAuth/Emblem/DiplomaticAuthAntegria"/>
+			<path val="Rules/DiploSealsAntegria"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="Diplo-Seal-Republia">
+			<path val="DiplomaticAuth/Emblem/DiplomaticAuthRepublia"/>
+			<path val="Rules/DiploSealsRepublia"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+		<group id="Diplo-SealRequired">
+			<path val="DiplomaticAuth"/>
+			<path val="Rules/SealRequired"/>
+		</group>
+	</groups>
+
+</facts>

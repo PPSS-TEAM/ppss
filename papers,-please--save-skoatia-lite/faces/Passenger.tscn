@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://1r1plqnlt81k"]
+
+[ext_resource type="Script" uid="uid://bi34fumur23qs" path="res://faces/face_generator.gd" id="1_pnvn8"]
+[ext_resource type="Shader" uid="uid://7ugd0btbg7qa" path="res://faces/portrait_palette.gdshader" id="2_rejbp"]
+[ext_resource type="Resource" uid="uid://c0aj0lvr5rtbe" path="res://faces/palettes/pal_arstotzka.tres" id="3_cjgpa"]
+[ext_resource type="Resource" uid="uid://bdewgkaryoq3u" path="res://faces/palettes/pal_ezic.tres" id="4_5mokj"]
+[ext_resource type="Resource" uid="uid://big8g1t8unsy0" path="res://faces/palettes/pal_tailon.tres" id="5_hin02"]
+[ext_resource type="Resource" uid="uid://b68pxds4fwn5s" path="res://faces/palettes/pal_kolehia.tres" id="6_b115s"]
+[ext_resource type="Script" uid="uid://b8usp6cwka3ua" path="res://faces/palettes/person_palette.gd" id="6_ieu56"]
+[ext_resource type="Resource" uid="uid://bm3g00uqab5sf" path="res://faces/palettes/pal_realism.tres" id="7_a4hl6"]
+[ext_resource type="Resource" uid="uid://ci2uk8t0r81d5" path="res://faces/palettes/pal_romantism.tres" id="8_o5w7b"]
+[ext_resource type="Resource" uid="uid://dsuxpamask4x8" path="res://faces/palettes/res_democrian.tres" id="9_4o1te"]
+[ext_resource type="Resource" uid="uid://dni4ittke4dtk" path="res://faces/palettes/pal_republian.tres" id="10_x5xj0"]
+[ext_resource type="Resource" uid="uid://b0kfw8d7gaas" path="res://faces/palettes/pal_glamour.tres" id="11_u1l2y"]
+[ext_resource type="Resource" uid="uid://d25d701o0qdh6" path="res://faces/palettes/pal_sasha.tres" id="12_ybi3k"]
+[ext_resource type="Resource" uid="uid://ducv6i67rycgf" path="res://faces/palettes/pal_krauvec.tres" id="13_a4hl6"]
+[ext_resource type="Resource" uid="uid://b8og2vlndusr4" path="res://faces/palettes/pal_alena.tres" id="14_o5w7b"]
+[ext_resource type="Resource" uid="uid://dlv0a8g0ne11a" path="res://faces/palettes/pal_vonel.tres" id="15_4o1te"]
+[ext_resource type="Resource" uid="uid://b8frjcl7ntu35" path="res://faces/palettes/pal_vice.tres" id="16_x5xj0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0cxws"]
+shader = ExtResource("2_rejbp")
+shader_parameter/part_mode = 0
+shader_parameter/anim_extra_line_px = 2
+shader_parameter/anim_line_active = 0.0
+shader_parameter/use_recolor = true
+shader_parameter/cheeks_color = Color(0.875, 0.855, 0.718, 1)
+shader_parameter/skin_color = Color(0.92, 0.76, 0.64, 1)
+shader_parameter/hair_color = Color(0.22, 0.16, 0.12, 1)
+shader_parameter/cloth_light_color = Color(0.545, 0.157, 0.137, 1)
+shader_parameter/cloth_dark_color = Color(0.322, 0.098, 0.086, 1)
+shader_parameter/walk_monotone_mix = 0.0
+shader_parameter/walk_monotone_color = Color(0.11, 0.09, 0.09, 1)
+shader_parameter/use_shutter_cut = false
+shader_parameter/shutter_bottom_y = -10000.0
+shader_parameter/shutter_monotone_color = Color(0.18, 0.09, 0.14, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a4hl6"]
+shader = ExtResource("2_rejbp")
+shader_parameter/part_mode = 0
+shader_parameter/anim_extra_line_px = 2
+shader_parameter/anim_line_active = 0.0
+shader_parameter/use_recolor = true
+shader_parameter/cheeks_color = Color(0.875, 0.855, 0.718, 1)
+shader_parameter/skin_color = Color(0.518, 0.557, 0.439, 1)
+shader_parameter/hair_color = Color(0.231, 0.286, 0.243, 1)
+shader_parameter/cloth_light_color = Color(0.545, 0.157, 0.137, 1)
+shader_parameter/cloth_dark_color = Color(0.322, 0.098, 0.086, 1)
+shader_parameter/walk_monotone_mix = 0.0
+shader_parameter/walk_monotone_color = Color(0.11, 0.09, 0.09, 1)
+shader_parameter/use_shutter_cut = false
+shader_parameter/shutter_bottom_y = -10000.0
+shader_parameter/shutter_monotone_color = Color(0.18, 0.09, 0.14, 1)
+
+[node name="Passenger" type="Node2D" unique_id=911518682]
+texture_filter = 1
+script = ExtResource("1_pnvn8")
+common_palettes = Array[ExtResource("6_ieu56")]([ExtResource("3_cjgpa"), ExtResource("4_5mokj"), ExtResource("5_hin02"), ExtResource("6_b115s"), ExtResource("7_a4hl6"), ExtResource("8_o5w7b"), ExtResource("9_4o1te"), ExtResource("10_x5xj0"), ExtResource("12_ybi3k")])
+exclusive_palettes = Array[ExtResource("6_ieu56")]([ExtResource("13_a4hl6"), ExtResource("14_o5w7b"), ExtResource("15_4o1te"), ExtResource("16_x5xj0"), ExtResource("11_u1l2y")])
+mix_face_and_clothes = false
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1969113267]
+texture_filter = 2
+material = SubResource("ShaderMaterial_0cxws")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 150, 120)
+region_filter_clip_enabled = true
+
+[node name="Head" type="Sprite2D" parent="." unique_id=782561482]
+texture_filter = 2
+material = SubResource("ShaderMaterial_a4hl6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 150, 120)
+region_filter_clip_enabled = true
+
+[node name="NoseMouth" type="Sprite2D" parent="." unique_id=1633515411]
+texture_filter = 2
+material = SubResource("ShaderMaterial_a4hl6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 150, 120)
+region_filter_clip_enabled = true
+
+[node name="Eyes" type="Sprite2D" parent="." unique_id=276587178]
+texture_filter = 2
+material = SubResource("ShaderMaterial_a4hl6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 150, 120)
+region_filter_clip_enabled = true

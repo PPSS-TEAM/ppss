@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://h4htaphv3bpr"]
+
+[node name="Intro2" type="Control" unique_id=80164627]
+layout_mode = 3
+anchors_preset = 0

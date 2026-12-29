@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PersonPalette" format=3 uid="uid://b8frjcl7ntu35"]
+
+[ext_resource type="Script" uid="uid://b8usp6cwka3ua" path="res://faces/palettes/person_palette.gd" id="1_7hijb"]
+
+[resource]
+script = ExtResource("1_7hijb")
+palette_name = "Vice City"
+hair = Color(0.20784314, 0.14117648, 0.14901961, 1)
+skin = Color(0.6627451, 0.4392157, 0.50980395, 1)
+cheeks = Color(0.827451, 0.654902, 0.7058824, 1)
+clothes_light = Color(0.2784314, 0.63529414, 0.64705884, 1)
+clothes_dark = Color(0.11372549, 0.22745098, 0.29411766, 1)
+metadata/_custom_type_script = "uid://b8usp6cwka3ua"

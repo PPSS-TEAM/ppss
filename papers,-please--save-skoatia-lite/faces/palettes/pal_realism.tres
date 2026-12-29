@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PersonPalette" format=3 uid="uid://bm3g00uqab5sf"]
+
+[ext_resource type="Script" uid="uid://b8usp6cwka3ua" path="res://faces/palettes/person_palette.gd" id="1_7hv4u"]
+
+[resource]
+script = ExtResource("1_7hv4u")
+palette_name = "Realism"
+hair = Color(0.2627451, 0.14117648, 0.14117648, 1)
+skin = Color(0.6784314, 0.44705883, 0.34509805, 1)
+cheeks = Color(0.84705883, 0.67058825, 0.5372549, 1)
+clothes_light = Color(0.28627452, 0.28627452, 0.28627452, 1)
+clothes_dark = Color(0.14901961, 0.14901961, 0.14901961, 1)
+metadata/_custom_type_script = "uid://b8usp6cwka3ua"

@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ch4vepprfheuk"
+path="res://.godot/imported/commo_regular_6_txt.fnt-02dd35b4d063b254fa1f3af1447b46f4.fontdata"
+
+[deps]
+
+source_file="res://Fonts/fonts/commo_regular_6_txt.fnt"
+dest_files=["res://.godot/imported/commo_regular_6_txt.fnt-02dd35b4d063b254fa1f3af1447b46f4.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
